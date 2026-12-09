@@ -302,9 +302,8 @@ def main():
     # 外銷已停做（2026-11-24）：Notion 裡被分到外銷的車也當零件車列
     parts = inv.get("parts", []) + inv.get("export", [])
     updated = nice_time(inv.get("updated"))
-    scene = read("src/scene.svg")
 
-    common = {"{{LOGO}}": LOGO, "{{WHATSAPP}}": WHATSAPP, "{{LINE}}": LINE_ADD, "{{MAP}}": e(MAP), "{{SCENE}}": scene, "{{UPDATED}}": e(updated),
+    common = {"{{LOGO}}": LOGO, "{{WHATSAPP}}": WHATSAPP, "{{LINE}}": LINE_ADD, "{{MAP}}": e(MAP), "{{UPDATED}}": e(updated),
               "{{FMT}}": e(parts_fmt("例 ALTIS 1.8 2013").replace("要什麼零件：", "要什麼零件：例 右前大燈", 1)),
               "{{PARTS_LINE}}": e(line_msg(parts_fmt())),
               "{{N_MODELS}}": str(len(models)), "{{N_PARTS}}": str(len(parts))}

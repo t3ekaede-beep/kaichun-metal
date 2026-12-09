@@ -4,8 +4,8 @@
 
 ## 外觀（2026-12 改版）
 
-跟名片、LINE 頭像同一套：深藍漸層主視覺、名片 Logo（金圓＋電塔＋小貓）、品牌藍按鈕、圓角卡片、捲動淡入。
-樣式都在 `assets/site.css`，主視覺插圖在 `src/scene.svg`，Logo 在 `scripts/build.py` 的 `LOGO`。
+跟名片、LINE 頭像同一套：深色置中主視覺（只有名片 Logo 和大字）、黑白灰為主、深藍按鈕、細線分隔、捲動淡入。走簡約高級，不放卡通插圖和彩色漸層。
+樣式都在 `assets/site.css`，Logo 在 `scripts/build.py` 的 `LOGO`。
 
 ## 開關
 
