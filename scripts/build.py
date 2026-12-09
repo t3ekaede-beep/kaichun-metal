@@ -359,7 +359,7 @@ def layout(page, body, title, desc, root, lang="zh"):
 CONTACT_ZH = '''<section class="band contact" id="contact"><div class="wrap sec">
   <div>
     <h2>用 LINE 問最快</h2>
-    <p class="lead">照客戶須知的格式傳，我們看得懂就能直接報價。現場在拆車的時候常常接不到電話，LINE 留言不會漏掉。</p>
+    <p class="lead">照客戶須知的格式傳，我們就能很快報價。拆車的時候常常沒辦法接電話，LINE 留言我們都會回。</p>
     <div class="btns" style="margin-top:26px"><a class="btn dark" href="{{LINE_ADD}}">加 LINE 好友</a></div>
   </div>
   <div class="cgrid">
