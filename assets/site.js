@@ -381,7 +381,7 @@
       }
       if (pages.length) {
         const row = el('div', 'chat-pages');
-        for (const p of pages) { const a = el('a', 'chat-page', PAGES[p] + ' ›'); a.href = '/' + p; row.append(a); }
+        for (const p of pages) { const a = el('a', 'chat-page', PAGES[p] + ' ›'); a.href = '/' + p; a.addEventListener('click', () => open(false, true)); row.append(a); }
         wrap.append(row);
       }
       return wrap;
@@ -420,7 +420,8 @@
     form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); } });
     input.addEventListener('input', () => { input.style.height = ''; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
-    const open = on => { box.hidden = !on; fab.hidden = on; if (on) { paint(); setTimeout(() => input.focus(), 50); } else fab.focus(); };
+    // 點了頁面按鈕：先關掉視窗（同一頁只換分頁時，手機才看得到結果），不搶焦點
+    function open(on, quiet) { box.hidden = !on; fab.hidden = on; if (on) { paint(); setTimeout(() => input.focus(), 50); } else if (!quiet) fab.focus(); }
     fab.addEventListener('click', () => open(true));
     box.querySelector('.chat-x').addEventListener('click', () => open(false));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
