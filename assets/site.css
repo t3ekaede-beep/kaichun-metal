@@ -29,7 +29,7 @@ img{max-width:100%;display:block}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue2);outline-offset:2px;border-radius:8px}
 
 /* 進場動畫（捲到才淡入） */
-.rv-on .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv-on .rv.in{opacity:1;transform:none}
 
 
@@ -458,3 +458,38 @@ footer.ft a:hover{text-decoration:underline}
  .chat-fab{padding:14px}
 }
 @media print{.chat-fab,.chat-box{display:none!important}}
+
+/* 12/9 全站過渡：切換、展開、出現都慢慢來，不要一下子跳 */
+@keyframes kq-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes kq-fade{from{opacity:0}to{opacity:1}}
+@keyframes kq-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kq-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes kq-tick{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* 線上詢價分頁：膠囊漸層淡入，內容淡入 */
+.tabs a{position:relative;isolation:isolate;overflow:hidden;transition:background .25s ease,color .25s ease,box-shadow .3s ease}
+.ask-tabs a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--g-btn);opacity:0;transition:opacity .28s ease}
+.ask-tabs a[aria-current=page]{background:rgba(255,255,255,.8)}
+.ask-tabs a[aria-current=page]::before{opacity:1}
+.ask-js .ask-panel:not([hidden]){animation:kq-fade .3s ease-out}
+.ask-js .ask-panel:not([hidden]) .ask{animation:kq-in .35s cubic-bezier(.2,.8,.2,1)}
+/* 排氣量、拖車地點出現時 */
+.ask-form .grow:not([hidden]){animation:kq-in .28s ease-out}
+/* 文件清單打勾 */
+.checklist button{transition:color .25s ease,background .2s ease}
+.checklist button:active{transform:scale(.99)}
+.checklist button::before{transition:box-shadow .2s ease,background-color .2s ease}
+.checklist button[aria-pressed=true]::before{animation:kq-tick .3s cubic-bezier(.2,.8,.2,1)}
+/* 查報廢進度的結果 */
+.st-steps,.st-msg{animation:kq-in .35s ease-out}
+.st-steps li{animation:kq-in .35s ease-out both}
+.st-steps li:nth-child(2){animation-delay:.05s}.st-steps li:nth-child(3){animation-delay:.1s}.st-steps li:nth-child(4){animation-delay:.15s}.st-steps li:nth-child(n+5){animation-delay:.2s}
+/* 場內車源、常收車款篩選後重新出現的卡片 */
+.kq-back{animation:kq-in .3s ease-out}
+/* 客服視窗開關、新訊息 */
+.chat-box{transform-origin:bottom right}
+.chat-box:not([hidden]){animation:kq-pop .22s cubic-bezier(.2,.8,.2,1)}
+.chat-box.out{animation:kq-out .17s ease-in forwards;pointer-events:none}
+.chat-fab:not([hidden]){animation:kq-fade .25s ease-out}
+.chat-msg.new{animation:kq-in .25s ease-out}
+/* 手機或電腦開了「減少動態」：全部直接切換 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
