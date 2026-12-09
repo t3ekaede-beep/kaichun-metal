@@ -44,3 +44,12 @@
 - 場內車源只列「盤點＝在場內」或從車場 App 新進場、還沒盤點的車；待盤點、不在場內、取消、測試車不列。
 - 一類車少於 5 台時不列清單，顯示「整理中」。
 - 車款照片用車款圖鑑裡的維基共享資源照片，每張都附出處連結。
+
+## 2026-12-09 加的功能
+
+- `ask.html` 線上詢價：買零件（選車、看圖挑零件）、賣報廢車估價、文件檢查清單、查報廢進度。都是組好 LINE 訊息讓客人送出，不存客人資料。
+- `models/*.html`：每款常收車款一頁（讓 Google 搜得到），由 `scripts/build.py` 產生。
+- 營業中／休息中：照台灣時間在瀏覽器算（`assets/site.js`），國定假日沒算。
+- 場內車源改接新系統：`scripts/fetch_inventory.py` 抓 `https://app.kaiqunmetal.com/public/inventory`，抓得到就自動顯示。
+- 報廢進度查詢、按鈕計數走新系統的 `/public/status`、`/public/hit`（yard-field-app 的 `cloudflare/src/public.js`）。
+- 流量統計：Cloudflare Web Analytics（`CF_BEACON`），在 Cloudflare 後台「Web Analytics」看。
