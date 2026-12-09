@@ -1,36 +1,64 @@
-<section class="band hero">
+<section class="hero">
   <div class="wrap">
-    <h1><span class="ib">高雄阿蓮的</span><span class="ib">汽車回收場</span></h1>
-    <p>中古零件、報廢車收購。價錢怎麼算、場內有什麼車，先在這裡看，再用 LINE 問我們。</p>
-    <div class="btns"><a class="btn dark" href="{{LINE}}">用 LINE 詢價</a><a class="btn" href="inventory.html">看場內車源</a></div>
+    <span class="mark">{{LOGO}}</span>
+    <p class="eyebrow">Kaiqun Metal · 開群金屬行</p>
+    <h1>高雄阿蓮的<br>汽車回收場</h1>
+    <p>中古零件、報廢車收購。先在這裡看規定，再用 LINE 問我們。</p>
+    <div class="btns"><a class="btn dark" href="{{LINE}}">用 LINE 詢價</a><a class="tlink" href="ask.html">線上估價 ›</a></div>
+    <p class="where">高雄市阿蓮區中正路 16 巷 3-90 號・電塔下方</p>
+    <p class="open-now" data-open hidden></p>
   </div>
-  {{SCENE}}
 </section>
 
 <div class="facts">
-  <a class="fact" href="guide.html#returns"><strong class="num">7 天</strong><span>零件拿回家 7 天內可以退換，裝上車試過也可以</span></a>
-  <a class="fact" href="guide.html#car"><strong>傳照片</strong><span>報廢車傳照片就能估價，可以到府拖車</span></a>
-  <a class="fact" href="guide.html#parts"><strong>當天價</strong><span>觸媒、鋁圈跟金屬行情走，報價當天有效</span></a>
+  <a class="fact rv" href="guide.html#returns"><strong>7 天</strong><span>零件拿回家 7 天內可以退換，裝上車試過也可以</span></a>
+  <a class="fact rv" href="guide.html#car"><strong>傳照片</strong><span>報廢車傳照片就能估價，可以到府拖車</span></a>
+  <a class="fact rv" href="guide.html#parts"><strong>當天價</strong><span>觸媒、鋁圈跟金屬行情走，報價當天有效</span></a>
 </div>
 
+<section class="story" data-sc="story" aria-label="我們怎麼做">
+  <div class="story-in"><div class="wrap">
+    <p class="story-txt"><span>零件是接單才拆。</span><span>你先用 LINE 問價，</span><span>談好了我們才動手，</span><span>拆好拍照給你看，</span><span>再來拿貨付款。</span><span class="hl">報廢車，傳照片就能估價。</span></p>
+  </div></div>
+</section>
+
 <section class="band"><div class="wrap">
-  <div class="sec-head"><h2>我們做這兩件事</h2><p class="lead">零件是接單才拆，所以都要先問價、先約好。每一項的規定都寫在客戶須知。</p></div>
-  <div class="svc">
-    <a class="svc-card" href="guide.html#parts">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="var(--yel)"/><path d="M15 33l11-11m3-7a6 6 0 1 0 4 10l-3-3 2-2 3 3a6 6 0 0 0-6-8z" fill="none" stroke="#171717" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <b>買中古零件</b><span>先用 LINE 傳車款、年份和要的零件。報價談好才拆，拆好拍照給你看。</span><em>怎麼買 →</em></a>
-    <a class="svc-card" href="guide.html#car">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="var(--yel)"/><path d="M9 29h4l3-7h12l4 7h7v4H9z" fill="#171717"/><circle cx="16" cy="33" r="3.5" fill="#fff" stroke="#171717" stroke-width="2.5"/><circle cx="32" cy="33" r="3.5" fill="#fff" stroke="#171717" stroke-width="2.5"/></svg>
-      <b>報廢車、舊車</b><span>傳照片就能估價，可以到府拖車。文件一次帶齊，當天就能辦。</span><em>要帶什麼 →</em></a>
+  <div class="sec-head center rv"><h2>我們做這兩件事</h2><p class="lead">零件是接單才拆，所以都要先問價、先約好。每一項的規定都寫在客戶須知。</p></div>
+  <div class="svc" data-sc="svc">
+    <a class="svc-card" href="ask.html#parts">
+      <small>PARTS</small><b>買中古零件</b><span>先用 LINE 傳車款、年份和要的零件。報價談好才拆，拆好拍照給你看，再來拿貨付款。</span><em>線上詢價 ›</em></a>
+    <a class="svc-card dark" href="ask.html#car">
+      <small>SCRAP CARS</small><b>報廢車、舊車</b><span>傳照片就能估價，可以到府拖車。文件一次帶齊，當天就能辦。</span><em>線上估價 ›</em></a>
   </div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
-  <div class="sec-head row"><div><h2>場內車源</h2><p class="lead">每天早上從車場系統自動更新。</p></div><a class="more" href="inventory.html">看全部 →</a></div>
+  <div class="sec-head row rv"><div><h2>場內車源</h2><p class="lead">場內現在有哪些零件車。</p></div><a class="more" href="inventory.html">看全部 ›</a></div>
   {{HOME_INV}}
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="sec-head row"><div><h2>常收車款</h2><p class="lead">這些車我們最常收，零件比較有機會有。</p></div><a class="more" href="models.html">看全部 {{N_MODELS}} 款 →</a></div>
-  <div class="model-strip">{{HOME_MODELS}}</div>
+  <div class="sec-head row rv"><div><h2>常收車款</h2><p class="lead">這些車我們最常收，零件比較有機會有。</p></div><a class="more" href="models.html">看全部 {{N_MODELS}} 款 ›</a></div>
+  <div class="model-strip" data-sc="strip">{{HOME_MODELS}}</div>
+</div></section>
+
+<section class="band alt" id="visit" lang="en"><div class="wrap">
+  <div class="sec-head center rv"><h2>Visiting us?</h2><p class="lead">Used car parts and scrap cars in Alian, Kaohsiung. Chat with us first.</p></div>
+  <div class="visit" data-sc="visit">
+    <div class="tile">
+      <h3>Kaiqun Metal</h3>
+      <p>Car Recycling Yard · 開群金屬行</p>
+      <ul class="icons">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v7h-2v-2H7v2H5zm2.2-1h9.6l-1-3H8.2zM7.5 14a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m9 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/></svg>Used Parts · Scrap Cars</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Mon–Fri 8:00–17:00 · Sat 10:00–17:00 · Sun closed</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7m0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5"/></svg>Under the power tower</li>
+      </ul>
+      <div class="btns"><a class="btn dark sm" href="{{LINE}}">Chat on LINE</a><a class="btn wa sm" href="{{WHATSAPP}}">WhatsApp</a><a class="btn sm" href="{{MAP}}">Open map</a></div>
+    </div>
+    <div class="tile taxi" lang="zh-Hant-TW">
+      <small>Show this to the taxi driver</small>
+      <strong>高雄市阿蓮區<br>中正路 16 巷 3-90 號<br>開群金屬行</strong>
+      <span>請載我到這個地址，謝謝！</span>
+    </div>
+  </div>
 </div></section>

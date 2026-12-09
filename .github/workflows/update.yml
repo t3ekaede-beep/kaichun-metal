@@ -1,6 +1,6 @@
 name: 每日更新網站
 
-# 每天台灣時間早上 6:17 從 Notion 抓場內車源和車款，重新產生網頁並發布。
+# 每天台灣時間早上 6:17 從 Notion 抓車款、從新系統抓場內車源，重新產生網頁並發布。
 # 改網頁（推到 main）時也會跑一次。也可以在 Actions 頁面按「Run workflow」手動跑。
 on:
   schedule:
@@ -35,6 +35,11 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_notion.py
 
+      # 場內車源改接新系統（2026-12-09）：抓得到就蓋掉上面 Notion 的車源，抓不到就照舊
+      - name: 從新系統抓場內車源
+        continue-on-error: true
+        run: python scripts/fetch_inventory.py
+
       - name: 產生網頁
         run: python scripts/build.py
 
@@ -44,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data *.html en sitemap.xml
+          git add data *.html models sitemap.xml
           if git diff --cached --quiet; then
             echo "資料沒有變"
           else
@@ -55,7 +60,7 @@ jobs:
       - name: 整理要發布的檔案
         run: |
           mkdir -p _site
-          cp -r *.html assets data og.png favicon.svg favicon-32.png apple-touch-icon.png robots.txt sitemap.xml .nojekyll _site/
+          cp -r *.html models assets data og.png favicon.svg favicon-32.png apple-touch-icon.png robots.txt sitemap.xml .nojekyll _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:

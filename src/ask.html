@@ -1,0 +1,122 @@
+<section class="page-head"><div class="wrap">
+  <h1>線上詢價</h1>
+  <p>點幾下就幫你把訊息寫好，按送出會打開 LINE，我們看得懂就能直接報價。</p>
+  <p class="open-now" data-open hidden></p>
+  <nav class="tabs ask-tabs" aria-label="線上詢價">
+    <a href="#parts" data-tab="parts">買零件</a><a href="#car" data-tab="car">賣報廢車</a><a href="#docs" data-tab="docs">要帶什麼文件</a><a href="#status" data-tab="status">查報廢進度</a>
+  </nav>
+</div></section>
+
+<section class="band ask-panel" id="parts" data-panel="parts"><div class="wrap ask">
+  <div class="ask-side">
+    <h2>買零件</h2>
+    <p class="lead">選車、選零件，訊息自動寫好。不知道零件叫什麼，看圖挑就好。</p>
+    <ol class="mini-steps"><li>選你的車</li><li>點要的零件</li><li>按「用 LINE 傳」</li></ol>
+  </div>
+  <form class="ask-form" id="partsForm" autocomplete="off" onsubmit="return false">
+    <fieldset>
+      <legend><i>1</i>你的車</legend>
+      <div class="f-row">
+        <label class="f">車款<input id="pCar" list="carList" placeholder="例 ALTIS、CAMRY、喜美" required></label>
+        <label class="f sm">年份<input id="pYear" inputmode="numeric" maxlength="4" placeholder="例 2008"></label>
+      </div>
+      <div class="f">排氣量<span class="hint">不知道可以不選</span><div class="chips" id="pCc" role="group" aria-label="排氣量"></div></div>
+    </fieldset>
+    <fieldset>
+      <legend><i>2</i>要什麼零件<span class="hint">可以選好幾個</span></legend>
+      <div class="parts-grid" id="pGrid"></div>
+      <label class="f">其他零件或補充<input id="pOther" maxlength="80" placeholder="例 右前葉子板、冷氣出風口"></label>
+    </fieldset>
+    <fieldset>
+      <legend><i>3</i>怎麼拿</legend>
+      <div class="chips" id="pShip" role="group" aria-label="怎麼拿"><button type="button" class="chip" data-v="自取" aria-pressed="true">來車場拿</button><button type="button" class="chip" data-v="寄送" aria-pressed="false">寄貨運</button></div>
+      <label class="f">怎麼稱呼<input id="pName" maxlength="20" placeholder="例 王先生"></label>
+    </fieldset>
+    <div class="ask-out">
+      <pre id="pMsg" aria-live="polite"></pre>
+      <div class="btns"><a class="btn dark" id="pSend" href="{{PARTS_LINE}}" data-hit="line-ask-parts">用 LINE 傳</a><button type="button" class="btn" id="pCopy">複製文字</button></div>
+      <p class="note">有零件編號或舊零件的照片，送出之後接著傳，報價更快。</p>
+    </div>
+  </form>
+</div></section>
+
+<section class="band alt ask-panel" id="car" data-panel="car"><div class="wrap ask">
+  <div class="ask-side">
+    <h2>賣報廢車</h2>
+    <p class="lead">填車子的狀況，訊息自動寫好。送出之後接著傳 4 張照片，就能估價。</p>
+    <div class="shots">
+      <figure><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="10" y="12" width="44" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 12l5-8h22l5 8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18" cy="23" r="3.5" fill="currentColor"/><circle cx="46" cy="23" r="3.5" fill="currentColor"/><path d="M26 28h12" stroke="currentColor" stroke-width="2.4"/><path d="M12 34v5h7v-5M45 34v5h7v-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><figcaption>車頭</figcaption></figure>
+      <figure><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="10" y="12" width="44" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 12l5-8h22l5 8" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="14" y="20" width="9" height="5" rx="1.5" fill="currentColor"/><rect x="41" y="20" width="9" height="5" rx="1.5" fill="currentColor"/><rect x="25" y="25" width="14" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34v5h7v-5M45 34v5h7v-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><figcaption>車尾</figcaption></figure>
+      <figure><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M4 32v-8q1-5 9-6l9-1 8-8q2-2 5-2h12q3 0 5 2l7 8 5 1q4 1 4 5v9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="32" r="5.5" fill="#fff" stroke="currentColor" stroke-width="2.4"/><circle cx="49" cy="32" r="5.5" fill="#fff" stroke="currentColor" stroke-width="2.4"/></svg><figcaption>側面</figcaption></figure>
+      <figure><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="6" y="8" width="52" height="28" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="22" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="42" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M22 22l4-4M42 22l-3-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><figcaption>儀表板<small>看里程</small></figcaption></figure>
+    </div>
+  </div>
+  <form class="ask-form" id="carForm" autocomplete="off" onsubmit="return false">
+    <fieldset>
+      <legend><i>1</i>車子</legend>
+      <div class="f-row">
+        <label class="f">車款<input id="cCar" list="carList" placeholder="例 ALTIS、得利卡"></label>
+        <label class="f sm">年份<input id="cYear" inputmode="numeric" maxlength="4" placeholder="例 2008"></label>
+      </div>
+      <div class="f">能不能發動<div class="chips" id="cRun" role="group" aria-label="能不能發動"><button type="button" class="chip" data-v="可以" aria-pressed="false">可以</button><button type="button" class="chip" data-v="不行" aria-pressed="false">不行</button><button type="button" class="chip" data-v="不確定" aria-pressed="false">不確定</button></div></div>
+    </fieldset>
+    <fieldset>
+      <legend><i>2</i>怎麼過來</legend>
+      <div class="chips" id="cWay" role="group" aria-label="怎麼過來"><button type="button" class="chip" data-v="自己開過來" aria-pressed="false">自己開過來</button><button type="button" class="chip" data-v="要拖車" aria-pressed="false">要拖車</button></div>
+      <label class="f" id="cWhereBox" hidden>車子在哪裡<input id="cWhere" maxlength="30" placeholder="例 台南市仁德區（寫到區就好）"></label>
+    </fieldset>
+    <fieldset>
+      <legend><i>3</i>誰來辦</legend>
+      <div class="chips" id="cWho" role="group" aria-label="誰來辦"><button type="button" class="chip" data-v="車主本人" aria-pressed="false">車主本人</button><button type="button" class="chip" data-v="家人或別人代辦" aria-pressed="false">家人或別人代辦</button><button type="button" class="chip" data-v="公司車" aria-pressed="false">公司車</button></div>
+      <label class="f">怎麼稱呼<input id="cName" maxlength="20" placeholder="例 王先生"></label>
+    </fieldset>
+    <div class="ask-out">
+      <pre id="cMsg" aria-live="polite"></pre>
+      <div class="btns"><a class="btn dark" id="cSend" href="{{LINE}}" data-hit="line-car">用 LINE 傳</a><button type="button" class="btn" id="cCopy">複製文字</button></div>
+      <p class="note">送出之後，接著傳車頭、車尾、側面、儀表板 4 張照片。車況太差、沒有價值的車，可能要收拖車費，估價時會先講清楚。</p>
+    </div>
+  </form>
+</div></section>
+
+<section class="band ask-panel" id="docs" data-panel="docs"><div class="wrap ask">
+  <div class="ask-side">
+    <h2>要帶什麼文件</h2>
+    <p class="lead">選你的情況，只列你要帶的。點一下打勾，可以截圖帶著走。</p>
+    <p class="note">不確定的話，先拍文件用 LINE 問我們（身分證字號可以先遮住）。</p>
+  </div>
+  <div class="ask-form">
+    <fieldset>
+      <legend><i>1</i>誰來辦</legend>
+      <div class="chips" id="dWho" role="group" aria-label="誰來辦"><button type="button" class="chip" data-v="self" aria-pressed="true">車主本人</button><button type="button" class="chip" data-v="agent" aria-pressed="false">家人或別人代辦</button><button type="button" class="chip" data-v="company" aria-pressed="false">公司車</button></div>
+    </fieldset>
+    <fieldset>
+      <legend><i>2</i>有沒有這些情況<span class="hint">沒有就跳過</span></legend>
+      <div class="chips" id="dIf" role="group" aria-label="特殊情況"><button type="button" class="chip" data-v="plate" aria-pressed="false">車牌不見了</button><button type="button" class="chip" data-v="tax" aria-pressed="false">有欠稅、罰單</button><button type="button" class="chip" data-v="dead" aria-pressed="false">車主過世</button></div>
+    </fieldset>
+    <ul class="checklist" id="dList" aria-live="polite"></ul>
+    <p class="note" id="dDone"></p>
+    <noscript><p>文件清單請看 <a href="guide.html#car">客戶須知的報廢車段落</a>。</p></noscript>
+  </div>
+</div></section>
+
+<section class="band alt ask-panel" id="status" data-panel="status"><div class="wrap ask">
+  <div class="ask-side">
+    <h2>查報廢進度</h2>
+    <p class="lead">車子交給我們之後，可以在這裡看辦到哪一步。</p>
+    <p class="note">引擎號碼在行照上「引擎號碼」那一格，填最後 4 碼就好。我們不會在這裡顯示車主資料。</p>
+  </div>
+  <form class="ask-form" id="stForm" autocomplete="off">
+    <fieldset>
+      <legend><i>1</i>你的車</legend>
+      <div class="f-row">
+        <label class="f">車牌<input id="sPlate" maxlength="10" placeholder="例 ABC-1234" autocapitalize="characters" required></label>
+        <label class="f sm">引擎號碼末 4 碼<input id="sCode" maxlength="4" placeholder="例 2345" autocapitalize="characters" required></label>
+      </div>
+      <div class="btns"><button class="btn dark" id="sGo" type="submit">查詢</button></div>
+    </fieldset>
+    <div id="sOut" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<datalist id="carList">{{CAR_OPTIONS}}</datalist>
+<script type="application/json" id="askData">{{ASK_DATA}}</script>

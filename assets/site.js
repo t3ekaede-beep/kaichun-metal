@@ -79,3 +79,254 @@
     apply();
   }
 }
+
+// 捲到才淡入（蘋果官網那種）；不喜歡動畫的系統設定會直接顯示
+{
+  const sel = '.rv, .sec-head, .card, .mini, .box, .faq div, .route li, .tile, .copybox, .tbl, .empty';
+  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.hero, [data-sc]'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    document.documentElement.classList.add('rv-on');
+    const io = new IntersectionObserver(entries => {
+      for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el, i) => {
+      el.classList.add('rv');
+      el.style.transitionDelay = `${Math.min(i % 6, 5) * 60}ms`;
+      io.observe(el);
+    });
+  }
+}
+
+// 往下拉的動畫：依捲動進度設 CSS 變數（--hp 主視覺、--p 各區塊），蘋果展示頁那種
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero');
+  const blocks = [...document.querySelectorAll('[data-sc]')];
+  if (!reduce && (hero || blocks.length)) {
+    document.documentElement.classList.add('sc-on');
+    const clamp = v => Math.max(0, Math.min(1, v));
+    document.querySelectorAll('[data-sc=strip] .mini').forEach((m, i) => m.style.setProperty('--d', [40, 90, 60, 120, 70, 100][i % 6]));
+    const story = blocks.find(b => b.dataset.sc === 'story');
+    const words = story ? [...story.querySelectorAll('.story-txt span')] : [];
+    let ticking = false;
+    const run = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      if (hero) hero.style.setProperty('--hp', clamp(window.scrollY / (hero.offsetHeight * .9)).toFixed(3));
+      for (const b of blocks) {
+        const r = b.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) continue;
+        let p;
+        if (b.dataset.sc === 'story') {
+          p = clamp(-r.top / (r.height - vh));
+          const n = words.length;
+          words.forEach((w, i) => w.classList.toggle('lit', p > (i + .3) / (n + .3)));
+        } else {
+          p = clamp((vh - r.top) / (vh * .75));
+        }
+        b.style.setProperty('--p', p.toFixed(3));
+      }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    run();
+  }
+}
+
+// 營業中／休息中（照台灣時間算；國定假日以 LINE 公告為準）
+{
+  const els = document.querySelectorAll('[data-open]');
+  if (els.length) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+    const t = Number(p.hour) * 60 + Number(p.minute);
+    const opens = d => (d === 0 ? null : d === 6 ? 10 : 8);
+    const ZH = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+    const next = () => { for (let i = 1; i <= 7; i++) { const d = (day + i) % 7; if (opens(d)) return (i === 1 ? '明天' : ZH[d]) + ' ' + opens(d) + ':00 開'; } return ''; };
+    let on = false, msg;
+    const o = opens(day);
+    if (!o) msg = '週日公休・' + next();
+    else if (t < o * 60) msg = '還沒開・今天 ' + o + ':00 開';
+    else if (t < 720) { on = true; msg = '營業中・12:00 午休'; }
+    else if (t < 780) msg = '午休中・13:00 開';
+    else if (t < 1020) { on = true; msg = '營業中・17:00 休息'; }
+    else msg = '休息中・' + next();
+    for (const el of els) { el.textContent = msg; el.dataset.on = on; el.hidden = false; }
+  }
+}
+
+// 官網按鈕點了幾次（只送按鈕代號，不送個資；新系統 /public/hit）
+{
+  const api = document.body.dataset.api;
+  if (api && navigator.sendBeacon) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[data-hit]');
+      if (a) try { navigator.sendBeacon(api + '/public/hit', JSON.stringify({ k: a.dataset.hit })); } catch (_) {}
+    });
+  }
+}
+
+// 線上詢價（ask.html）：買零件、賣報廢車、文件清單、查報廢進度
+{
+  const dataEl = document.getElementById('askData');
+  if (dataEl) {
+    const D = JSON.parse(dataEl.textContent);
+    const $ = id => document.getElementById(id);
+    const lineUrl = text => 'https://line.me/R/oaMessage/' + encodeURIComponent(D.line) + '/?' + encodeURIComponent(text);
+    const one = (box, cb) => box.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      for (const x of box.querySelectorAll('.chip')) x.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-pressed', String(on)); cb && cb();
+    });
+    const picked = box => { const b = box.querySelector('.chip[aria-pressed=true]'); return b ? b.dataset.v : ''; };
+    const copy = (btn, pre) => btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.textContent); btn.textContent = '複製好了'; } catch (_) { btn.textContent = '請長按上面的文字複製'; }
+      setTimeout(() => (btn.textContent = '複製文字'), 2200);
+    });
+    const findModel = v => { const k = v.trim().toUpperCase(); return D.models.find(m => m.n.toUpperCase() === k || (m.a && m.a.toUpperCase() === k)); };
+
+    // 分頁：網址 #parts／#car／#docs／#status 決定看哪一塊
+    const panels = [...document.querySelectorAll('[data-panel]')], tabs = [...document.querySelectorAll('[data-tab]')];
+    const showTab = id => {
+      if (!panels.some(p => p.dataset.panel === id)) id = 'parts';
+      for (const p of panels) p.hidden = p.dataset.panel !== id;
+      for (const t of tabs) t.setAttribute('aria-current', t.dataset.tab === id ? 'page' : 'false');
+    };
+    document.documentElement.classList.add('ask-js');
+    tabs.forEach(t => t.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#' + t.dataset.tab); showTab(t.dataset.tab); }));
+    addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+    showTab(location.hash.slice(1));
+    const pre = new URLSearchParams(location.search).get('car');
+    if (pre) { $('pCar').value = pre; $('cCar').value = pre; }
+
+    // 買零件
+    const sel = new Map();
+    const grid = $('pGrid');
+    for (const p of D.parts) {
+      const card = document.createElement('div'); card.className = 'part'; card.dataset.id = p.id;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'part-btn'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + p.svg + '</svg>';
+      const name = document.createElement('b'); name.textContent = p.n; const desc = document.createElement('small'); desc.textContent = p.d;
+      b.append(name, desc); card.append(b);
+      if (p.o.length) {
+        const opts = document.createElement('div'); opts.className = 'chips part-opts'; opts.hidden = true;
+        for (const o of p.o) { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.dataset.v = o; c.textContent = o; c.setAttribute('aria-pressed', 'false'); opts.append(c); }
+        one(opts, () => { sel.set(p.id, picked(opts)); partsMsg(); });
+        card.append(opts);
+      }
+      b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
+        const opts = card.querySelector('.part-opts'); if (opts) opts.hidden = !on;
+        if (on) sel.set(p.id, opts ? picked(opts) : ''); else sel.delete(p.id);
+        partsMsg();
+      });
+      grid.append(card);
+    }
+    const ccBox = $('pCc');
+    const drawCc = () => {
+      const m = findModel($('pCar').value); const keep = picked(ccBox);
+      ccBox.replaceChildren();
+      for (const c of (m ? m.cc : [])) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.v = c; b.textContent = c; b.setAttribute('aria-pressed', String(c === keep)); ccBox.append(b); }
+      ccBox.parentElement.hidden = !ccBox.childElementCount;
+    };
+    one(ccBox, () => partsMsg()); one($('pShip'), () => partsMsg());
+    function partsMsg() {
+      const car = [$('pCar').value.trim(), picked(ccBox), $('pYear').value.trim()].filter(Boolean).join(' ');
+      const items = D.parts.filter(p => sel.has(p.id)).map(p => p.f.replace('{o}', sel.get(p.id) || '').replace('{n}', p.n).trim());
+      if ($('pOther').value.trim()) items.push($('pOther').value.trim());
+      const lines = D.fmt.map(l => l.replace('{car}', car));
+      const set = (key, v) => { const i = lines.findIndex(l => l.startsWith(key)); if (i >= 0) lines[i] = key + v; };
+      set('要什麼零件：', items.join('、'));
+      set('自取或寄送：', picked($('pShip')));
+      set('怎麼稱呼：', $('pName').value.trim());
+      const text = lines.join('\n');
+      $('pMsg').textContent = text; $('pSend').href = lineUrl(text);
+    }
+    ['pCar', 'pYear', 'pOther', 'pName'].forEach(id => $(id).addEventListener('input', () => { if (id === 'pCar') drawCc(); partsMsg(); }));
+    drawCc(); partsMsg(); copy($('pCopy'), $('pMsg'));
+
+    // 賣報廢車
+    one($('cRun'), () => carMsg()); one($('cWho'), () => carMsg());
+    one($('cWay'), () => { $('cWhereBox').hidden = picked($('cWay')) !== '要拖車'; carMsg(); });
+    function carMsg() {
+      const m = findModel($('cCar').value);
+      const way = picked($('cWay'));
+      const lines = ['【報廢車估價】', '車款：' + (m ? m.n : $('cCar').value.trim()), '年份：' + $('cYear').value.trim(), '能不能發動：' + picked($('cRun')),
+        '怎麼過來：' + (way === '要拖車' && $('cWhere').value.trim() ? '要拖車（' + $('cWhere').value.trim() + '）' : way),
+        '誰來辦：' + picked($('cWho')), '怎麼稱呼：' + $('cName').value.trim(), '照片：車頭、車尾、側面、儀表板各一張（接著傳）'];
+      const text = lines.join('\n');
+      $('cMsg').textContent = text; $('cSend').href = lineUrl(text);
+    }
+    ['cCar', 'cYear', 'cWhere', 'cName'].forEach(id => $(id).addEventListener('input', carMsg));
+    carMsg(); copy($('cCopy'), $('cMsg'));
+
+    // 文件清單（跟客戶須知的表一樣；打勾記在這支手機）
+    const BASE = {
+      self: ['車牌兩面', '行照', '車主身分證', '車主印章'],
+      agent: ['車牌兩面', '行照', '車主身分證', '車主印章', '代辦人身分證', '委託書'],
+      company: ['車牌兩面', '行照', '公司登記證明', '公司大小章'],
+    };
+    const IF = {
+      plate: ['車牌兩面', '警察局的報案證明（車牌不見了先去報案）'],
+      tax: [null, '先繳清燃料費和交通罰單，才辦得了報廢'],
+      dead: [null, '繼承文件（先用 LINE 問我們要準備什麼）'],
+    };
+    // 瀏覽器擋住儲存空間（隱私設定）也要能用：讀不到、存不進去就只記在這一頁
+    let ticked = new Set();
+    try { ticked = new Set(JSON.parse(localStorage.getItem('kq-docs') || '[]')); } catch (_) {}
+    const saveTicks = () => { try { localStorage.setItem('kq-docs', JSON.stringify([...ticked])); } catch (_) {} };
+    let ifs = new Set();
+    $('dIf').addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
+      on ? ifs.add(b.dataset.v) : ifs.delete(b.dataset.v); drawDocs();
+    });
+    one($('dWho'), () => drawDocs());
+    function drawDocs() {
+      let list = [...BASE[picked($('dWho')) || 'self']];
+      for (const k of ifs) { const [drop, add] = IF[k]; if (drop) list = list.filter(x => x !== drop); list.push(add); }
+      const ul = $('dList'); ul.replaceChildren();
+      for (const item of list) {
+        const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
+        b.setAttribute('aria-pressed', String(ticked.has(item))); b.textContent = item;
+        b.addEventListener('click', () => { ticked.has(item) ? ticked.delete(item) : ticked.add(item); saveTicks(); drawDocs(); });
+        li.append(b); ul.append(li);
+      }
+      const n = list.filter(x => ticked.has(x)).length;
+      $('dDone').textContent = n === list.length ? '都準備好了。來之前先用 LINE 約時間。' : '準備好 ' + n + ' / ' + list.length + ' 樣。少一樣就要等補件，車子也要多放好幾天。';
+    }
+    drawDocs();
+
+    // 查報廢進度（新系統 /public/status：車牌＋引擎號碼末 4 碼）
+    $('stForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const out = $('sOut'), go = $('sGo');
+      const plate = $('sPlate').value.trim(), code = $('sCode').value.trim();
+      if (!plate || code.length !== 4) { out.innerHTML = '<p class="st-msg">車牌和引擎號碼末 4 碼都要填。</p>'; return; }
+      go.disabled = true; go.textContent = '查詢中…';
+      let r;
+      try {
+        const res = await fetch(D.api + '/public/status', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ plate, code }) });
+        r = await res.json();
+      } catch (_) { r = { found: false, message: '現在查不到，請直接用 LINE 問我們。' }; }
+      go.disabled = false; go.textContent = '查詢';
+      out.replaceChildren();
+      if (!r.found) { const p = document.createElement('p'); p.className = 'st-msg'; p.textContent = r.message || '查不到這台車，請用 LINE 問我們。'; out.append(p); return; }
+      const ol = document.createElement('ol'); ol.className = 'st-steps';
+      for (const s of r.steps) {
+        const li = document.createElement('li'); li.dataset.done = s.done;
+        const b = document.createElement('b'); b.textContent = s.label;
+        const sm = document.createElement('small'); sm.textContent = s.done ? (s.date ? s.date.replace(/-/g, '/') : '完成') : '還沒到這一步';
+        li.append(b, sm); ol.append(li);
+      }
+      out.append(ol);
+      if (r.registry) { const p = document.createElement('p'); p.className = 'st-msg'; p.textContent = '車籍：' + r.registry; out.append(p); }
+      const a = document.createElement('a'); a.className = 'btn sm'; a.href = lineUrl('我想問報廢進度：車牌 ' + plate.toUpperCase()); a.dataset.hit = 'line-ask'; a.textContent = '有問題用 LINE 問';
+      out.append(a);
+      try { navigator.sendBeacon(D.api + '/public/hit', JSON.stringify({ k: 'status' })); } catch (_) {}
+    });
+  }
+}

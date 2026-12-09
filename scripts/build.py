@@ -3,26 +3,60 @@
 只用 Python 標準函式庫。改網頁文字：改 src/ 底下的檔案，再跑 python scripts/build.py。
 """
 
+import hashlib
 import html
 import json
 import os
 import re
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://t3ekaede-beep.github.io/kaichun-metal/"
+# 網站正式網址（12/9 起 kaiqunmetal.com；也可用環境變數 SITE_BASE 蓋過）
+BASE = os.environ.get("SITE_BASE", "https://kaiqunmetal.com/")
 LINE_ID = "@375juggy"
 LINE_ADD = "https://line.me/R/ti/p/" + LINE_ID
+WHATSAPP = "https://wa.me/886978005079"   # 給外國客人（名片英文版同一支）
+# 場內車源：Notion 2026-12-04 起不再維護，車源可能不準，改接新系統前先關著（顯示「盤點中」）
+SHOW_INVENTORY = os.environ.get("SHOW_INVENTORY", "") == "1"   # 2026-12-09 起車源從新系統來（inventory.json source=app）就自動顯示
+# 新系統（車場工作站）的公開路徑：報廢進度查詢、按鈕計數（cloudflare/src/public.js）
+API = os.environ.get("SITE_API", "https://app.kaiqunmetal.com")
+# 線上詢價的零件：代號、名稱、白話說明、選項、組成訊息的寫法（{o} 選項、{n} 名稱）、圖示（48x48 線條）
+PARTS = [
+    ("headlight", "大燈", "車頭兩邊的燈", ["左", "右", "一對"], "{o}{n}", '<path d="M8 18q0-6 8-6h10q8 0 8 12t-8 12H16q-8 0-8-6z"/><path d="M38 16l6-2M38 24h7M38 32l6 2"/>'),
+    ("taillight", "尾燈", "車尾兩邊的燈", ["左", "右", "一對"], "{o}{n}", '<rect x="8" y="14" width="32" height="20" rx="5"/><path d="M8 24h32M20 14v20"/>'),
+    ("mirror", "後照鏡", "車門外面看後面的鏡子", ["左", "右"], "{o}{n}", '<path d="M10 14h22q6 0 6 6v4q0 6-6 6H16q-6 0-6-6z"/><path d="M30 30l6 10"/>'),
+    ("door", "車門", "要講哪一扇", ["左前", "右前", "左後", "右後"], "{o}{n}", '<path d="M10 40V20L20 8h18v32z"/><path d="M12 20h26M30 26h5"/>'),
+    ("hood", "引擎蓋", "車頭前面那片蓋子", [], "{n}", '<path d="M6 30q18-16 36 0"/><path d="M6 30h36l-4 6H10z"/>'),
+    ("bumper", "保險桿", "車頭或車尾最外面那條", ["前", "後"], "{o}{n}", '<path d="M4 22h40v6q0 6-6 6H10q-6 0-6-6z"/><path d="M12 28h24"/>'),
+    ("radiator", "水箱", "引擎前面散熱的那一片", [], "{n}", '<rect x="8" y="10" width="32" height="28" rx="3"/><path d="M14 10v28M20 10v28M26 10v28M32 10v28"/>'),
+    ("ac", "冷氣壓縮機", "冷氣不冷常換的，在引擎旁邊", [], "{n}", '<rect x="6" y="16" width="24" height="18" rx="4"/><circle cx="36" cy="25" r="8"/><circle cx="36" cy="25" r="2.5"/>'),
+    ("alternator", "發電機", "幫電瓶充電的", [], "{n}", '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4"/><path d="M24 10v6M24 32v6M10 24h6M32 24h6"/>'),
+    ("starter", "啟動馬達", "發動車子用的", [], "{n}", '<rect x="6" y="16" width="26" height="16" rx="8"/><path d="M32 20h8v8h-8M40 24h4"/>'),
+    ("ecu", "引擎電腦", "控制引擎的電腦盒", [], "{n}", '<rect x="10" y="12" width="28" height="24" rx="3"/><path d="M16 12V7M24 12V7M32 12V7M16 41v-5M24 41v-5M32 41v-5"/><rect x="18" y="20" width="12" height="8" rx="1"/>'),
+    ("engine", "引擎", "整顆引擎", [], "{n}", '<path d="M8 20h6v-6h16l4 6h6v16H14l-6-6z"/><path d="M4 22v10M18 14v-4h10v4"/>'),
+    ("gearbox", "變速箱", "排檔那一整顆", ["自排", "手排"], "{o}{n}", '<path d="M8 16l10-6h12l10 10v14l-8 6H16l-8-8z"/><circle cx="24" cy="26" r="5"/>'),
+    ("rim", "鋁圈", "輪胎裡面的鋁輪框", ["1 顆", "4 顆一組"], "{n} {o}", '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4"/><path d="M24 8v12M24 28v12M8 24h12M28 24h12M13 13l8 8M27 27l8 8M35 13l-8 8M21 27l-8 8"/>'),
+    ("seat", "座椅", "要講哪一個位子", ["駕駛座", "副駕駛座", "後座"], "{o}{n}", '<path d="M16 6h10q3 0 3 3l-2 21H14z"/><path d="M12 30h22q4 0 4 4v4H10v-4q0-4 2-4zM16 38v4M32 38v4"/>'),
+    ("cluster", "儀表板", "方向盤後面看速度的那塊", [], "{n}", '<rect x="4" y="12" width="40" height="24" rx="8"/><circle cx="16" cy="24" r="6"/><circle cx="32" cy="24" r="6"/><path d="M16 24l3-3M32 24l-2-4"/>'),
+]
+# 名片 Logo（深藍圓角底、金圓、電塔、小貓），頁首和主視覺共用
+LOGO = ('<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1f2e45"/>'
+        '<circle cx="256" cy="297" r="162" fill="#b8975a"/>'
+        '<path transform="translate(176 193) scale(8)" fill="#fafaf7" d="M10 0 L12.2 4 H7.8 Z M8.4 3.6 H11.6 L6.6 24 H3.4 Z M8.4 3.6 H11.6 L16.6 24 H13.4 Z M2.5 7 H17.5 V9.6 H2.5 Z M4.2 13.2 H15.8 V15.8 H4.2 Z M1.5 23.2 H18.5 V26 H1.5 Z"/>'
+        '<path transform="translate(129 53) scale(3.570)" fill="#b8975a" d="M10.40 5.61 L3.50 0.00 L2.74 1.75 L2.30 3.87 L2.00 10.91 L0.91 12.91 L0.41 14.39 L0.00 17.50 L0.41 20.61 L0.91 22.09 L2.48 24.81 L4.41 26.77 L3.47 27.33 L3.09 28.12 L3.01 30.74 L3.20 31.81 L4.04 32.87 L5.38 33.37 L7.00 33.50 L63.00 33.50 L64.83 33.28 L66.66 32.40 L67.74 31.21 L68.62 29.11 L69.00 25.87 L71.62 23.97 L73.33 21.88 L74.59 19.39 L75.37 16.52 L75.63 13.31 L75.48 10.64 L75.00 9.57 L73.84 8.96 L72.55 9.11 L71.62 9.92 L71.46 10.70 L71.76 14.53 L71.36 16.96 L70.62 18.50 L69.90 19.37 L67.99 20.64 L66.88 18.47 L65.30 16.36 L63.33 14.43 L61.00 12.70 L58.34 11.19 L55.37 9.91 L52.12 8.88 L48.63 8.13 L44.91 7.66 L41.00 7.50 L37.13 7.69 L33.52 8.25 L30.19 9.19 L27.15 10.49 L23.16 13.12 L22.00 10.91 L21.70 3.87 L21.26 1.75 L20.50 0.00 L13.99 5.69 L12.00 5.50 Z"/></svg>')
 MAP = ("https://www.google.com/maps/search/?api=1&query=%E9%96%8B%E7%BE%A4%E9%87%91%E5%B1%AC%E8%A1%8C"
        "&query_place_id=ChIJ3XGffF9tbjQRUe3NIeFh1gE")
 # 訪客統計（GoatCounter，不用 cookie、不記個資）。到 goatcounter.com 註冊後，把網站代碼填在這裡；
 # 空字串＝完全不載入統計，LINE 按鈕的計數標記也不會有作用。
 GOATCOUNTER = os.environ.get("GOATCOUNTER_CODE", "")
+# Cloudflare Web Analytics（2026-12-09 開，不用 cookie、不記個資）：看每頁幾個人看。token 是公開的，放網頁裡沒關係
+CF_BEACON = os.environ.get("CF_BEACON", "a3192195524f4c8ebf54f2eaffcf8e47")
 # 詢價格式：客戶須知頁顯示的內容、一鍵 LINE 帶入的內容，都用這一份，改一處就好
 PARTS_FMT = ["【詢價】", "車款＋排氣量＋年份：{car}", "要什麼零件：", "數量：",
              "零件編號或照片：有的話一起傳", "自取或寄送：", "怎麼稱呼："]
-MIN_SHOW = 5          # 一類車少於這個數字，就不列清單，改顯示「整理中」
+MIN_SHOW = 5          # 一類車少於這個數字，就不列清單，改顯示「整理中」（新系統的車源一台就列）
+SOURCE_APP = False
 HOME_INV = 4          # 首頁顯示幾台
 HOME_MODELS = 14      # 首頁顯示幾款（電腦版剛好兩排）
 TYPES = ["房車", "掀背", "休旅", "多人座", "廂型車", "貨車"]
@@ -72,6 +106,8 @@ def nice_time(iso, en=False):
         d = datetime.fromisoformat(iso)
     except (TypeError, ValueError):
         return iso or ""
+    if d.tzinfo:   # 新系統給的是 UTC，換成台灣時間
+        d = d.astimezone(timezone(timedelta(hours=8)))
     if en:
         return d.strftime("%d %b %Y, %H:%M") + " (Taiwan time)"
     return f"{d.year} 年 {d.month} 月 {d.day} 日 {d.hour:02d}:{d.minute:02d}"
@@ -90,7 +126,7 @@ def en_name(m):
 
 # ---------- 卡片 ----------
 
-def model_card(m):
+def model_card(m, href=None):
     alias = f'<small>{e(m["alias"])}</small>' if m.get("alias") else ""
     meta = " ・ ".join(x for x in [m.get("brand_zh") or m.get("brand"), m.get("type"), m.get("cc")] if x)
     tier = f'<span class="tier">{TIER[m["tier"]]}</span>' if m.get("tier") in TIER else ""
@@ -99,8 +135,8 @@ def model_card(m):
     msg = line_msg(parts_fmt(f"{m['name']}　年份："))
     return (f'<article class="card" data-search="{e(search)}" data-brand="{e(m.get("brand"))}" data-type="{e(m.get("type"))}">'
             f'<div class="ph">{photo(m, m["name"])}{tier}</div>'
-            f'<div class="cb"><h3>{e(m["name"])}{alias}</h3><div class="meta">{e(meta)}</div>'
-            f'<div class="acts"><a class="btn sm" href="{e(msg)}">LINE 問零件</a>{credit}</div></div></article>')
+            f'<div class="cb"><h3>{f"<a href=\"{e(href)}\">" if href else ""}{e(m["name"])}{alias}{"</a>" if href else ""}</h3><div class="meta">{e(meta)}</div>'
+            f'<div class="acts"><a class="btn sm" href="{e(msg)}">LINE 問零件</a>{f"<a class=\"more\" href=\"{e(href)}\">看這款 ›</a>" if href else ""}{credit}</div></div></article>')
 
 
 def car_card(c, models, kind):
@@ -141,7 +177,7 @@ def filters(cars, target):
 
 
 def inv_block(cars, models, kind):
-    if len(cars) < MIN_SHOW:
+    if not SHOW_INVENTORY or len(cars) < (1 if SOURCE_APP else MIN_SHOW):
         return empty_state(len(cars), kind)
     gid = f"grid-{kind}"
     return filters(cars, "#" + gid) + f'<div class="cards" id="{gid}">' + "".join(car_card(c, models, kind) for c in cars) + "</div>"
@@ -152,13 +188,90 @@ def mini(m, href, label=None):
             f'<b>{e(label or m["name"])}</b></a>')
 
 
+def slugs(models):
+    """每款車一個網址：英文車名轉小寫（得利卡這種中文名用別名 DELICA），重複的加數字。"""
+    # 網址不能跟著排名變（排名每天會動）：沒有英文名的用車名算出來的固定代碼，撞名也加固定代碼
+    out, used = {}, set()
+    tag = lambda name: hashlib.sha1(name.encode("utf-8")).hexdigest()[:6]
+    for m in sorted(models, key=lambda m: m["name"]):
+        base = m["name"] if m["name"].isascii() else (m.get("alias") or "")
+        slug = re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-") or f"m-{tag(m['name'])}"
+        if slug in used:
+            slug = f"{slug}-{tag(m['name'])}"
+        used.add(slug)
+        out[m["name"]] = slug
+    return out
+
+
+COMMON_PARTS = ["大燈", "尾燈", "後照鏡", "車門", "引擎蓋", "保險桿", "水箱", "冷氣壓縮機", "發電機", "啟動馬達", "引擎電腦", "變速箱", "鋁圈"]
+
+
+def model_page(m, slug_of, models, in_yard):
+    name, brand = m["name"], m.get("brand_zh") or m.get("brand") or ""
+    brand_short = brand.split("（")[0]
+    alias = f'（{e(m["alias"])}）' if m.get("alias") else ""
+    tier = {2: "我們常收這款車，零件比較有機會有。", 1: "這款車我們偶爾會收到。"}.get(m.get("tier"), "這款車我們收過。")
+    facts = "".join(f"<div><small>{k}</small><span>{e(v)}</span></div>" for k, v in
+                    [("品牌", brand), ("車型", m.get("type")), ("排氣量", m.get("cc"))] if v)
+    yard = (f'<p class="yard-now">場內現在有 <b>{in_yard}</b> 台 {e(name)} 零件車，<a href="../inventory.html">看場內車源 ›</a></p>' if in_yard else "")
+    ask_parts = line_msg(parts_fmt(f"{name}　年份："))
+    ask_car = line_msg(f"【報廢車估價】\n車款：{name}\n年份：\n能不能發動：\n照片：車頭、車尾、側面、儀表板各一張（接著傳）")
+    chips_html = "".join(f'<a class="chip" href="{e(line_msg(parts_fmt(f"{name}　年份：").replace("要什麼零件：", "要什麼零件：" + p, 1)))}">{p}</a>' for p in COMMON_PARTS)
+    same = [x for x in models if x is not m and x.get("brand") == m.get("brand")][:12]
+    related = "".join(mini(x, slug_of[x["name"]] + ".html") for x in same)
+    credit = f'<p class="credit">照片：<a href="{e(m["photo_page"])}" rel="nofollow">維基共享資源</a>，是同車款的參考照片。</p>' if m.get("photo") else ""
+    return f'''<section class="page-head model-head"><div class="wrap">
+  <p class="crumb"><a href="../models.html">常收車款</a> › {e(brand_short)}</p>
+  <h1>{e(name)} 中古零件</h1>
+  <p>{e(brand_short)} {e(name)}{alias}的中古零件、報廢車收購。{tier}</p>
+</div></section>
+<section class="band"><div class="wrap model-main">
+  <div class="model-ph">{photo(m, name)}</div>
+  <div>
+    <div class="cgrid facts-grid">{facts}</div>
+    {yard}
+    <div class="btns" style="margin-top:22px"><a class="btn dark" href="{e(ask_parts)}">LINE 問 {e(name)} 零件</a><a class="tlink" href="../ask.html?car={urllib.parse.quote(name)}#parts">用詢價小幫手 ›</a></div>
+    {credit}
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <div class="sec-head"><h2>常有人問的零件</h2><p class="lead">點一下會打開 LINE，零件名稱已經幫你填好，補上年份就能問。零件接單才拆，以 LINE 回覆為準。</p></div>
+  <div class="chips part-chips">{chips_html}</div>
+</div></section>
+<section class="band"><div class="wrap sec">
+  <div><h2>{e(name)} 要報廢？</h2><p class="lead">傳車頭、車尾、側面、儀表板 4 張照片就能估價，可以到府拖車。</p></div>
+  <div class="btns" style="align-self:center"><a class="btn dark" href="{e(ask_car)}">LINE 估價</a><a class="tlink" href="../ask.html?car={urllib.parse.quote(name)}#car">用估價小幫手 ›</a><a class="tlink" href="../ask.html#docs">要帶什麼文件 ›</a></div>
+</div></section>
+{f'<section class="band alt"><div class="wrap"><div class="sec-head"><h2>{e(brand_short)}其他常收車款</h2></div><div class="model-strip">{related}</div></div></section>' if related else ""}'''
+
+
+def car_options(models):
+    seen, out = set(), []
+    for m in models:
+        for v in (m["name"], m.get("alias")):
+            if v and v not in seen:
+                seen.add(v)
+                out.append(f'<option value="{e(v)}">')
+    return "".join(out)
+
+
+def ask_data(models):
+    data = {
+        "line": LINE_ID, "api": API,
+        "models": [{"n": m["name"], "a": m.get("alias") or "", "cc": [c.strip() for c in re.split("[／/]", m.get("cc") or "") if c.strip()]} for m in models],
+        "parts": [{"id": i, "n": n, "d": d, "o": o, "f": f, "svg": svg} for i, n, d, o, f, svg in PARTS],
+        "fmt": PARTS_FMT,
+    }
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
 # ---------- 版型 ----------
 
 SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sil" viewBox="0 0 300 110">'
           '<path fill="currentColor" d="M8 84V62q2-11 22-13l52-4 30-29q6-6 15-6h76q10 0 17 8l28 27 30 5q14 3 14 16v18z"/>'
           '<circle cx="76" cy="84" r="22" fill="currentColor"/><circle cx="234" cy="84" r="22" fill="currentColor"/></symbol></svg>')
 
-NAV_ZH = [("index.html", "首頁"), ("inventory.html", "場內車源"), ("models.html", "常收車款"),
+NAV_ZH = [("index.html", "首頁"), ("ask.html", "線上詢價"), ("inventory.html", "場內車源"), ("models.html", "常收車款"),
           ("guide.html", "客戶須知"), ("about.html", "車場介紹")]
 NAV_EN = [("#stock", "Export stock"), ("#how", "How to buy"), ("#contact", "Contact"), ("../", "中文")]
 
@@ -171,8 +284,10 @@ def mark_clicks(text):
             name = "line-ask-parts" if "%E3%80%90%E8%A9%A2%E5%83%B9" in href else "line-ask"
         else:
             name = "line-add"
-        return f'<a {cls}data-goatcounter-click="{name}" data-goatcounter-no-session="1" href="{href}"'
-    return re.sub(r'<a ((?:class="[^"]*" )?)href="(https://line\.me/[^"]*)"', tag, text)
+        return f'<a {cls}data-hit="{name}" data-goatcounter-click="{name}" data-goatcounter-no-session="1" href="{href}"'
+    text = re.sub(r'<a ((?:class="[^"]*" )?)href="(https://line\.me/[^"]*)"', tag, text)
+    text = re.sub(r'<a ((?:class="[^"]*" )?)href="(https://wa\.me/[^"]*)"', r'<a \1data-hit="whatsapp" href="\2"', text)
+    return re.sub(r'<a ((?:class="[^"]*" )?)href="(https://www\.google\.com/maps/[^"]*)"', r'<a \1data-hit="map" href="\2"', text)
 
 
 def layout(page, body, title, desc, root, lang="zh"):
@@ -185,13 +300,15 @@ def layout(page, body, title, desc, root, lang="zh"):
     line_btn = mark_clicks(f'<a class="cta" href="{LINE_ADD}">{"LINE 詢價" if zh else "LINE"}</a>')
     alt = ""
     contact = (CONTACT_ZH if zh else CONTACT_EN).replace("{{MAP}}", e(MAP)).replace("{{LINE_ADD}}", LINE_ADD)
-    foot = (f'<footer class="ft"><div class="wrap"><span>開群金屬行｜高雄市阿蓮區中正路 16 巷 3-90 號</span>'
+    foot = (f'<footer class="ft"><div class="wrap"><span>開群金屬行 Kaiqun Metal｜高雄市阿蓮區中正路 16 巷 3-90 號</span>'
             f'<nav aria-label="頁尾">' + "".join(f'<a href="{root}{h}">{t}</a>' for h, t in NAV_ZH) + '</nav>'
-            f'<span>價錢以 LINE 報價為準{"｜本站用不使用 cookie 的訪客統計" if GOATCOUNTER else ""}</span></div></footer>') if zh else (
-            f'<footer class="ft"><div class="wrap"><span>Kai-Chun Metal (開群金屬行), Alian District, Kaohsiung, Taiwan</span>'
+            f'<span>價錢以 LINE 報價為準{"｜本站用不使用 cookie 的訪客統計" if GOATCOUNTER or CF_BEACON else ""}</span></div></footer>') if zh else (
+            f'<footer class="ft"><div class="wrap"><span>Kaiqun Metal (開群金屬行), Alian District, Kaohsiung, Taiwan</span>'
             f'<span>Prices are quoted on LINE</span></div></footer>')
     stats = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
              if GOATCOUNTER else "")
+    if CF_BEACON:
+        stats += f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{{\"token\": \"{CF_BEACON}\"}}'></script>"
     body = mark_clicks(body + contact)
     contact = ""
     return f'''<!DOCTYPE html>
@@ -201,7 +318,7 @@ def layout(page, body, title, desc, root, lang="zh"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#f6c400">
+<meta name="theme-color" content="#0b1a33">
 <link rel="canonical" href="{url}">{alt}
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
@@ -216,17 +333,14 @@ def layout(page, body, title, desc, root, lang="zh"):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/site.css">
 {JSONLD if page in ("index.html", "about.html") else ""}
 </head>
-<body>
+<body data-api="{API}">
 <a class="skip" href="#main">{"跳到內容" if zh else "Skip to content"}</a>
 {SPRITE}
 <header class="hdr"><div class="bar">
-<a class="brand" href="{root}index.html"><span class="plate" aria-hidden="true">開</span><b>{"開群金屬行" if zh else "Kai-Chun Metal"}</b></a>
+<a class="brand" href="{root}index.html">{LOGO}<b>{"開群金屬行" if zh else "Kaiqun Metal"}<small>{"Kaiqun Metal" if zh else "開群金屬行"}</small></b></a>
 <nav class="main" aria-label="{"主選單" if zh else "Main"}">{links}</nav>
 {line_btn}
 </div></header>
@@ -246,11 +360,11 @@ CONTACT_ZH = '''<section class="band contact" id="contact"><div class="wrap sec"
   <div>
     <h2>用 LINE 問最快</h2>
     <p class="lead">照客戶須知的格式傳，我們看得懂就能直接報價。現場在拆車的時候常常接不到電話，LINE 留言不會漏掉。</p>
-    <div class="btns" style="margin-top:18px"><a class="btn dark" href="{{LINE_ADD}}">加 LINE 好友</a></div>
+    <div class="btns" style="margin-top:26px"><a class="btn dark" href="{{LINE_ADD}}">加 LINE 好友</a></div>
   </div>
   <div class="cgrid">
     <div><small>LINE ID</small><span>@375juggy</span></div>
-    <div><small>營業時間</small><span class="nw">週一到週五 8:00–17:00</span><br><span class="nw">週六 10:00–17:00</span><br>中午 12:00–13:00 休息，週日公休</div>
+    <div><small>營業時間</small><span class="open-now" data-open hidden></span><span class="nw">週一到週五 8:00–17:00</span><br><span class="nw">週六 10:00–17:00</span><br>中午 12:00–13:00 休息，週日公休</div>
     <div><small>地址</small><span>高雄市阿蓮區中正路 16 巷 3-90 號</span><br><a href="{{MAP}}">用 Google 地圖導航</a></div>
     <div><small>付款</small><span>現金、轉帳</span><br>不開統一發票，可開收據</div>
   </div>
@@ -271,7 +385,7 @@ CONTACT_EN = '''<section class="band contact" id="contact"><div class="wrap sec"
 </div></section>'''
 
 JSONLD = ('<script type="application/ld+json">' + json.dumps({
-    "@context": "https://schema.org", "@type": "AutoPartsStore", "name": "開群金屬行", "url": BASE,
+    "@context": "https://schema.org", "@type": "AutoPartsStore", "name": "開群金屬行", "alternateName": "Kaiqun Metal", "url": BASE,
     "image": BASE + "og.png",
     "description": "高雄阿蓮的汽車回收場：中古零件、報廢車收購。",
     "address": {"@type": "PostalAddress", "streetAddress": "阿蓮里中正路16巷3-90號", "addressLocality": "阿蓮區",
@@ -296,9 +410,11 @@ def main():
     # 外銷已停做（2026-11-24）：Notion 裡被分到外銷的車也當零件車列
     parts = inv.get("parts", []) + inv.get("export", [])
     updated = nice_time(inv.get("updated"))
-    scene = read("src/scene.svg")
+    global SHOW_INVENTORY
+    SHOW_INVENTORY = SHOW_INVENTORY or inv.get("source") == "app"
+    slug_of = slugs(models)
 
-    common = {"{{LINE}}": LINE_ADD, "{{MAP}}": e(MAP), "{{SCENE}}": scene, "{{UPDATED}}": e(updated),
+    common = {"{{LOGO}}": LOGO, "{{WHATSAPP}}": WHATSAPP, "{{LINE}}": LINE_ADD, "{{MAP}}": e(MAP), "{{UPDATED}}": e(updated),
               "{{FMT}}": e(parts_fmt("例 ALTIS 1.8 2013").replace("要什麼零件：", "要什麼零件：例 右前大燈", 1)),
               "{{PARTS_LINE}}": e(line_msg(parts_fmt())),
               "{{N_MODELS}}": str(len(models)), "{{N_PARTS}}": str(len(parts))}
@@ -309,11 +425,13 @@ def main():
         return text
 
     # 首頁
-    if len(parts) >= MIN_SHOW:
+    global SOURCE_APP
+    SOURCE_APP = inv.get("source") == "app"
+    if SHOW_INVENTORY and len(parts) >= (1 if SOURCE_APP else MIN_SHOW):
         home_inv = '<div class="cards">' + "".join(car_card(c, by_name, "parts") for c in parts[:HOME_INV]) + "</div>"
     else:
         home_inv = empty_state(len(parts), "parts")
-    home_models = "".join(mini(m, "models.html") for m in models[:HOME_MODELS])
+    home_models = "".join(mini(m, "models/" + slug_of[m["name"]] + ".html") for m in models[:HOME_MODELS])
 
     # 常收車款篩選
     brands = []
@@ -335,7 +453,10 @@ def main():
          {"{{INV_PARTS}}": inv_block(parts, by_name, "parts")}),
         ("models.html", "models.html", "常收車款｜開群金屬行",
          f"開群金屬行常收的 {len(models)} 款車：ALTIS、CAMRY、VIOS、喜美、得利卡等，零件比較有機會有，LINE 直接問。",
-         {"{{MODELS_GRID}}": "".join(model_card(m) for m in models), "{{BRAND_CHIPS}}": brand_chips, "{{TYPE_CHIPS}}": type_chips}),
+         {"{{MODELS_GRID}}": "".join(model_card(m, "models/" + slug_of[m["name"]] + ".html") for m in models), "{{BRAND_CHIPS}}": brand_chips, "{{TYPE_CHIPS}}": type_chips}),
+        ("ask.html", "ask.html", "線上詢價｜開群金屬行",
+         "買中古零件、賣報廢車，點幾下就幫你寫好 LINE 訊息；報廢要帶的文件清單、報廢進度查詢。",
+         {"{{CAR_OPTIONS}}": car_options(models), "{{ASK_DATA}}": ask_data(models)}),
         ("about.html", "about.html", "車場介紹｜開群金屬行",
          "開群金屬行在高雄阿蓮：一台報廢車進場後怎麼處理、我們守哪些規矩、來車場之前要知道的事。", {}),
     ]
@@ -343,10 +464,22 @@ def main():
         body = fill(read("src/" + src), extra)
         write(out, layout(out, body, title, desc, ""))
 
-    urls = ["", "inventory.html", "models.html", "guide.html", "about.html"]
+    # 每款車一頁（2026-12-09）：讓 Google 搜「ALTIS 中古零件 高雄」找得到
+    counts = {}
+    for c in parts:
+        counts[c.get("model")] = counts.get(c.get("model"), 0) + 1
+    for m in models:
+        slug = slug_of[m["name"]]
+        brand = (m.get("brand_zh") or m.get("brand") or "").split("（")[0]
+        body = model_page(m, slug_of, models, counts.get(m["name"], 0) if SHOW_INVENTORY else 0)
+        write(f"models/{slug}.html", layout(f"models/{slug}.html", body,
+              f"{m['name']} 中古零件、報廢車收購｜高雄阿蓮 開群金屬行",
+              f"{brand} {m['name']}" + (f"（{m['cc']}）" if m.get("cc") else "") + " 中古零件、報廢車收購。高雄阿蓮汽車回收場，LINE @375juggy 詢價，零件接單才拆。", "../"))
+    urls = ["", "ask.html", "inventory.html", "models.html", "guide.html", "about.html"] + [f"models/{slug_of[m['name']]}.html" for m in models]
     day = (inv.get("updated") or "")[:10]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{day}</lastmod></url>" for u in urls) + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
     print(f"網站產生完成：車款 {len(models)}、零件車 {len(parts)}")
 
 
