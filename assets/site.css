@@ -379,7 +379,7 @@ footer.ft a:hover{text-decoration:underline}
 .part-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .25s ease}
 .part-more>.part-opts{min-height:0;overflow:hidden}
 .part.on .part-more{grid-template-rows:1fr;opacity:1}
-@media (prefers-reduced-motion:reduce){.ask-form .chip,.part-btn,.ask-form .chip::before,.part-btn::before,.part-btn::after,.part,.part-more{transition:none;animation:none}.part-btn:hover,.part-btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.ask-form .chip,.part-btn,.part-btn.pop,.part-btn svg,.part-btn small,.ask-form .chip::before,.part-btn::before,.part-btn::after,.part,.part-more{transition:none;animation:none}.part-btn:hover,.part-btn:active{transform:none}}
 .ask-out{border-top:1px solid var(--line);padding-top:22px}
 .ask-out pre{background:var(--panel);border-radius:16px;padding:16px 18px;margin:0 0 16px;font-size:15px;line-height:1.75;white-space:pre-wrap;color:var(--ink)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
