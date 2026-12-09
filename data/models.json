@@ -1,5 +1,6 @@
 {
- "updated": "2026-11-24T14:06+08:00",
+ "updated": "2026-12-09T17:16:59.138Z",
+ "source": "books",
  "models": [
   {
    "name": "ALTIS",
@@ -10,7 +11,7 @@
    "alias": null,
    "cc": "1.6／1.8／2.0",
    "photo": "2008_Toyota_Corolla_Altis_1.8_G_(front),_West_Surabaya.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:2008_Toyota_Corolla_Altis_1.8_G_(front),_West_Surabaya.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:2008_Toyota_Corolla_Altis_1.8_G_(front)%2C_West_Surabaya.jpg",
    "tier": 2,
    "export_whole": 2,
    "export_engine": 1
@@ -24,7 +25,7 @@
    "alias": null,
    "cc": "2.0／2.2／2.4／2.5／3.0／3.5",
    "photo": "2007_Toyota_Camry_(XV40)_2.4_V_(front),_West_Surabaya.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:2007_Toyota_Camry_(XV40)_2.4_V_(front),_West_Surabaya.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:2007_Toyota_Camry_(XV40)_2.4_V_(front)%2C_West_Surabaya.jpg",
    "tier": 2,
    "export_whole": 2,
    "export_engine": 0
@@ -52,7 +53,7 @@
    "alias": null,
    "cc": "1.5",
    "photo": "Toyota_Vios_(G)_(second_generation)_(front),_Serdang.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Vios_(G)_(second_generation)_(front),_Serdang.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Vios_(G)_(second_generation)_(front)%2C_Serdang.jpg",
    "tier": 2,
    "export_whole": 2,
    "export_engine": 1
@@ -74,7 +75,7 @@
   {
    "name": "得利卡",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": null,
    "alias": "DELICA",
@@ -108,7 +109,7 @@
    "alias": null,
    "cc": "1.6／1.8",
    "photo": "Nissan_Sentra_(N16)_(first_generation,_second_facelift)_(front),_Serdang.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Nissan_Sentra_(N16)_(first_generation,_second_facelift)_(front),_Serdang.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Nissan_Sentra_(N16)_(first_generation%2C_second_facelift)_(front)%2C_Serdang.jpg",
    "tier": 2,
    "export_whole": 0,
    "export_engine": 2
@@ -116,7 +117,7 @@
   {
    "name": "GLOBAL LANCER",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "房車",
    "alias": null,
@@ -132,11 +133,11 @@
    "brand": "TOYOTA",
    "brand_zh": "豐田",
    "group": "TOYOTA／LEXUS",
-   "type": "休旅",
+   "type": "多人座",
    "alias": "HILUX SURF",
-   "cc": "2.7／3.0 柴油／3.4",
-   "photo": "Toyota_Hilux_Surf_N180_(facelift).jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Surf_N180_(facelift).jpg",
+   "cc": "1.8／2.4",
+   "photo": null,
+   "photo_page": null,
    "tier": 2,
    "export_whole": 0,
    "export_engine": 2
@@ -150,7 +151,7 @@
    "alias": null,
    "cc": "2.0／2.4／2.5",
    "photo": "2011_Toyota_RAV4_Limited,_front_right,_05-27-2024.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:2011_Toyota_RAV4_Limited,_front_right,_05-27-2024.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:2011_Toyota_RAV4_Limited%2C_front_right%2C_05-27-2024.jpg",
    "tier": 2,
    "export_whole": 2,
    "export_engine": 0
@@ -175,7 +176,7 @@
    "brand_zh": "福特",
    "group": "歐美系",
    "type": "貨車",
-   "alias": null,
+   "alias": "ECONOVAN",
    "cc": null,
    "photo": null,
    "photo_page": null,
@@ -186,7 +187,7 @@
   {
    "name": "堅達",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "貨車",
    "alias": "CANTER",
@@ -206,7 +207,7 @@
    "alias": null,
    "cc": "2.0／2.4／1.5 渦輪",
    "photo": "Honda_CR-V_(third_generation)_(front),_Serdang.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_CR-V_(third_generation)_(front),_Serdang.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_CR-V_(third_generation)_(front)%2C_Serdang.jpg",
    "tier": 1,
    "export_whole": 1,
    "export_engine": 0
@@ -214,7 +215,7 @@
   {
    "name": "福利卡",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": null,
    "alias": "FREECA",
@@ -245,7 +246,7 @@
    "brand_zh": "豐田",
    "group": "TOYOTA／LEXUS",
    "type": "掀背",
-   "alias": null,
+   "alias": "大鴨",
    "cc": "1.5",
    "photo": "Toyota_Yaris_II_front.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_II_front.jpg",
@@ -256,7 +257,7 @@
   {
    "name": "LANCER",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "房車",
    "alias": null,
@@ -332,7 +333,7 @@
    "alias": "TUCSON",
    "cc": "2.0／2.7",
    "photo": "Hyundai_Tucson_2.0_CRDi_(JM)_–_Frontansicht,_14._März_2011,_Wülfrath.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_2.0_CRDi_(JM)_%E2%80%93_Frontansicht,_14._M%C3%A4rz_2011,_W%C3%BClfrath.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_2.0_CRDi_(JM)_%E2%80%93_Frontansicht%2C_14._M%C3%A4rz_2011%2C_W%C3%BClfrath.jpg",
    "tier": 1,
    "export_whole": 0,
    "export_engine": 0
@@ -354,7 +355,7 @@
   {
    "name": "COLT PLUS",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "掀背",
    "alias": null,
@@ -410,7 +411,7 @@
   {
    "name": "威利",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": null,
    "alias": "VARICA",
@@ -444,7 +445,7 @@
    "alias": null,
    "cc": "1.3／1.6",
    "photo": "1993_Suzuki_Carry_4WD_truck_in_White,_front_left.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:1993_Suzuki_Carry_4WD_truck_in_White,_front_left.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:1993_Suzuki_Carry_4WD_truck_in_White%2C_front_left.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -458,7 +459,7 @@
    "alias": null,
    "cc": "2.0／2.7",
    "photo": "Toyota_Innova_(first_generation)_(front),_Kajang.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_(first_generation)_(front),_Kajang.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_(first_generation)_(front)%2C_Kajang.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -472,7 +473,7 @@
    "alias": "喜美（CIVIC）",
    "cc": "1.8／2.0",
    "photo": "Honda_Civic_(eighth_generation)_(front),_Serdang.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_Civic_(eighth_generation)_(front),_Serdang.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_Civic_(eighth_generation)_(front)%2C_Serdang.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -570,7 +571,7 @@
    "alias": "喜美（CIVIC）",
    "cc": null,
    "photo": "Honda_Civic_(seventh_generation)_(front),_Serdang.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_Civic_(seventh_generation)_(front),_Serdang.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_Civic_(seventh_generation)_(front)%2C_Serdang.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -620,7 +621,7 @@
   {
    "name": "VIRAGE",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "房車",
    "alias": "VIRAGE iO",
@@ -648,7 +649,7 @@
   {
    "name": "ZINGER",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "多人座",
    "alias": null,
@@ -696,7 +697,7 @@
    "alias": null,
    "cc": "3.0～4.0 柴油",
    "photo": "Toyota_Dyna_Truck_of_President_Logistics_International_Driving_through_Lane_180,_Binjiang_Street,_Taipei_20151222.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Dyna_Truck_of_President_Logistics_International_Driving_through_Lane_180,_Binjiang_Street,_Taipei_20151222.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Dyna_Truck_of_President_Logistics_International_Driving_through_Lane_180%2C_Binjiang_Street%2C_Taipei_20151222.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -732,7 +733,7 @@
   {
    "name": "GALANT",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "房車",
    "alias": null,
@@ -774,7 +775,7 @@
   {
    "name": "LANCER FORTIS",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "房車",
    "alias": "FORTIS",
@@ -844,7 +845,7 @@
   {
    "name": "OUTLANDER",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "休旅",
    "alias": null,
@@ -858,7 +859,7 @@
   {
    "name": "PAJERO",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "休旅",
    "alias": null,
@@ -906,7 +907,7 @@
    "alias": null,
    "cc": "2.4／3.5",
    "photo": "2005_Toyota_Previa_2.4L_in_White_Pearl_Mica,_front_left.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:2005_Toyota_Previa_2.4L_in_White_Pearl_Mica,_front_left.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:2005_Toyota_Previa_2.4L_in_White_Pearl_Mica%2C_front_left.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -998,7 +999,7 @@
   {
    "name": "菱利",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": null,
    "alias": "VERYCA",
@@ -1015,7 +1016,7 @@
    "brand_zh": "豐田",
    "group": "TOYOTA／LEXUS",
    "type": null,
-   "alias": null,
+   "alias": "AVALON",
    "cc": "3.0／3.5",
    "photo": null,
    "photo_page": null,
@@ -1309,7 +1310,7 @@
    "brand_zh": "福特",
    "group": "歐美系",
    "type": null,
-   "alias": null,
+   "alias": "FIESTA",
    "cc": "1.4／1.5／1.6",
    "photo": null,
    "photo_page": null,
@@ -1320,7 +1321,7 @@
   {
    "name": "幸福力",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "多人座",
    "alias": "SAVRIN",
@@ -1334,7 +1335,7 @@
   {
    "name": "葛蘭德",
    "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華汽車）",
+   "brand_zh": "三菱（中華）",
    "group": "其他日系",
    "type": "房車",
    "alias": "GALANT GRUNDER",
@@ -1367,6 +1368,20 @@
    "type": "房車",
    "alias": "BLUEBIRD",
    "cc": "1.8／2.0",
+   "photo": null,
+   "photo_page": null,
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
+   "name": "S7",
+   "brand": "LUXGEN",
+   "brand_zh": "納智捷",
+   "group": "韓系＋國產",
+   "type": null,
+   "alias": null,
+   "cc": null,
    "photo": null,
    "photo_page": null,
    "tier": 0,
