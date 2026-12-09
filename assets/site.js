@@ -57,6 +57,7 @@
       for (const el of items) {
         let ok = !text || (el.dataset.search || '').includes(text);
         for (const k in state) if (state[k] && el.dataset[k] !== state[k]) ok = false;
+        if (ok && el.hidden) { el.classList.add('kq-back'); el.addEventListener('animationend', () => el.classList.remove('kq-back'), { once: true }); }
         el.hidden = !ok;
         if (ok) shown++;
       }
@@ -296,9 +297,12 @@
       for (const item of list) {
         const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
         b.setAttribute('aria-pressed', String(ticked.has(item))); b.textContent = item;
-        b.addEventListener('click', () => { ticked.has(item) ? ticked.delete(item) : ticked.add(item); saveTicks(); drawDocs(); });
+        b.addEventListener('click', () => { ticked.has(item) ? ticked.delete(item) : ticked.add(item); saveTicks(); b.setAttribute('aria-pressed', String(ticked.has(item))); docsDone(list); });
         li.append(b); ul.append(li);
       }
+      docsDone(list);
+    }
+    function docsDone(list) {
       const n = list.filter(x => ticked.has(x)).length;
       $('dDone').textContent = n === list.length ? '都準備好了。來之前先用 LINE 約時間。' : '準備好 ' + n + ' / ' + list.length + ' 樣。少一樣就要等補件，車子也要多放好幾天。';
     }
@@ -390,9 +394,10 @@
       }
       return wrap;
     };
-    const paint = () => {
+    const paint = (fresh) => {
       log.replaceChildren(render(HELLO));
       for (const t of turns) log.append(t.role === 'user' ? el('div', 'chat-msg me', t.content) : render(t.content));
+      if (fresh && turns.length) log.lastElementChild.classList.add('new');
       // failed：沒問成的那一題和「用 LINE 問」按鈕，畫面留著，但不送給 AI 當前面的對話
       asks.hidden = turns.length > 0;
       log.scrollTop = log.scrollHeight;
@@ -409,25 +414,34 @@
       busy = true; send.disabled = true; input.value = ''; input.style.height = '';
       turns.push({ role: 'user', content: q }); keep();
       const history = turns.filter(t => !t.failed).slice(-12);
-      paint();
-      const wait = el('div', 'chat-msg bot wait'); wait.innerHTML = '<i></i><i></i><i></i>'; log.append(wait); log.scrollTop = log.scrollHeight;
+      paint(true);
+      const wait = el('div', 'chat-msg bot wait new'); wait.innerHTML = '<i></i><i></i><i></i>'; log.append(wait); log.scrollTop = log.scrollHeight;
       let r;
       try {
         const res = await fetch(api + '/public/chat', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ messages: history }) });
         r = await res.json();
       } catch (_) { r = { ok: false }; }
       const reply = r && r.ok ? r.answer : ((r && r.message) || '現在連不上，直接用 LINE @375juggy 問我們最快。') + '\n<<LINE>>\n' + q + '\n<</LINE>>';
-      if (r && r.ok) { turns.push({ role: 'assistant', content: reply }); keep(); paint(); }
-      else { turns[turns.length - 1].failed = true; turns.push({ role: 'assistant', content: reply, failed: true }); keep(); paint(); }
+      if (r && r.ok) { turns.push({ role: 'assistant', content: reply }); keep(); paint(true); }
+      else { turns[turns.length - 1].failed = true; turns.push({ role: 'assistant', content: reply, failed: true }); keep(); paint(true); }
       busy = false; send.disabled = false; input.focus();
     }
     form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); } });
     input.addEventListener('input', () => { input.style.height = ''; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
     // 點了頁面按鈕：先關掉視窗（同一頁只換分頁時，手機才看得到結果），不搶焦點
-    function open(on, quiet) { box.hidden = !on; fab.hidden = on; if (on) { paint(); setTimeout(() => input.focus(), 50); } else if (!quiet) fab.focus(); }
+    const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function open(on, quiet) {
+      fab.hidden = on;
+      if (on) { box.classList.remove('out'); box.hidden = false; paint(); setTimeout(() => input.focus(), 50); return; }
+      if (!quiet) fab.focus();
+      if (box.hidden) return;
+      if (calm()) { box.hidden = true; return; }
+      box.classList.add('out');
+      setTimeout(() => { if (box.classList.contains('out')) { box.hidden = true; box.classList.remove('out'); } }, 170);
+    }
     fab.addEventListener('click', () => open(true));
     box.querySelector('.chat-x').addEventListener('click', () => open(false));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden && !box.classList.contains('out')) open(false); });
   }
 }
