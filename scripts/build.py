@@ -11,9 +11,18 @@ import urllib.parse
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://t3ekaede-beep.github.io/kaichun-metal/"
+# 網站正式網址。搬到 kaiqunmetal.com 那天，DNS 設好之後再改這裡（或設環境變數 SITE_BASE）
+BASE = os.environ.get("SITE_BASE", "https://t3ekaede-beep.github.io/kaichun-metal/")
 LINE_ID = "@375juggy"
 LINE_ADD = "https://line.me/R/ti/p/" + LINE_ID
+WHATSAPP = "https://wa.me/886978005079"   # 給外國客人（名片英文版同一支）
+# 場內車源：Notion 2026-12-04 起不再維護，車源可能不準，改接新系統前先關著（顯示「盤點中」）
+SHOW_INVENTORY = os.environ.get("SHOW_INVENTORY", "") == "1"
+# 名片 Logo（深藍圓角底、金圓、電塔、小貓），頁首和主視覺共用
+LOGO = ('<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1f2e45"/>'
+        '<circle cx="256" cy="297" r="162" fill="#b8975a"/>'
+        '<path transform="translate(176 193) scale(8)" fill="#fafaf7" d="M10 0 L12.2 4 H7.8 Z M8.4 3.6 H11.6 L6.6 24 H3.4 Z M8.4 3.6 H11.6 L16.6 24 H13.4 Z M2.5 7 H17.5 V9.6 H2.5 Z M4.2 13.2 H15.8 V15.8 H4.2 Z M1.5 23.2 H18.5 V26 H1.5 Z"/>'
+        '<path transform="translate(129 53) scale(3.570)" fill="#b8975a" d="M10.40 5.61 L3.50 0.00 L2.74 1.75 L2.30 3.87 L2.00 10.91 L0.91 12.91 L0.41 14.39 L0.00 17.50 L0.41 20.61 L0.91 22.09 L2.48 24.81 L4.41 26.77 L3.47 27.33 L3.09 28.12 L3.01 30.74 L3.20 31.81 L4.04 32.87 L5.38 33.37 L7.00 33.50 L63.00 33.50 L64.83 33.28 L66.66 32.40 L67.74 31.21 L68.62 29.11 L69.00 25.87 L71.62 23.97 L73.33 21.88 L74.59 19.39 L75.37 16.52 L75.63 13.31 L75.48 10.64 L75.00 9.57 L73.84 8.96 L72.55 9.11 L71.62 9.92 L71.46 10.70 L71.76 14.53 L71.36 16.96 L70.62 18.50 L69.90 19.37 L67.99 20.64 L66.88 18.47 L65.30 16.36 L63.33 14.43 L61.00 12.70 L58.34 11.19 L55.37 9.91 L52.12 8.88 L48.63 8.13 L44.91 7.66 L41.00 7.50 L37.13 7.69 L33.52 8.25 L30.19 9.19 L27.15 10.49 L23.16 13.12 L22.00 10.91 L21.70 3.87 L21.26 1.75 L20.50 0.00 L13.99 5.69 L12.00 5.50 Z"/></svg>')
 MAP = ("https://www.google.com/maps/search/?api=1&query=%E9%96%8B%E7%BE%A4%E9%87%91%E5%B1%AC%E8%A1%8C"
        "&query_place_id=ChIJ3XGffF9tbjQRUe3NIeFh1gE")
 # 訪客統計（GoatCounter，不用 cookie、不記個資）。到 goatcounter.com 註冊後，把網站代碼填在這裡；
@@ -141,7 +150,7 @@ def filters(cars, target):
 
 
 def inv_block(cars, models, kind):
-    if len(cars) < MIN_SHOW:
+    if not SHOW_INVENTORY or len(cars) < MIN_SHOW:
         return empty_state(len(cars), kind)
     gid = f"grid-{kind}"
     return filters(cars, "#" + gid) + f'<div class="cards" id="{gid}">' + "".join(car_card(c, models, kind) for c in cars) + "</div>"
@@ -185,10 +194,10 @@ def layout(page, body, title, desc, root, lang="zh"):
     line_btn = mark_clicks(f'<a class="cta" href="{LINE_ADD}">{"LINE 詢價" if zh else "LINE"}</a>')
     alt = ""
     contact = (CONTACT_ZH if zh else CONTACT_EN).replace("{{MAP}}", e(MAP)).replace("{{LINE_ADD}}", LINE_ADD)
-    foot = (f'<footer class="ft"><div class="wrap"><span>開群金屬行｜高雄市阿蓮區中正路 16 巷 3-90 號</span>'
+    foot = (f'<footer class="ft"><div class="wrap"><span>開群金屬行 Kaiqun Metal｜高雄市阿蓮區中正路 16 巷 3-90 號</span>'
             f'<nav aria-label="頁尾">' + "".join(f'<a href="{root}{h}">{t}</a>' for h, t in NAV_ZH) + '</nav>'
             f'<span>價錢以 LINE 報價為準{"｜本站用不使用 cookie 的訪客統計" if GOATCOUNTER else ""}</span></div></footer>') if zh else (
-            f'<footer class="ft"><div class="wrap"><span>Kai-Chun Metal (開群金屬行), Alian District, Kaohsiung, Taiwan</span>'
+            f'<footer class="ft"><div class="wrap"><span>Kaiqun Metal (開群金屬行), Alian District, Kaohsiung, Taiwan</span>'
             f'<span>Prices are quoted on LINE</span></div></footer>')
     stats = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
              if GOATCOUNTER else "")
@@ -201,7 +210,7 @@ def layout(page, body, title, desc, root, lang="zh"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#f6c400">
+<meta name="theme-color" content="#0b1a33">
 <link rel="canonical" href="{url}">{alt}
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
@@ -216,9 +225,6 @@ def layout(page, body, title, desc, root, lang="zh"):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/site.css">
 {JSONLD if page in ("index.html", "about.html") else ""}
 </head>
@@ -226,7 +232,7 @@ def layout(page, body, title, desc, root, lang="zh"):
 <a class="skip" href="#main">{"跳到內容" if zh else "Skip to content"}</a>
 {SPRITE}
 <header class="hdr"><div class="bar">
-<a class="brand" href="{root}index.html"><span class="plate" aria-hidden="true">開</span><b>{"開群金屬行" if zh else "Kai-Chun Metal"}</b></a>
+<a class="brand" href="{root}index.html">{LOGO}<b>{"開群金屬行" if zh else "Kaiqun Metal"}<small>{"Kaiqun Metal" if zh else "開群金屬行"}</small></b></a>
 <nav class="main" aria-label="{"主選單" if zh else "Main"}">{links}</nav>
 {line_btn}
 </div></header>
@@ -246,7 +252,7 @@ CONTACT_ZH = '''<section class="band contact" id="contact"><div class="wrap sec"
   <div>
     <h2>用 LINE 問最快</h2>
     <p class="lead">照客戶須知的格式傳，我們看得懂就能直接報價。現場在拆車的時候常常接不到電話，LINE 留言不會漏掉。</p>
-    <div class="btns" style="margin-top:18px"><a class="btn dark" href="{{LINE_ADD}}">加 LINE 好友</a></div>
+    <div class="btns" style="margin-top:26px"><a class="btn dark" href="{{LINE_ADD}}">加 LINE 好友</a></div>
   </div>
   <div class="cgrid">
     <div><small>LINE ID</small><span>@375juggy</span></div>
@@ -271,7 +277,7 @@ CONTACT_EN = '''<section class="band contact" id="contact"><div class="wrap sec"
 </div></section>'''
 
 JSONLD = ('<script type="application/ld+json">' + json.dumps({
-    "@context": "https://schema.org", "@type": "AutoPartsStore", "name": "開群金屬行", "url": BASE,
+    "@context": "https://schema.org", "@type": "AutoPartsStore", "name": "開群金屬行", "alternateName": "Kaiqun Metal", "url": BASE,
     "image": BASE + "og.png",
     "description": "高雄阿蓮的汽車回收場：中古零件、報廢車收購。",
     "address": {"@type": "PostalAddress", "streetAddress": "阿蓮里中正路16巷3-90號", "addressLocality": "阿蓮區",
@@ -298,7 +304,7 @@ def main():
     updated = nice_time(inv.get("updated"))
     scene = read("src/scene.svg")
 
-    common = {"{{LINE}}": LINE_ADD, "{{MAP}}": e(MAP), "{{SCENE}}": scene, "{{UPDATED}}": e(updated),
+    common = {"{{LOGO}}": LOGO, "{{WHATSAPP}}": WHATSAPP, "{{LINE}}": LINE_ADD, "{{MAP}}": e(MAP), "{{SCENE}}": scene, "{{UPDATED}}": e(updated),
               "{{FMT}}": e(parts_fmt("例 ALTIS 1.8 2013").replace("要什麼零件：", "要什麼零件：例 右前大燈", 1)),
               "{{PARTS_LINE}}": e(line_msg(parts_fmt())),
               "{{N_MODELS}}": str(len(models)), "{{N_PARTS}}": str(len(parts))}
@@ -309,7 +315,7 @@ def main():
         return text
 
     # 首頁
-    if len(parts) >= MIN_SHOW:
+    if SHOW_INVENTORY and len(parts) >= MIN_SHOW:
         home_inv = '<div class="cards">' + "".join(car_card(c, by_name, "parts") for c in parts[:HOME_INV]) + "</div>"
     else:
         home_inv = empty_state(len(parts), "parts")
@@ -347,6 +353,7 @@ def main():
     day = (inv.get("updated") or "")[:10]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{day}</lastmod></url>" for u in urls) + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
     print(f"網站產生完成：車款 {len(models)}、零件車 {len(parts)}")
 
 

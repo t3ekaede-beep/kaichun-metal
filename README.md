@@ -1,6 +1,16 @@
 # 開群金屬行 客戶網站
 
-公開網址：https://t3ekaede-beep.github.io/kaichun-metal/
+公開網址：https://t3ekaede-beep.github.io/kaichun-metal/ （之後搬到 https://kaiqunmetal.com/ ）
+
+## 外觀（2026-12 改版）
+
+跟名片、LINE 頭像同一套：深藍漸層主視覺、名片 Logo（金圓＋電塔＋小貓）、品牌藍按鈕、圓角卡片、捲動淡入。
+樣式都在 `assets/site.css`，主視覺插圖在 `src/scene.svg`，Logo 在 `scripts/build.py` 的 `LOGO`。
+
+## 開關
+
+- `SITE_BASE`：正式網址（預設 github.io）。kaiqunmetal.com 的 DNS 設好後改成 `https://kaiqunmetal.com/`。
+- `SHOW_INVENTORY=1`：才顯示場內車源清單。Notion 2026-12-04 起不再維護，改接新系統前先關著。
 
 ## 頁面
 

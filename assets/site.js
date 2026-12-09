@@ -79,3 +79,21 @@
     apply();
   }
 }
+
+// 捲到才淡入（蘋果官網那種）；不喜歡動畫的系統設定會直接顯示
+{
+  const sel = '.rv, .sec-head, .card, .mini, .box, .faq div, .route li, .tile, .copybox, .tbl, .empty';
+  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.hero'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    document.documentElement.classList.add('rv-on');
+    const io = new IntersectionObserver(entries => {
+      for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el, i) => {
+      el.classList.add('rv');
+      el.style.transitionDelay = `${Math.min(i % 6, 5) * 60}ms`;
+      io.observe(el);
+    });
+  }
+}
