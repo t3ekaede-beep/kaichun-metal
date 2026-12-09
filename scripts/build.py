@@ -11,8 +11,8 @@ import urllib.parse
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# 網站正式網址。搬到 kaiqunmetal.com 那天，DNS 設好之後再改這裡（或設環境變數 SITE_BASE）
-BASE = os.environ.get("SITE_BASE", "https://t3ekaede-beep.github.io/kaichun-metal/")
+# 網站正式網址（12/9 起 kaiqunmetal.com；也可用環境變數 SITE_BASE 蓋過）
+BASE = os.environ.get("SITE_BASE", "https://kaiqunmetal.com/")
 LINE_ID = "@375juggy"
 LINE_ADD = "https://line.me/R/ti/p/" + LINE_ID
 WHATSAPP = "https://wa.me/886978005079"   # 給外國客人（名片英文版同一支）
