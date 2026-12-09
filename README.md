@@ -28,15 +28,17 @@
 
 `.github/workflows/update.yml` 每天台灣時間 6:17 執行：
 
-1. `scripts/fetch_notion.py`：用 Notion API 讀「案件」「車款圖鑑」「車款行情」「品牌」，只留可以公開的欄位，寫成 `data/*.json`。
+1. `scripts/fetch_catalog.py`（2026-12-10 起）：從新系統 `https://app.kaiqunmetal.com/public/catalog` 抓車款（開群帳務的車款圖鑑），寫成 `data/models.json`。「常收／偶爾收」照 Ragic 最近一年整台外銷、引擎外銷賣了幾筆。改車款資料要改工作站 repo 的 `cloudflare/src/company/catalog_seed.js`，不是 Notion。
+   `scripts/fetch_inventory.py`：從新系統抓場內零件車，寫成 `data/inventory.json`。
+   `scripts/fetch_notion.py` 不再跑（Notion 12/4 起不維護），留著備查。
 2. `scripts/build.py`：用 `data/*.json` 和 `src/*.html` 產生網頁。
 3. 資料有變就存回儲存庫，再發布到 GitHub Pages。
 
 需要：
-- 儲存庫 Settings → Secrets and variables → Actions，有一個 `NOTION_TOKEN`（Notion 內部整合的金鑰，只給「讀取內容」權限）。
+- 不用金鑰：新系統的兩條公開路徑不用登入，也不回個資、金額。（以前的 `NOTION_TOKEN` 不再用到，留著也沒關係。）
 - Settings → Pages → Source 選 **GitHub Actions**。
 
-沒有 `NOTION_TOKEN` 時，會用儲存庫裡現有的 `data/*.json` 產生網頁。
+新系統抓不到時，會用儲存庫裡現有的 `data/*.json` 產生網頁。
 
 ## 公開規則
 

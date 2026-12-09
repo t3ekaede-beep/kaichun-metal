@@ -1,6 +1,6 @@
 name: 每日更新網站
 
-# 每天台灣時間早上 6:17 從 Notion 抓車款、從新系統抓場內車源，重新產生網頁並發布。
+# 每天台灣時間早上 6:17 從新系統抓車款（開群帳務的車款圖鑑）和場內車源，重新產生網頁並發布。
 # 改網頁（推到 main）時也會跑一次。也可以在 Actions 頁面按「Run workflow」手動跑。
 on:
   schedule:
@@ -21,8 +21,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,10 +28,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 從 Notion 抓資料
-        if: env.NOTION_TOKEN != ''
+      # 車款改接新系統（2026-12-10）：開群帳務的車款圖鑑＋Ragic 分級。Notion 不再維護，不讀了（fetch_notion.py 留著備查）
+      - name: 從新系統抓車款
         continue-on-error: true
-        run: python scripts/fetch_notion.py
+        run: python scripts/fetch_catalog.py
 
       # 場內車源改接新系統（2026-12-09）：抓得到就蓋掉上面 Notion 的車源，抓不到就照舊
       - name: 從新系統抓場內車源
