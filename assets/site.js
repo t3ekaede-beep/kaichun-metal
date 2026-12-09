@@ -349,7 +349,7 @@
     const ASKS = ['報廢車要帶什麼文件？', '怎麼買零件？', '場內有 ALTIS 嗎？', '可以到府拖車嗎？'];
     let turns = [];
     try { turns = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (_) { turns = []; }
-    const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(turns.slice(-12))); } catch (_) {} };
+    const keep = () => { turns = turns.slice(-24); try { sessionStorage.setItem(KEY, JSON.stringify(turns)); } catch (_) {} };
 
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const fab = el('button', 'chat-fab');
@@ -377,7 +377,6 @@
         const pre = el('pre', 'chat-draft', m);
         const a = el('a', 'chat-line', '用 LINE 傳這段');
         a.href = lineUrl(m); a.target = '_blank'; a.rel = 'noopener'; a.dataset.hit = 'line-ask';
-        a.addEventListener('click', () => { try { navigator.sendBeacon(api + '/public/hit', JSON.stringify({ k: 'line-ask' })); } catch (_) {} });
         wrap.append(pre, a);
       }
       if (pages.length) {
@@ -390,6 +389,7 @@
     const paint = () => {
       log.replaceChildren(render(HELLO));
       for (const t of turns) log.append(t.role === 'user' ? el('div', 'chat-msg me', t.content) : render(t.content));
+      // failed：沒問成的那一題和「用 LINE 問」按鈕，畫面留著，但不送給 AI 當前面的對話
       asks.hidden = turns.length > 0;
       log.scrollTop = log.scrollHeight;
     };
@@ -404,16 +404,17 @@
       if (!q || busy) return;
       busy = true; send.disabled = true; input.value = ''; input.style.height = '';
       turns.push({ role: 'user', content: q }); keep();
+      const history = turns.filter(t => !t.failed).slice(-12);
       paint();
       const wait = el('div', 'chat-msg bot wait'); wait.innerHTML = '<i></i><i></i><i></i>'; log.append(wait); log.scrollTop = log.scrollHeight;
       let r;
       try {
-        const res = await fetch(api + '/public/chat', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ messages: turns.slice(-12) }) });
+        const res = await fetch(api + '/public/chat', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ messages: history }) });
         r = await res.json();
       } catch (_) { r = { ok: false }; }
       const reply = r && r.ok ? r.answer : ((r && r.message) || '現在連不上，直接用 LINE @375juggy 問我們最快。') + '\n<<LINE>>\n' + q + '\n<</LINE>>';
       if (r && r.ok) { turns.push({ role: 'assistant', content: reply }); keep(); paint(); }
-      else { turns.pop(); keep(); paint(); log.append(el('div', 'chat-msg me', q), render(reply)); log.scrollTop = log.scrollHeight; }
+      else { turns[turns.length - 1].failed = true; turns.push({ role: 'assistant', content: reply, failed: true }); keep(); paint(); }
       busy = false; send.disabled = false; input.focus();
     }
     form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
