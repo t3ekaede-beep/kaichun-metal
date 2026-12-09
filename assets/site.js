@@ -330,3 +330,98 @@
     });
   }
 }
+
+// 線上客服（2026-12-09）：右下角小視窗，問新系統 /public/chat（AI 只照公開規定回答、不報價），
+// 對話只存在這個分頁（sessionStorage），不存到伺服器。回答裡的 <<LINE>>…<</LINE>> 變成「用 LINE 傳」按鈕、<<PAGE:…>> 變成頁面按鈕
+{
+  const api = document.body.dataset.api;
+  if (api) {
+    const LINE = '@375juggy';
+    const lineUrl = t => 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE) + '/?' + encodeURIComponent(t);
+    const PAGES = {
+      'ask.html#parts': '買零件：看圖挑零件', 'ask.html#car': '報廢車估價', 'ask.html#docs': '要帶的文件清單',
+      'ask.html#status': '查報廢進度', 'inventory.html': '場內車源', 'models.html': '常收車款',
+      'guide.html': '客戶須知', 'about.html': '車場介紹、怎麼來'
+    };
+    const KEY = 'kq-chat';
+    const MAX = 400;
+    const HELLO = '你好，我是開群的線上小幫手。可以問我怎麼買零件、報廢要帶什麼、營業時間，或場內有沒有某款車。價錢要看車況，會幫你整理好用 LINE 傳給我們報價。';
+    const ASKS = ['報廢車要帶什麼文件？', '怎麼買零件？', '場內有 ALTIS 嗎？', '可以到府拖車嗎？'];
+    let turns = [];
+    try { turns = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (_) { turns = []; }
+    const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(turns.slice(-12))); } catch (_) {} };
+
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const fab = el('button', 'chat-fab');
+    fab.type = 'button';
+    fab.setAttribute('aria-label', '打開線上客服');
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/><circle cx="8.5" cy="9.5" r="1.2" fill="#fff"/><circle cx="12" cy="9.5" r="1.2" fill="#fff"/><circle cx="15.5" cy="9.5" r="1.2" fill="#fff"/></svg><span>線上客服</span>';
+    const box = el('section', 'chat-box');
+    box.hidden = true;
+    box.setAttribute('aria-label', '線上客服');
+    box.innerHTML = '<header><div><b>線上小幫手</b><small>AI 自動回覆・價錢由專人在 LINE 報</small></div><button type="button" class="chat-x" aria-label="關閉">×</button></header><div class="chat-log" aria-live="polite"></div><div class="chat-asks"></div><form class="chat-form"><textarea rows="1" maxlength="' + MAX + '" placeholder="想問什麼？" aria-label="輸入問題"></textarea><button type="submit" aria-label="送出">送出</button></form><p class="chat-note">請不要打身分證字號、電話。回答僅供參考，以 LINE 回覆為準。</p>';
+    document.body.append(fab, box);
+    const log = box.querySelector('.chat-log'), asks = box.querySelector('.chat-asks'), form = box.querySelector('form'), input = form.querySelector('textarea'), send = form.querySelector('button');
+
+    // 回答文字 → 段落＋按鈕（只認固定的頁面，LINE 訊息一律用我們的帳號）
+    const render = text => {
+      const wrap = el('div', 'chat-msg bot');
+      let rest = String(text || '');
+      const lines = [];
+      rest = rest.replace(/<<LINE>>\s*([\s\S]*?)\s*<<\/LINE>>/g, (_, m) => { lines.push(m.trim()); return ''; });
+      const pages = [];
+      rest = rest.replace(/<<PAGE:([^>\s]+)>>[^\n]*/g, (_, p) => { if (PAGES[p] && !pages.includes(p)) pages.push(p); return ''; });
+      rest = rest.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\n{3,}/g, '\n\n').trim();
+      if (rest) for (const para of rest.split(/\n{2,}/)) wrap.append(el('p', null, para));
+      for (const m of lines) {
+        const pre = el('pre', 'chat-draft', m);
+        const a = el('a', 'chat-line', '用 LINE 傳這段');
+        a.href = lineUrl(m); a.target = '_blank'; a.rel = 'noopener'; a.dataset.hit = 'line-ask';
+        a.addEventListener('click', () => { try { navigator.sendBeacon(api + '/public/hit', JSON.stringify({ k: 'line-ask' })); } catch (_) {} });
+        wrap.append(pre, a);
+      }
+      if (pages.length) {
+        const row = el('div', 'chat-pages');
+        for (const p of pages) { const a = el('a', 'chat-page', PAGES[p] + ' ›'); a.href = '/' + p; row.append(a); }
+        wrap.append(row);
+      }
+      return wrap;
+    };
+    const paint = () => {
+      log.replaceChildren(render(HELLO));
+      for (const t of turns) log.append(t.role === 'user' ? el('div', 'chat-msg me', t.content) : render(t.content));
+      asks.hidden = turns.length > 0;
+      log.scrollTop = log.scrollHeight;
+    };
+    for (const q of ASKS) {
+      const b = el('button', 'chip', q); b.type = 'button';
+      b.addEventListener('click', () => ask(q));
+      asks.append(b);
+    }
+    let busy = false;
+    async function ask(q) {
+      q = q.trim().slice(0, MAX);
+      if (!q || busy) return;
+      busy = true; send.disabled = true; input.value = ''; input.style.height = '';
+      turns.push({ role: 'user', content: q }); keep();
+      paint();
+      const wait = el('div', 'chat-msg bot wait'); wait.innerHTML = '<i></i><i></i><i></i>'; log.append(wait); log.scrollTop = log.scrollHeight;
+      let r;
+      try {
+        const res = await fetch(api + '/public/chat', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ messages: turns.slice(-12) }) });
+        r = await res.json();
+      } catch (_) { r = { ok: false }; }
+      const reply = r && r.ok ? r.answer : ((r && r.message) || '現在連不上，直接用 LINE @375juggy 問我們最快。') + '\n<<LINE>>\n' + q + '\n<</LINE>>';
+      if (r && r.ok) { turns.push({ role: 'assistant', content: reply }); keep(); paint(); }
+      else { turns.pop(); keep(); paint(); log.append(el('div', 'chat-msg me', q), render(reply)); log.scrollTop = log.scrollHeight; }
+      busy = false; send.disabled = false; input.focus();
+    }
+    form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); } });
+    input.addEventListener('input', () => { input.style.height = ''; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
+    const open = on => { box.hidden = !on; fab.hidden = on; if (on) { paint(); setTimeout(() => input.focus(), 50); } else fab.focus(); };
+    fab.addEventListener('click', () => open(true));
+    box.querySelector('.chat-x').addEventListener('click', () => open(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
+  }
+}
