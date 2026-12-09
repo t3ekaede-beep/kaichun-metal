@@ -83,7 +83,7 @@
 // 捲到才淡入（蘋果官網那種）；不喜歡動畫的系統設定會直接顯示
 {
   const sel = '.rv, .sec-head, .card, .mini, .box, .faq div, .route li, .tile, .copybox, .tbl, .empty';
-  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.hero'));
+  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.hero, [data-sc]'));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
     document.documentElement.classList.add('rv-on');
@@ -95,5 +95,42 @@
       el.style.transitionDelay = `${Math.min(i % 6, 5) * 60}ms`;
       io.observe(el);
     });
+  }
+}
+
+// 往下拉的動畫：依捲動進度設 CSS 變數（--hp 主視覺、--p 各區塊），蘋果展示頁那種
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero');
+  const blocks = [...document.querySelectorAll('[data-sc]')];
+  if (!reduce && (hero || blocks.length)) {
+    document.documentElement.classList.add('sc-on');
+    const clamp = v => Math.max(0, Math.min(1, v));
+    document.querySelectorAll('[data-sc=strip] .mini').forEach((m, i) => m.style.setProperty('--d', [40, 90, 60, 120, 70, 100][i % 6]));
+    const story = blocks.find(b => b.dataset.sc === 'story');
+    const words = story ? [...story.querySelectorAll('.story-txt span')] : [];
+    let ticking = false;
+    const run = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      if (hero) hero.style.setProperty('--hp', clamp(window.scrollY / (hero.offsetHeight * .9)).toFixed(3));
+      for (const b of blocks) {
+        const r = b.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) continue;
+        let p;
+        if (b.dataset.sc === 'story') {
+          p = clamp(-r.top / (r.height - vh));
+          const n = words.length;
+          words.forEach((w, i) => w.classList.toggle('lit', p > (i + .3) / (n + .3)));
+        } else {
+          p = clamp((vh - r.top) / (vh * .75));
+        }
+        b.style.setProperty('--p', p.toFixed(3));
+      }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    run();
   }
 }
