@@ -361,6 +361,25 @@ footer.ft a:hover{text-decoration:underline}
 .part-btn small{font-size:12.5px;line-height:1.4;color:var(--mut)}
 .part-btn[aria-pressed=true] small{color:rgba(255,255,255,.8)}
 .part-opts .chip{min-height:32px;padding:0 12px;font-size:14px}
+/* 12/9 選零件的過渡：漸層淡入、輕輕彈一下、右上角打勾、選項慢慢展開 */
+.ask-form .chip,.part-btn{position:relative;isolation:isolate;overflow:hidden;transition:background .25s ease,color .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.ask-form .chip::before,.part-btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--g-btn);opacity:0;transition:opacity .28s ease}
+.ask-form .chip[aria-pressed=true],.part-btn[aria-pressed=true]{background:var(--panel);color:#fff}
+.ask-form .chip[aria-pressed=true]::before,.part-btn[aria-pressed=true]::before{opacity:1}
+.part-btn svg,.part-btn small{transition:color .25s ease}
+.part-btn:hover{transform:translateY(-1px)}
+.part-btn:active{transform:scale(.97)}
+.part-btn[aria-pressed=true]{box-shadow:0 8px 22px rgba(36,71,127,.25)}
+.part-btn.pop{animation:kq-pick .34s cubic-bezier(.2,.8,.2,1)}
+.part-btn::after{content:"";position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324477f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;opacity:0;transform:scale(.4);transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1.4)}
+.part-btn[aria-pressed=true]::after{opacity:1;transform:scale(1)}
+@keyframes kq-pick{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.part{gap:0;transition:gap .3s ease}
+.part.on{gap:8px}
+.part-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .25s ease}
+.part-more>.part-opts{min-height:0;overflow:hidden}
+.part.on .part-more{grid-template-rows:1fr;opacity:1}
+@media (prefers-reduced-motion:reduce){.ask-form .chip,.part-btn,.ask-form .chip::before,.part-btn::before,.part-btn::after,.part,.part-more{transition:none;animation:none}.part-btn:hover,.part-btn:active{transform:none}}
 .ask-out{border-top:1px solid var(--line);padding-top:22px}
 .ask-out pre{background:var(--panel);border-radius:16px;padding:16px 18px;margin:0 0 16px;font-size:15px;line-height:1.75;white-space:pre-wrap;color:var(--ink)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}

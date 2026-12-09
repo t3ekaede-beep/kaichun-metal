@@ -212,17 +212,21 @@
       const name = document.createElement('b'); name.textContent = p.n; const desc = document.createElement('small'); desc.textContent = p.d;
       b.append(name, desc); card.append(b);
       if (p.o.length) {
-        const opts = document.createElement('div'); opts.className = 'chips part-opts'; opts.hidden = true;
+        const opts = document.createElement('div'); opts.className = 'chips part-opts';
         for (const o of p.o) { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.dataset.v = o; c.textContent = o; c.setAttribute('aria-pressed', 'false'); opts.append(c); }
         one(opts, () => { sel.set(p.id, picked(opts)); partsMsg(); });
-        card.append(opts);
+        const more = document.createElement('div'); more.className = 'part-more'; more.inert = true; more.append(opts);
+        card.append(more);
       }
       b.addEventListener('click', () => {
         const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
-        const opts = card.querySelector('.part-opts'); if (opts) opts.hidden = !on;
+        card.classList.toggle('on', on);
+        b.classList.remove('pop'); if (on) { void b.offsetWidth; b.classList.add('pop'); }
+        const opts = card.querySelector('.part-opts'); if (opts) opts.parentElement.inert = !on;
         if (on) sel.set(p.id, opts ? picked(opts) : ''); else sel.delete(p.id);
         partsMsg();
       });
+      b.addEventListener('animationend', () => b.classList.remove('pop'));
       grid.append(card);
     }
     const ccBox = $('pCc');
