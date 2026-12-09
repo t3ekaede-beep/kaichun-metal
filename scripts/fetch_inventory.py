@@ -37,13 +37,14 @@ def main():
     out = []
     for c in parts:
         model = str(c.get("model") or "").strip()
-        if not model:
+        # 工作站辨識不出的車款會寫「（認不出）」這種括號字，不列給客人看
+        if not model or model.startswith(("（", "(")) or "認不出" in model:
             continue
         m = by.get(model.upper())
         out.append({
             "ref": str(c.get("ref") or ""),
             "model": m["name"] if m else model,
-            "brand": c.get("brand") or (m and m.get("brand")),
+            "brand": (c.get("brand") if c.get("brand") and not str(c.get("brand")).startswith(("（", "(")) else None) or (m and m.get("brand")),
             "year": c.get("year") if isinstance(c.get("year"), int) else None,
             "type": m.get("type") if m else None,
             "color": None,
