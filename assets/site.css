@@ -298,7 +298,7 @@ footer.ft a:hover{text-decoration:underline}
 .hero .eyebrow{width:fit-content;margin-left:auto;margin-right:auto}
 
 /* ===== 12/9 往下拉的動畫（蘋果展示頁那種）：JS 依捲動進度設 --p，sc-on 才啟用 ===== */
-.story{position:relative;height:230vh;background:#fff}
+.story{position:relative;height:160vh;background:#fff}
 .story-in{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
 .story-in::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at calc(20% + var(--p,0)*60%) 50%,rgba(186,215,255,.45),transparent 70%);pointer-events:none}
 .story .wrap{position:relative;max-width:980px;padding:0 max(5vw,20px);box-sizing:border-box;width:100%}
@@ -319,7 +319,7 @@ footer.ft a:hover{text-decoration:underline}
 .sc-on [data-sc=visit] .taxi{transform:rotateX(calc((1 - var(--p,0))*18deg)) translate3d(0,calc((1 - var(--p,0))*110px),0)}
 .sc-on [data-sc=strip] .mini{transform:translate3d(0,calc((1 - var(--p,0))*var(--d,0)*1px),0)}
 @media (max-width:760px){
- .story{height:200vh}
+ .story{height:150vh}
  .sc-on [data-sc=svc] .svc-card,.sc-on [data-sc=svc] .svc-card.dark{transform:translate3d(0,calc((1 - var(--p,0))*50px),0) scale(calc(.94 + var(--p,0)*.06))}
 }
 

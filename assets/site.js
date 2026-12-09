@@ -121,7 +121,7 @@
         if (b.dataset.sc === 'story') {
           p = clamp(-r.top / (r.height - vh));
           const n = words.length;
-          words.forEach((w, i) => w.classList.toggle('lit', p > (i + .3) / (n + .3)));
+          words.forEach((w, i) => w.classList.toggle('lit', p > (i + .5) / (n + .5) * .8));
         } else {
           p = clamp((vh - r.top) / (vh * .75));
         }
