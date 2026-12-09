@@ -445,3 +445,20 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden && !box.classList.contains('out')) open(false); });
   }
 }
+
+// 按「用 LINE 傳」時順便把訊息複製起來：萬一 LINE 帶進去的字變成問號，清掉貼上就好
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href*="line.me/R/oaMessage/"]');
+  if (!a) return;
+  const i = a.href.indexOf('/?');
+  if (i < 0 || !navigator.clipboard) return;
+  let text = '';
+  try { text = decodeURIComponent(a.href.slice(i + 2)); } catch (_) { return; }
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    let t = document.querySelector('.kq-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'kq-toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+    t.textContent = '訊息也複製好了。LINE 裡的字如果不對，清掉後貼上就可以。';
+    t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 6000);
+  }, () => {});
+});

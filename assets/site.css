@@ -493,3 +493,6 @@ footer.ft a:hover{text-decoration:underline}
 .chat-msg.new{animation:kq-in .25s ease-out}
 /* 手機或電腦開了「減少動態」：全部直接切換 */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* 用 LINE 傳之後的提示 */
+.kq-toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:60;max-width:min(420px,calc(100vw - 32px));padding:12px 18px;border-radius:16px;background:rgba(29,29,31,.92);color:#fff;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .25s ease,transform .25s ease}
+.kq-toast.on{opacity:1;transform:translate(-50%,0)}
