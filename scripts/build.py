@@ -3,6 +3,7 @@
 只用 Python 標準函式庫。改網頁文字：改 src/ 底下的檔案，再跑 python scripts/build.py。
 """
 
+import hashlib
 import html
 import json
 import os
@@ -189,12 +190,14 @@ def mini(m, href, label=None):
 
 def slugs(models):
     """每款車一個網址：英文車名轉小寫（得利卡這種中文名用別名 DELICA），重複的加數字。"""
+    # 網址不能跟著排名變（排名每天會動）：沒有英文名的用車名算出來的固定代碼，撞名也加固定代碼
     out, used = {}, set()
-    for i, m in enumerate(models):
+    tag = lambda name: hashlib.sha1(name.encode("utf-8")).hexdigest()[:6]
+    for m in sorted(models, key=lambda m: m["name"]):
         base = m["name"] if m["name"].isascii() else (m.get("alias") or "")
-        slug = re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-") or f"m{i + 1}"
-        while slug in used:
-            slug += "-2"
+        slug = re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-") or f"m-{tag(m['name'])}"
+        if slug in used:
+            slug = f"{slug}-{tag(m['name'])}"
         used.add(slug)
         out[m["name"]] = slug
     return out

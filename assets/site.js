@@ -274,7 +274,10 @@
       tax: [null, '先繳清燃料費和交通罰單，才辦得了報廢'],
       dead: [null, '繼承文件（先用 LINE 問我們要準備什麼）'],
     };
-    const ticked = new Set(JSON.parse(localStorage.getItem('kq-docs') || '[]'));
+    // 瀏覽器擋住儲存空間（隱私設定）也要能用：讀不到、存不進去就只記在這一頁
+    let ticked = new Set();
+    try { ticked = new Set(JSON.parse(localStorage.getItem('kq-docs') || '[]')); } catch (_) {}
+    const saveTicks = () => { try { localStorage.setItem('kq-docs', JSON.stringify([...ticked])); } catch (_) {} };
     let ifs = new Set();
     $('dIf').addEventListener('click', e => {
       const b = e.target.closest('.chip'); if (!b) return;
@@ -289,7 +292,7 @@
       for (const item of list) {
         const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
         b.setAttribute('aria-pressed', String(ticked.has(item))); b.textContent = item;
-        b.addEventListener('click', () => { ticked.has(item) ? ticked.delete(item) : ticked.add(item); localStorage.setItem('kq-docs', JSON.stringify([...ticked])); drawDocs(); });
+        b.addEventListener('click', () => { ticked.has(item) ? ticked.delete(item) : ticked.add(item); saveTicks(); drawDocs(); });
         li.append(b); ul.append(li);
       }
       const n = list.filter(x => ticked.has(x)).length;
