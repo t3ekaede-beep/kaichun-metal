@@ -1,25 +1,186 @@
 {
- "updated": "2026-11-24T14:06+08:00",
+ "updated": "2026-12-10T10:27:57.058Z",
+ "source": "app",
  "parts": [
   {
-   "ref": "CAR-1151",
-   "model": "ALTIS",
-   "brand": "TOYOTA",
-   "year": 2003,
-   "type": "房車",
+   "ref": "20261210-01",
+   "model": "TA拉",
+   "brand": "FORD",
+   "year": 1999,
+   "type": null,
    "color": null,
    "condition": null,
-   "since": "2026-11"
+   "since": "2026-12"
   },
   {
-   "ref": "CAR-1149",
-   "model": "ALTIS",
-   "brand": "TOYOTA",
-   "year": 2003,
+   "ref": "20261210-05",
+   "model": "SENTRA",
+   "brand": "NISSAN",
+   "year": 2000,
    "type": "房車",
    "color": null,
    "condition": null,
-   "since": "2026-11"
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261210-03",
+   "model": "LIVINA",
+   "brand": "NISSAN",
+   "year": 2010,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261209-05",
+   "model": "TIIDA",
+   "brand": "NISSAN",
+   "year": 2008,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261209-08",
+   "model": "SENTRA",
+   "brand": "NISSAN",
+   "year": 1997,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261209-04",
+   "model": "CR-V",
+   "brand": "HONDA",
+   "year": 2006,
+   "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261208-04",
+   "model": "嘉年華",
+   "brand": "FORD",
+   "year": 1996,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261207-04",
+   "model": "普羅密歐",
+   "brand": "TOYOTA",
+   "year": 1999,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261209-03",
+   "model": "威利",
+   "brand": "MITSUBISHI",
+   "year": 1998,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261207-05",
+   "model": "威利",
+   "brand": "MITSUBISHI",
+   "year": 1997,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261207-06",
+   "model": "好夥伴",
+   "brand": "SUZUKI",
+   "year": 2000,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261207-02",
+   "model": "LIVINA",
+   "brand": "NISSAN",
+   "year": 2012,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261205-02",
+   "model": "ESCAPE",
+   "brand": "FORD",
+   "year": 2007,
+   "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261208-02",
+   "model": "菱利",
+   "brand": "MITSUBISHI",
+   "year": 2001,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261205-04",
+   "model": "COLT PLUS",
+   "brand": "MITSUBISHI",
+   "year": 2006,
+   "type": "掀背",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261205-01",
+   "model": "史貝斯基",
+   "brand": "MITSUBISHI",
+   "year": 2002,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261204-03",
+   "model": "CORONA",
+   "brand": "TOYOTA",
+   "year": 1993,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261204-02",
+   "model": "FOCUS",
+   "brand": "FORD",
+   "year": 2009,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
   }
  ],
  "export": []
