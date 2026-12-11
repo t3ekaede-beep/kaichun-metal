@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:27:51.575Z",
+ "updated": "2026-12-11T11:36:01.749Z",
  "source": "books",
  "models": [
   {
@@ -143,20 +143,6 @@
    "export_engine": 1
   },
   {
-   "name": "SURF",
-   "brand": "TOYOTA",
-   "brand_zh": "豐田",
-   "group": "TOYOTA／LEXUS",
-   "type": "多人座",
-   "alias": "HILUX SURF",
-   "cc": "1.8／2.4",
-   "photo": null,
-   "photo_page": null,
-   "tier": 2,
-   "export_whole": 0,
-   "export_engine": 2
-  },
-  {
    "name": "載卡多",
    "brand": "FORD",
    "brand_zh": "福特",
@@ -183,6 +169,20 @@
    "tier": 2,
    "export_whole": 2,
    "export_engine": 0
+  },
+  {
+   "name": "SURF",
+   "brand": "TOYOTA",
+   "brand_zh": "豐田",
+   "group": "TOYOTA／LEXUS",
+   "type": "多人座",
+   "alias": "HILUX SURF",
+   "cc": "1.8／2.4",
+   "photo": null,
+   "photo_page": null,
+   "tier": 2,
+   "export_whole": 0,
+   "export_engine": 2
   },
   {
    "name": "WISH",

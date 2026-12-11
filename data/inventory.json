@@ -1,7 +1,17 @@
 {
- "updated": "2026-12-10T10:27:57.058Z",
+ "updated": "2026-12-11T11:36:08.167Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261211-04",
+   "model": "LANCER",
+   "brand": "MITSUBISHI",
+   "year": 1998,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261210-01",
    "model": "TA拉",
@@ -73,6 +83,16 @@
    "since": "2026-12"
   },
   {
+   "ref": "20261207-01",
+   "model": "SENTRA",
+   "brand": "NISSAN",
+   "year": 2014,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
    "ref": "20261207-04",
    "model": "普羅密歐",
    "brand": "TOYOTA",
@@ -118,6 +138,16 @@
    "brand": "NISSAN",
    "year": 2012,
    "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261207-07",
+   "model": "K12",
+   "brand": "HONDA",
+   "year": 2008,
+   "type": "房車",
    "color": null,
    "condition": null,
    "since": "2026-12"
