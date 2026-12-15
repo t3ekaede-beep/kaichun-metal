@@ -1,7 +1,17 @@
 {
- "updated": "2026-12-14T10:00:21.805Z",
+ "updated": "2026-12-15T16:03:03.468Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261215-03",
+   "model": "普羅密歐",
+   "brand": "TOYOTA",
+   "year": 2000,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261214-01",
    "model": "得利卡",
@@ -18,6 +28,16 @@
    "brand": "TOYOTA",
    "year": 1998,
    "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261214-03",
+   "model": "QRV",
+   "brand": "NISSAN",
+   "year": 2003,
+   "type": "多人座",
    "color": null,
    "condition": null,
    "since": "2026-12"
