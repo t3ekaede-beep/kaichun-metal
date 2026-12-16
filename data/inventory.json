@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-15T16:03:03.468Z",
+ "updated": "2026-12-16T09:51:53.681Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261216-01",
+   "model": "OUTLANDER",
+   "brand": "MITSUBISHI",
+   "year": 2010,
+   "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261216-02",
+   "model": "菱利",
+   "brand": "MITSUBISHI",
+   "year": 2009,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261216-03",
+   "model": "威利",
+   "brand": "MITSUBISHI",
+   "year": 1990,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261215-03",
    "model": "普羅密歐",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:02:56.494Z",
+ "updated": "2026-12-16T09:51:48.753Z",
  "source": "books",
  "models": [
   {
@@ -17,20 +17,6 @@
    "export_engine": 1
   },
   {
-   "name": "CAMRY",
-   "brand": "TOYOTA",
-   "brand_zh": "豐田",
-   "group": "TOYOTA／LEXUS",
-   "type": "房車",
-   "alias": null,
-   "cc": "2.0／2.2／2.4／2.5／3.0／3.5",
-   "photo": "2007_Toyota_Camry_(XV40)_2.4_V_(front),_West_Surabaya.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:2007_Toyota_Camry_(XV40)_2.4_V_(front)%2C_West_Surabaya.jpg",
-   "tier": 2,
-   "export_whole": 2,
-   "export_engine": 1
-  },
-  {
    "name": "VIOS",
    "brand": "TOYOTA",
    "brand_zh": "豐田",
@@ -43,6 +29,20 @@
    "tier": 2,
    "export_whole": 2,
    "export_engine": 2
+  },
+  {
+   "name": "CAMRY",
+   "brand": "TOYOTA",
+   "brand_zh": "豐田",
+   "group": "TOYOTA／LEXUS",
+   "type": "房車",
+   "alias": null,
+   "cc": "2.0／2.2／2.4／2.5／3.0／3.5",
+   "photo": "2007_Toyota_Camry_(XV40)_2.4_V_(front),_West_Surabaya.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:2007_Toyota_Camry_(XV40)_2.4_V_(front)%2C_West_Surabaya.jpg",
+   "tier": 2,
+   "export_whole": 2,
+   "export_engine": 1
   },
   {
    "name": "COROLLA",
@@ -87,20 +87,6 @@
    "export_engine": 2
   },
   {
-   "name": "GLOBAL LANCER",
-   "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華）",
-   "group": "其他日系",
-   "type": "房車",
-   "alias": null,
-   "cc": "1.6／1.8",
-   "photo": null,
-   "photo_page": null,
-   "tier": 2,
-   "export_whole": 2,
-   "export_engine": 1
-  },
-  {
    "name": "普羅密歐",
    "brand": "TOYOTA",
    "brand_zh": "豐田",
@@ -113,6 +99,20 @@
    "tier": 2,
    "export_whole": 0,
    "export_engine": 2
+  },
+  {
+   "name": "GLOBAL LANCER",
+   "brand": "MITSUBISHI",
+   "brand_zh": "三菱（中華）",
+   "group": "其他日系",
+   "type": "房車",
+   "alias": null,
+   "cc": "1.6／1.8",
+   "photo": null,
+   "photo_page": null,
+   "tier": 2,
+   "export_whole": 2,
+   "export_engine": 1
   },
   {
    "name": "SENTRA",
@@ -409,20 +409,6 @@
    "export_engine": 0
   },
   {
-   "name": "MAZDA3",
-   "brand": "MAZDA",
-   "brand_zh": "馬自達",
-   "group": "其他日系",
-   "type": null,
-   "alias": "馬3",
-   "cc": "1.6／2.0／2.5",
-   "photo": null,
-   "photo_page": null,
-   "tier": 1,
-   "export_whole": 0,
-   "export_engine": 1
-  },
-  {
    "name": "ZINGER",
    "brand": "MITSUBISHI",
    "brand_zh": "三菱（中華）",
@@ -432,6 +418,20 @@
    "cc": "2.4",
    "photo": "CMC_Zinger_prefacelift.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:CMC_Zinger_prefacelift.jpg",
+   "tier": 1,
+   "export_whole": 0,
+   "export_engine": 1
+  },
+  {
+   "name": "MAZDA3",
+   "brand": "MAZDA",
+   "brand_zh": "馬自達",
+   "group": "其他日系",
+   "type": null,
+   "alias": "馬3",
+   "cc": "1.6／2.0／2.5",
+   "photo": null,
+   "photo_page": null,
    "tier": 1,
    "export_whole": 0,
    "export_engine": 1
@@ -460,6 +460,20 @@
    "cc": "1.2／1.3",
    "photo": "CMC_Varica_1200_van_right-front.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:CMC_Varica_1200_van_right-front.jpg",
+   "tier": 1,
+   "export_whole": 0,
+   "export_engine": 1
+  },
+  {
+   "name": "山土匪",
+   "brand": "HYUNDAI",
+   "brand_zh": "現代",
+   "group": "韓系＋國產",
+   "type": "休旅",
+   "alias": "SANTA FE",
+   "cc": "2.2 柴油／2.4／2.7",
+   "photo": "Hyundai_Santa_Fe_II_front.JPG",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Santa_Fe_II_front.JPG",
    "tier": 1,
    "export_whole": 0,
    "export_engine": 1
@@ -507,20 +521,6 @@
    "export_engine": 0
   },
   {
-   "name": "山土匪",
-   "brand": "HYUNDAI",
-   "brand_zh": "現代",
-   "group": "韓系＋國產",
-   "type": "休旅",
-   "alias": "SANTA FE",
-   "cc": "2.2 柴油／2.4／2.7",
-   "photo": "Hyundai_Santa_Fe_II_front.JPG",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Santa_Fe_II_front.JPG",
-   "tier": 0,
-   "export_whole": 0,
-   "export_engine": 0
-  },
-  {
    "name": "FOCUS",
    "brand": "FORD",
    "brand_zh": "福特",
@@ -549,6 +549,20 @@
    "export_engine": 0
   },
   {
+   "name": "K11",
+   "brand": "HONDA",
+   "brand_zh": "本田",
+   "group": "其他日系",
+   "type": "房車",
+   "alias": "喜美（CIVIC）",
+   "cc": null,
+   "photo": "Honda_Civic_(seventh_generation)_(front),_Serdang.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_Civic_(seventh_generation)_(front)%2C_Serdang.jpg",
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
    "name": "K6",
    "brand": "HONDA",
    "brand_zh": "本田",
@@ -558,20 +572,6 @@
    "cc": "1.5／1.6",
    "photo": "Honda_CIVIC_FERIO_Vi_(E-EK3)_front.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_CIVIC_FERIO_Vi_(E-EK3)_front.jpg",
-   "tier": 0,
-   "export_whole": 0,
-   "export_engine": 0
-  },
-  {
-   "name": "SWIFT",
-   "brand": "SUZUKI",
-   "brand_zh": "鈴木",
-   "group": "其他日系",
-   "type": "掀背",
-   "alias": null,
-   "cc": "1.2／1.4／1.5",
-   "photo": "Suzuki_Swift_front_20081216.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_front_20081216.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -633,20 +633,6 @@
    "export_engine": 0
   },
   {
-   "name": "K11",
-   "brand": "HONDA",
-   "brand_zh": "本田",
-   "group": "其他日系",
-   "type": "房車",
-   "alias": "喜美（CIVIC）",
-   "cc": null,
-   "photo": "Honda_Civic_(seventh_generation)_(front),_Serdang.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_Civic_(seventh_generation)_(front)%2C_Serdang.jpg",
-   "tier": 0,
-   "export_whole": 0,
-   "export_engine": 0
-  },
-  {
    "name": "SONATA",
    "brand": "HYUNDAI",
    "brand_zh": "現代",
@@ -656,6 +642,20 @@
    "cc": "2.0／2.4",
    "photo": "Hyundai_Sonata_F24_NF_Powder_White_Pearl_(front).jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Sonata_F24_NF_Powder_White_Pearl_(front).jpg",
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
+   "name": "SWIFT",
+   "brand": "SUZUKI",
+   "brand_zh": "鈴木",
+   "group": "其他日系",
+   "type": "掀背",
+   "alias": null,
+   "cc": "1.2／1.4／1.5",
+   "photo": "Suzuki_Swift_front_20081216.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_front_20081216.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -726,6 +726,20 @@
    "cc": "2.4／2.5 柴油",
    "photo": "Hyundai_Grand_Starex_VIP_front.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Grand_Starex_VIP_front.jpg",
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
+   "name": "嘉年華",
+   "brand": "FORD",
+   "brand_zh": "福特",
+   "group": "歐美系",
+   "type": null,
+   "alias": "FIESTA",
+   "cc": "1.4／1.5／1.6",
+   "photo": null,
+   "photo_page": null,
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -1011,6 +1025,20 @@
    "export_engine": 0
   },
   {
+   "name": "TEANA",
+   "brand": "NISSAN",
+   "brand_zh": "日產（裕隆）",
+   "group": "其他日系",
+   "type": "房車",
+   "alias": null,
+   "cc": "2.0／2.3／2.5／3.5",
+   "photo": "NISSAN_TEANA_(J31)_China.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:NISSAN_TEANA_(J31)_China.jpg",
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
    "name": "X-TRAIL",
    "brand": "NISSAN",
    "brand_zh": "日產（裕隆）",
@@ -1020,20 +1048,6 @@
    "cc": "2.0／2.5",
    "photo": "Nissan_X-Trail_T30_Taiwan_prefacelift_001.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:Nissan_X-Trail_T30_Taiwan_prefacelift_001.jpg",
-   "tier": 0,
-   "export_whole": 0,
-   "export_engine": 0
-  },
-  {
-   "name": "嘉年華",
-   "brand": "FORD",
-   "brand_zh": "福特",
-   "group": "歐美系",
-   "type": null,
-   "alias": "FIESTA",
-   "cc": "1.4／1.5／1.6",
-   "photo": null,
-   "photo_page": null,
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
@@ -1286,20 +1300,6 @@
    "cc": "1.3",
    "photo": "Taiwan-Suzuki-Solio(1st-Generation)-001.JPG",
    "photo_page": "https://commons.wikimedia.org/wiki/File:Taiwan-Suzuki-Solio(1st-Generation)-001.JPG",
-   "tier": 0,
-   "export_whole": 0,
-   "export_engine": 0
-  },
-  {
-   "name": "TEANA",
-   "brand": "NISSAN",
-   "brand_zh": "日產（裕隆）",
-   "group": "其他日系",
-   "type": "房車",
-   "alias": null,
-   "cc": "2.0／2.3／2.5／3.5",
-   "photo": "NISSAN_TEANA_(J31)_China.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:NISSAN_TEANA_(J31)_China.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
