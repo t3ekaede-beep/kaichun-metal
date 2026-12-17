@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T09:51:48.753Z",
+ "updated": "2026-12-17T02:29:37.342Z",
  "source": "books",
  "models": [
   {
@@ -283,20 +283,6 @@
    "export_engine": 1
   },
   {
-   "name": "RX",
-   "brand": "LEXUS",
-   "brand_zh": "凌志",
-   "group": "TOYOTA／LEXUS",
-   "type": "休旅",
-   "alias": null,
-   "cc": "3.0／3.3／3.5",
-   "photo": null,
-   "photo_page": null,
-   "tier": 1,
-   "export_whole": 1,
-   "export_engine": 0
-  },
-  {
    "name": "瑞獅",
    "brand": "TOYOTA",
    "brand_zh": "豐田",
@@ -309,6 +295,20 @@
    "tier": 1,
    "export_whole": 0,
    "export_engine": 1
+  },
+  {
+   "name": "RX",
+   "brand": "LEXUS",
+   "brand_zh": "凌志",
+   "group": "TOYOTA／LEXUS",
+   "type": "休旅",
+   "alias": null,
+   "cc": "3.0／3.3／3.5",
+   "photo": null,
+   "photo_page": null,
+   "tier": 1,
+   "export_whole": 1,
+   "export_engine": 0
   },
   {
    "name": "TIIDA",

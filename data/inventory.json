@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T09:51:53.681Z",
+ "updated": "2026-12-17T02:29:41.065Z",
  "source": "app",
  "parts": [
   {
@@ -43,6 +43,16 @@
    "since": "2026-12"
   },
   {
+   "ref": "20261215-01",
+   "model": "QUEST",
+   "brand": "NISSAN",
+   "year": 1998,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
    "ref": "20261214-01",
    "model": "得利卡",
    "brand": "MITSUBISHI",
@@ -58,6 +68,16 @@
    "brand": "TOYOTA",
    "year": 1998,
    "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261214-04",
+   "model": "得利卡",
+   "brand": "MITSUBISHI",
+   "year": 1994,
+   "type": null,
    "color": null,
    "condition": null,
    "since": "2026-12"
