@@ -1,7 +1,27 @@
 {
- "updated": "2026-12-17T02:29:41.065Z",
+ "updated": "2026-12-18T01:30:09.768Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261217-01",
+   "model": "CR-V",
+   "brand": "HONDA",
+   "year": 2005,
+   "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261216-06",
+   "model": "FORESTER",
+   "brand": "SUBARU",
+   "year": 2016,
+   "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261216-01",
    "model": "OUTLANDER",

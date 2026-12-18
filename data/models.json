@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:29:37.342Z",
+ "updated": "2026-12-18T01:30:04.903Z",
  "source": "books",
  "models": [
   {
@@ -87,20 +87,6 @@
    "export_engine": 2
   },
   {
-   "name": "普羅密歐",
-   "brand": "TOYOTA",
-   "brand_zh": "豐田",
-   "group": "TOYOTA／LEXUS",
-   "type": "房車",
-   "alias": "PREMIO",
-   "cc": "1.6／1.8／2.0",
-   "photo": "Toyota_premio_zzt240_x_1_f.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_premio_zzt240_x_1_f.jpg",
-   "tier": 2,
-   "export_whole": 0,
-   "export_engine": 2
-  },
-  {
    "name": "GLOBAL LANCER",
    "brand": "MITSUBISHI",
    "brand_zh": "三菱（中華）",
@@ -113,6 +99,20 @@
    "tier": 2,
    "export_whole": 2,
    "export_engine": 1
+  },
+  {
+   "name": "普羅密歐",
+   "brand": "TOYOTA",
+   "brand_zh": "豐田",
+   "group": "TOYOTA／LEXUS",
+   "type": "房車",
+   "alias": "PREMIO",
+   "cc": "1.6／1.8／2.0",
+   "photo": "Toyota_premio_zzt240_x_1_f.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_premio_zzt240_x_1_f.jpg",
+   "tier": 2,
+   "export_whole": 0,
+   "export_engine": 2
   },
   {
    "name": "SENTRA",
@@ -255,6 +255,20 @@
    "export_engine": 0
   },
   {
+   "name": "福利卡",
+   "brand": "MITSUBISHI",
+   "brand_zh": "三菱（中華）",
+   "group": "其他日系",
+   "type": null,
+   "alias": "FREECA",
+   "cc": "1.8／2.0",
+   "photo": "Mitsubishi_Freeca_second_facelift.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Freeca_second_facelift.jpg",
+   "tier": 1,
+   "export_whole": 0,
+   "export_engine": 1
+  },
+  {
    "name": "LANCER",
    "brand": "MITSUBISHI",
    "brand_zh": "三菱（中華）",
@@ -269,15 +283,15 @@
    "export_engine": 0
   },
   {
-   "name": "福利卡",
-   "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華）",
+   "name": "TIIDA",
+   "brand": "NISSAN",
+   "brand_zh": "日產（裕隆）",
    "group": "其他日系",
    "type": null,
-   "alias": "FREECA",
-   "cc": "1.8／2.0",
-   "photo": "Mitsubishi_Freeca_second_facelift.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Freeca_second_facelift.jpg",
+   "alias": null,
+   "cc": "1.6／1.8",
+   "photo": "Nissan_Tiida_C11_Sedan_Shishi_01_2022-05-19.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Nissan_Tiida_C11_Sedan_Shishi_01_2022-05-19.jpg",
    "tier": 1,
    "export_whole": 0,
    "export_engine": 1
@@ -309,20 +323,6 @@
    "tier": 1,
    "export_whole": 1,
    "export_engine": 0
-  },
-  {
-   "name": "TIIDA",
-   "brand": "NISSAN",
-   "brand_zh": "日產（裕隆）",
-   "group": "其他日系",
-   "type": null,
-   "alias": null,
-   "cc": "1.6／1.8",
-   "photo": "Nissan_Tiida_C11_Sedan_Shishi_01_2022-05-19.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Nissan_Tiida_C11_Sedan_Shishi_01_2022-05-19.jpg",
-   "tier": 1,
-   "export_whole": 0,
-   "export_engine": 1
   },
   {
    "name": "COLT PLUS",
@@ -731,20 +731,6 @@
    "export_engine": 0
   },
   {
-   "name": "嘉年華",
-   "brand": "FORD",
-   "brand_zh": "福特",
-   "group": "歐美系",
-   "type": null,
-   "alias": "FIESTA",
-   "cc": "1.4／1.5／1.6",
-   "photo": null,
-   "photo_page": null,
-   "tier": 0,
-   "export_whole": 0,
-   "export_engine": 0
-  },
-  {
    "name": "好夥伴",
    "brand": "DAIHATSU",
    "brand_zh": "大發",
@@ -1048,6 +1034,20 @@
    "cc": "2.0／2.5",
    "photo": "Nissan_X-Trail_T30_Taiwan_prefacelift_001.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:Nissan_X-Trail_T30_Taiwan_prefacelift_001.jpg",
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
+   "name": "嘉年華",
+   "brand": "FORD",
+   "brand_zh": "福特",
+   "group": "歐美系",
+   "type": null,
+   "alias": "FIESTA",
+   "cc": "1.4／1.5／1.6",
+   "photo": null,
+   "photo_page": null,
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
