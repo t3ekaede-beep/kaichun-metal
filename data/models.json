@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T01:30:04.903Z",
+ "updated": "2026-12-19T01:21:59.420Z",
  "source": "books",
  "models": [
   {
@@ -213,20 +213,6 @@
    "export_engine": 2
   },
   {
-   "name": "CR-V",
-   "brand": "HONDA",
-   "brand_zh": "本田",
-   "group": "其他日系",
-   "type": "休旅",
-   "alias": null,
-   "cc": "2.0／2.4／1.5 渦輪",
-   "photo": "Honda_CR-V_(third_generation)_(front),_Serdang.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_CR-V_(third_generation)_(front)%2C_Serdang.jpg",
-   "tier": 1,
-   "export_whole": 1,
-   "export_engine": 0
-  },
-  {
    "name": "A秀",
    "brand": "TOYOTA",
    "brand_zh": "豐田",
@@ -239,6 +225,20 @@
    "tier": 1,
    "export_whole": 1,
    "export_engine": 1
+  },
+  {
+   "name": "CR-V",
+   "brand": "HONDA",
+   "brand_zh": "本田",
+   "group": "其他日系",
+   "type": "休旅",
+   "alias": null,
+   "cc": "2.0／2.4／1.5 渦輪",
+   "photo": "Honda_CR-V_(third_generation)_(front),_Serdang.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Honda_CR-V_(third_generation)_(front)%2C_Serdang.jpg",
+   "tier": 1,
+   "export_whole": 1,
+   "export_engine": 0
   },
   {
    "name": "YARIS",

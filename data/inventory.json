@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-18T01:30:09.768Z",
+ "updated": "2026-12-19T01:22:04.509Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261217-02",
+   "model": "LANCER FORTIS",
+   "brand": "MITSUBISHI",
+   "year": 2010,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261218-01",
+   "model": "幸福力",
+   "brand": "MITSUBISHI",
+   "year": 2013,
+   "type": "多人座",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261218-05",
+   "model": "幸福力",
+   "brand": "MITSUBISHI",
+   "year": 2005,
+   "type": "多人座",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261217-01",
    "model": "CR-V",
@@ -53,11 +83,31 @@
    "since": "2026-12"
   },
   {
+   "ref": "20261216-04",
+   "model": "INNOVA",
+   "brand": "TOYOTA",
+   "year": 2008,
+   "type": "多人座",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
    "ref": "20261215-03",
    "model": "普羅密歐",
    "brand": "TOYOTA",
    "year": 2000,
    "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261215-02",
+   "model": "A32",
+   "brand": "NISSAN",
+   "year": 1998,
+   "type": null,
    "color": null,
    "condition": null,
    "since": "2026-12"
