@@ -1,7 +1,27 @@
 {
- "updated": "2026-12-19T01:22:04.509Z",
+ "updated": "2026-12-20T01:03:40.824Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261219-01",
+   "model": "T5",
+   "brand": "VW",
+   "year": 2007,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261219-02",
+   "model": "得利卡",
+   "brand": "MITSUBISHI",
+   "year": 2000,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261217-02",
    "model": "LANCER FORTIS",
@@ -48,6 +68,16 @@
    "brand": "SUBARU",
    "year": 2016,
    "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261217-03",
+   "model": "TERCEL",
+   "brand": "TOYOTA",
+   "year": 1998,
+   "type": "房車",
    "color": null,
    "condition": null,
    "since": "2026-12"
