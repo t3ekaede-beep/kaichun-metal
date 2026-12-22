@@ -32,17 +32,36 @@
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band alt" id="after"><div class="wrap">
+  <div class="sec-head center rv"><h2>車子交給我們以後</h2><p class="lead">從拖走到回收，四個畫面帶你看一遍。</p></div>
+  <div class="after">
+    <div class="after-stage">
+      <video muted playsinline controls preload="none" width="960" height="640" poster="{{V:assets/after/0.webp}}" aria-label="動畫：拖車把車載上車斗、進場點收、拆下零件、車殼變成鋼料"><source src="{{V:assets/after/after.mp4}}" type="video/mp4"></video>
+      <button type="button" class="after-ctl" data-s="play" aria-label="播放" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path data-i="play" d="M6 3.5v13l11-6.5z"/><path data-i="pause" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/><path data-i="again" d="M10 3a7 7 0 1 0 6.7 9h-2.2A5 5 0 1 1 10 5c1.3 0 2.5.5 3.4 1.4L11 9h6V3l-2.1 2.1A7 7 0 0 0 10 3z"/></svg></button>
+    </div>
+    <ol class="after-steps">
+      <li data-t="0" data-img="{{V:assets/after/1.webp}}"><button type="button" aria-current="step"><i>1</i>拖車來載</button><p><span class="ib">先傳照片估價，約好時間就過去載。</span><span class="ib">要不要拖車費，估價時會先跟你說。</span></p></li>
+      <li data-t="4.5" data-img="{{V:assets/after/2.webp}}"><button type="button"><i>2</i>點收</button><p><span class="ib">對車牌、引擎號碼，拍照編號。</span><span class="ib">車籍報廢也一起幫你辦。</span></p></li>
+      <li data-t="7.8" data-img="{{V:assets/after/3.webp}}"><button type="button"><i>3</i>拆解</button><p><span class="ib">還能用的零件拆下來，</span><span class="ib">給需要的車繼續用。</span></p></li>
+      <li data-t="10.9" data-img="{{V:assets/after/4.webp}}"><button type="button"><i>4</i>回收</button><p><span class="ib">剩下的車殼送去處理場過磅，</span><span class="ib">鐵可以再煉成鋼。</span><span class="ib">開單後 6 個月內會處理完。</span></p></li>
+    </ol>
+  </div>
+  <div class="btns after-go"><a class="btn dark" href="ask.html#car">傳照片估價</a><a class="tlink" href="ask.html#docs">要帶什麼文件 ›</a></div>
+</div></section>
+<link rel="stylesheet" href="{{V:assets/after.css}}">
+<script src="{{V:assets/after.js}}" defer></script>
+
+<section class="band"><div class="wrap">
   <div class="sec-head row rv"><div><h2>場內車源</h2><p class="lead">場內現在有哪些零件車。</p></div><a class="more" href="inventory.html">看全部 ›</a></div>
   {{HOME_INV}}
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band alt"><div class="wrap">
   <div class="sec-head row rv"><div><h2>常收車款</h2><p class="lead">這些車我們最常收，零件比較有機會有。</p></div><a class="more" href="models.html">看全部 {{N_MODELS}} 款 ›</a></div>
   <div class="model-strip" data-sc="strip">{{HOME_MODELS}}</div>
 </div></section>
 
-<section class="band alt" id="visit" lang="en"><div class="wrap">
+<section class="band" id="visit" lang="en"><div class="wrap">
   <div class="sec-head center rv"><h2>Visiting us?</h2><p class="lead">Used car parts and scrap cars in Alian, Kaohsiung. Chat with us first.</p></div>
   <div class="visit" data-sc="visit">
     <div class="tile">

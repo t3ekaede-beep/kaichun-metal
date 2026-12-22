@@ -79,6 +79,12 @@ def write(path, text):
         f.write(text)
 
 
+def ver(path):
+    """檔案網址後面加內容代碼：檔案有換，客人的瀏覽器才會抓新的。"""
+    with open(os.path.join(ROOT, path), "rb") as f:
+        return f"{path}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"
+
+
 def line_msg(text):
     return f"https://line.me/R/oaMessage/{urllib.parse.quote(LINE_ID)}/?{urllib.parse.quote(text)}"
 
@@ -422,7 +428,7 @@ def main():
     def fill(text, extra):
         for k, v in {**common, **extra}.items():
             text = text.replace(k, v)
-        return text
+        return re.sub(r"\{\{V:([^}]+)\}\}", lambda m: ver(m.group(1)), text)
 
     # 首頁
     global SOURCE_APP

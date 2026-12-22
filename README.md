@@ -52,6 +52,7 @@
 - `ask.html` 線上詢價：買零件（點 3D 車或用清單選零件）、賣報廢車估價、文件檢查清單、查報廢進度。都是組好 LINE 訊息讓客人送出，不存客人資料。
 - `models/*.html`：每款常收車款一頁（讓 Google 搜得到），由 `scripts/build.py` 產生。
 - 點車選零件：`assets/car.js`、`assets/car.css`，圖在 `assets/car/`（用 Blender 事先算好，約 11 MB，看到哪個角度才抓）。打開「買零件」才載入，載不到就自動打開原本的清單。零件名稱和選項跟清單共用 `scripts/build.py` 的 `PARTS`；要加新零件，車上也要重新算圖（模型在 Mac「官網3D圖／可以點的車」）。
+- 車子交給我們以後（2026-12-22，首頁 `#after`）：15.6 秒的短片＋四個步驟，`assets/after.js`、`assets/after.css`，影片和照片在 `assets/after/`。快捲到才下載（約 2 MB），看得到才播。改文字改 `src/home.html`；四段從第幾秒開始寫在 `data-t`，換影片要一起改。影片是 Blender 算的，原始檔在專案檔案 `customer-site/after-film-1222/src/`（film.py 算圖、encode.sh 接起來）。
 - 營業中／休息中：照台灣時間在瀏覽器算（`assets/site.js`），國定假日沒算。
 - 場內車源改接新系統：`scripts/fetch_inventory.py` 抓 `https://app.kaiqunmetal.com/public/inventory`，抓得到就自動顯示。
 - 報廢進度查詢、按鈕計數走新系統的 `/public/status`、`/public/hit`（yard-field-app 的 `cloudflare/src/public.js`）。
