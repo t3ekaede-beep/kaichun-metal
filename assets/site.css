@@ -496,3 +496,17 @@ footer.ft a:hover{text-decoration:underline}
 /* 用 LINE 傳之後的提示 */
 .kq-toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:60;max-width:min(420px,calc(100vw - 32px));padding:12px 18px;border-radius:16px;background:rgba(29,29,31,.92);color:#fff;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .25s ease,transform .25s ease}
 .kq-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 12/22 線上詢價：點車選零件（車本身的樣式在 car.css） ===== */
+.ask-car{margin-bottom:clamp(40px,6vw,72px)}
+.ask-car .lead{margin-bottom:24px}
+#car3d:not(.car3d){height:min(56vw,680px,78vh);min-height:440px;border-radius:28px;background:#010510}
+.picked{margin:0 0 6px;font-size:17px}
+.part-list summary{cursor:pointer;color:var(--link);font-size:16px;min-height:44px;display:flex;align-items:center;list-style:none}
+.part-list summary::-webkit-details-marker{display:none}
+.part-list summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.part-list[open] summary::after{transform:rotate(225deg);margin-top:4px}
+@media (max-width:760px){#car3d:not(.car3d){height:92vw;min-height:320px;max-height:66vh;border-radius:22px}}
+.ask-car[hidden]{display:none}
+#car3d .car-stage{scroll-margin-bottom:16px}
+@media (max-width:760px){#car3d .car-stage{scroll-margin-top:20px}body:has(#car3d.is-open) .chat-fab{display:none}}

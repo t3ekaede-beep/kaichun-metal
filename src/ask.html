@@ -7,11 +7,15 @@
   </nav>
 </div></section>
 
-<section class="band ask-panel" id="parts" data-panel="parts"><div class="wrap ask">
+<section class="band ask-panel" id="parts" data-panel="parts"><div class="wrap ask-car">
+  <h2>要哪個零件，點車上就好</h2>
+  <p class="lead">不知道名稱也沒關係，點一下就看得到。</p>
+  <div id="car3d" hidden></div>
+</div><div class="wrap ask">
   <div class="ask-side">
-    <h2>買零件</h2>
-    <p class="lead">選車、選零件，訊息自動寫好。不知道零件叫什麼，看圖挑就好。</p>
-    <ol class="mini-steps"><li>選你的車</li><li>點要的零件</li><li>按「用 LINE 傳」</li></ol>
+    <h2>再填一下你的車</h2>
+    <p class="lead">訊息會自動寫好，按送出就會打開 LINE。</p>
+    <ol class="mini-steps"><li>點要的零件</li><li>填你的車</li><li>按「用 LINE 傳」</li></ol>
   </div>
   <form class="ask-form" id="partsForm" autocomplete="off" onsubmit="return false">
     <fieldset>
@@ -24,7 +28,8 @@
     </fieldset>
     <fieldset>
       <legend><i>2</i>要什麼零件<span class="hint">可以選好幾個</span></legend>
-      <div class="parts-grid" id="pGrid"></div>
+      <p class="picked" id="pPicked"></p>
+      <details class="part-list" id="pList" open><summary>用清單選</summary><div class="parts-grid" id="pGrid"></div></details>
       <label class="f">其他零件或補充<input id="pOther" maxlength="80" placeholder="例 右前葉子板、冷氣出風口"></label>
     </fieldset>
     <fieldset>
