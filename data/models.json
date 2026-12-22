@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T01:18:09.092Z",
+ "updated": "2026-12-22T03:21:40.852Z",
  "source": "books",
  "models": [
   {
@@ -521,6 +521,20 @@
    "export_engine": 0
   },
   {
+   "name": "PREVIA",
+   "brand": "TOYOTA",
+   "brand_zh": "豐田",
+   "group": "TOYOTA／LEXUS",
+   "type": "多人座",
+   "alias": null,
+   "cc": "2.4／3.5",
+   "photo": "2005_Toyota_Previa_2.4L_in_White_Pearl_Mica,_front_left.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:2005_Toyota_Previa_2.4L_in_White_Pearl_Mica%2C_front_left.jpg",
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
    "name": "FOCUS",
    "brand": "FORD",
    "brand_zh": "福特",
@@ -964,20 +978,6 @@
    "cc": "2.5 柴油",
    "photo": "Hyundai_new_porter_front.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_new_porter_front.jpg",
-   "tier": 0,
-   "export_whole": 0,
-   "export_engine": 0
-  },
-  {
-   "name": "PREVIA",
-   "brand": "TOYOTA",
-   "brand_zh": "豐田",
-   "group": "TOYOTA／LEXUS",
-   "type": "多人座",
-   "alias": null,
-   "cc": "2.4／3.5",
-   "photo": "2005_Toyota_Previa_2.4L_in_White_Pearl_Mica,_front_left.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:2005_Toyota_Previa_2.4L_in_White_Pearl_Mica%2C_front_left.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0

@@ -1,7 +1,17 @@
 {
- "updated": "2026-12-21T01:18:17.167Z",
+ "updated": "2026-12-22T03:21:48.355Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261221-03",
+   "model": "X-TRAIL",
+   "brand": "NISSAN",
+   "year": 2015,
+   "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261219-01",
    "model": "T5",
@@ -18,6 +28,16 @@
    "brand": "MITSUBISHI",
    "year": 2000,
    "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261218-04",
+   "model": "載卡多",
+   "brand": "FORD",
+   "year": 1998,
+   "type": "貨車",
    "color": null,
    "condition": null,
    "since": "2026-12"
@@ -113,7 +133,7 @@
    "since": "2026-12"
   },
   {
-   "ref": "20261216-04",
+   "ref": "20261216-05",
    "model": "INNOVA",
    "brand": "TOYOTA",
    "year": 2008,
@@ -123,7 +143,17 @@
    "since": "2026-12"
   },
   {
-   "ref": "20261215-03",
+   "ref": "20261216-04",
+   "model": "ESCAPE",
+   "brand": "FORD",
+   "year": 2005,
+   "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261215-02",
    "model": "普羅密歐",
    "brand": "TOYOTA",
    "year": 2000,
@@ -133,7 +163,7 @@
    "since": "2026-12"
   },
   {
-   "ref": "20261215-02",
+   "ref": "20261215-03",
    "model": "A32",
    "brand": "NISSAN",
    "year": 1998,
