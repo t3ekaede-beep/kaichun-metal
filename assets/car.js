@@ -53,11 +53,11 @@ function carStage(root, opt) {
   panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', '零件選項'); panel.inert = true;
 
   // 圖檔：同一張只抓一次
-  const cache = new Map();
+  const cache = new Map(), here = new Set();   // here：已經抓好的
   const load = name => {
     if (!cache.has(name)) {
       const i = new Image(); i.src = opt.base + name + '.webp';
-      cache.set(name, i.decode().then(() => i, e => { cache.delete(name); throw e; }));
+      cache.set(name, i.decode().then(() => { here.add(name); return i; }, e => { cache.delete(name); throw e; }));
     }
     return cache.get(name);
   };
@@ -183,8 +183,9 @@ function carStage(root, opt) {
     if (cur || busy) return;
     hover(null); busy = true; from = back2 || null; stage.classList.add('wait');
     lay(halo, q); halo.src = opt.base + q.k + '.g.webp'; halo.classList.add('on');
+    if (![q.k, q.k + '.h', q.k + '.g'].every(n => here.has(n))) hush([]);
     try { await files(q); }
-    catch (_) { stage.classList.remove('wait'); halo.classList.remove('on'); busy = false; hint.textContent = '圖片沒載到，麻煩再點一次'; return; }
+    catch (_) { stage.classList.remove('wait'); halo.classList.remove('on'); busy = false; hint.textContent = '圖片沒載到，麻煩再點一次'; warm(); return; }
     stage.classList.remove('wait');
     await dressPart(q); p = 0; wear(q);
     let pick = picks.find(x => x.k === keyOf(q)); fresh = !pick;
@@ -195,7 +196,7 @@ function carStage(root, opt) {
     inner.querySelector('h3').focus({ preventScroll: true });
     await run(1, POP);
     busy = false;
-    for (const o of info(q.id).o) { const n = findPart(q.id, o); if (n && n !== q) { files(n).catch(() => {}); const v = keyIn(n); if (v !== view) { load(v.k).catch(() => {}); reels(v).catch(() => {}); } } }
+    warm(info(q.id).o.map(o => findPart(q.id, o)).filter(n => n && n !== q));
   }
 
   // 改選「前／後／左／右」或座位：原本的收回去，換對應的那一個跳出來；不在這個角度就先把車轉過去
@@ -210,7 +211,7 @@ function carStage(root, opt) {
     swapping = busy = hold = true; measure();
     while (want && want !== cur && leave === null) {
       const n = want, v = keyIn(n);
-      if (v !== view) reels(v).catch(() => {});
+      hush(v === view ? [] : legsTo(v).map(l => l[0] + '.b'));
       try { await files(n); if (v !== view) await load(v.k); } catch (_) { break; }
       await Promise.all([run(SEAT, 1050, calm), dressPart(n)]);
       if (v === view) { pan = at; wear(n); await run(1, POP * 1.12, start); pan = null; }
@@ -219,7 +220,7 @@ function carStage(root, opt) {
         await travel(v, a, () => camera(plan(n), SEAT)); p = SEAT; wear(n); await run(1, POP, start);
       }
     }
-    swapping = busy = hold = false; want = null; measure();
+    swapping = busy = hold = false; want = null; measure(); warm();
     if (leave !== null) { const k = leave; leave = null; close(k); }
   }
   async function close(keep) {
@@ -231,6 +232,7 @@ function carStage(root, opt) {
     await run(0, 1150);
     cur = null; draw(); busy = closing = false; tabs.inert = false;
     if (queue) { const q = queue; queue = null; return open(...q); }
+    warm();
     if (from && from.isConnected) from.focus({ preventScroll: true });
   }
 
@@ -307,19 +309,25 @@ function carStage(root, opt) {
     for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.k === view.k));
     mark();
   }
-  // 一段轉場 59 張，包成兩個檔（單數張、雙數張）：先抓雙數張，抓到就能轉；單數張後到，轉起來更細。手機只抓雙數張
-  const tapes = new Map();
+  // 一段轉場 59 張，包成兩個檔：.b 雙數張，有它就能轉；.a 單數張，轉起來更細，最後有空才抓，手機不抓
+  const tapes = new Map(), lines = new Map(), few = () => W < 560;
+  const grab = name => {
+    const c = new AbortController(); lines.set(name, c);
+    // 分批拆開，不要一次佔住畫面
+    const unpack = async l => { const o = []; for (const t of l) { const s = atob(t), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); o.push(new Blob([u], { type: 'image/webp' })); if (o.length % 6 === 0) await new Promise(r => setTimeout(r)); } return o; };
+    return fetch(`${opt.base}${name}.json`, { signal: c.signal, priority: 'low' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(unpack).finally(() => { if (lines.get(name) === c) lines.delete(name); });
+  };
   const reel = k => {
     if (!tapes.has(k)) {
-      const few = W < 560 || (navigator.connection && navigator.connection.saveData), t = {};
-      const get = x => fetch(`${opt.base}${k}.${x}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(unpack);
-      // 分批拆開，不要一次佔住畫面
-      const unpack = async l => { const o = []; for (const t of l) { const s = atob(t), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); o.push(new Blob([u], { type: 'image/webp' })); if (o.length % 6 === 0) await new Promise(r => setTimeout(r)); } return o; };
-      t.ok = get('b').then(b => { t.b = b; if (!few) get('a').then(a => { t.all = a.flatMap((x, i) => b[i] ? [x, b[i]] : [x]); }).catch(() => {}); });
-      t.ok.catch(() => tapes.delete(k)); tapes.set(k, t);
+      const t = {}; tapes.set(k, t);
+      t.ok = grab(k + '.b').then(b => { t.b = b; }); t.ok.catch(() => { if (tapes.get(k) === t) tapes.delete(k); });
     }
     return tapes.get(k);
   };
+  const finer = async k => { const t = tapes.get(k); if (t && t.b && !t.all) { const a = await grab(k + '.a'); t.all = a.flatMap((x, i) => t.b[i] ? [x, t.b[i]] : [x]); } };
+  // 客人點了東西：背景在抓的大檔先停，把網路讓出來（keep：這幾個馬上要用，繼續抓）
+  let shift = 0;
+  const hush = keep => { shift++; for (const [n, c] of [...lines]) if (!keep.includes(n)) c.abort(); };
   const legsTo = v => [...(view.k !== 'front' ? [[view.k, true]] : []), ...(v.k !== 'front' ? [[v.k, false]] : [])];
   const reels = v => Promise.all(legsTo(v).map(l => reel(l[0]).ok));
   const reelNow = v => {   // 現在手上有的；兩段都有細的才用細的，張數才會一樣
@@ -337,13 +345,14 @@ function carStage(root, opt) {
     for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.k === v.k));
     stage.classList.add('moving');
     const A = a || fit, end = () => { if (!b) return fitOf(v); const f = fit; fit = fitOf(v); const c = b(); fit = f; return c; };
-    stage.classList.add('wait');
-    await wait(load(v.k), 8000).catch(() => {});
+    stage.classList.add('wait'); hush(here.has(v.k) ? legsTo(v).map(l => l[0] + '.b') : []);
+    const slow = setTimeout(() => { hint.textContent = '圖片載入中'; hint.classList.remove('off'); }, 700);
+    await wait(load(v.k), 15000).catch(() => {}); clearTimeout(slow); hint.classList.add('off');
     spare.src = opt.base + v.k + '.webp'; show(spare, .004); await spare.decode().catch(() => {});
     if (!still.matches) {
       // 連續圖還沒到就不等了，直接淡過去；下次就有
-      const here = await wait(reels(v), 900).then(() => true, () => false);
-      if (here) await play(reelNow(v), A, end()); else await melt(A, end());
+      const ready = await wait(reels(v), 700).then(() => true, () => false);
+      if (ready) await play(reelNow(v), A, end()); else await melt(A, end());
     }
     stage.classList.remove('wait');
     // 最後一格淡成清楚的那張
@@ -387,17 +396,22 @@ function carStage(root, opt) {
     });
     for (const x of got.slice(low)) if (x && x.m && x.m.close) x.m.close();
   }
-  // 有空的時候先把這個角度的零件圖抓好，再抓其他角度的連續圖（省流量模式不抓）
-  const warm = () => {
+  // 有空的時候一個一個先抓好（省流量模式不抓）：剛打開的零件換邊會用到的、每個角度的車、這個角度的零件、連續圖
+  async function warm(soon = []) {
     if (navigator.connection && navigator.connection.saveData) return;
-    const k = view.k, names = data.views[k].parts.flatMap(q => [q.k + '.g', q.k, q.k + '.h']);
-    (window.requestIdleCallback || setTimeout)(async () => { for (const n of names) { if (view.k !== k) return; await load(n).catch(() => {}); }
-      for (const n of ['bay', 'rear', 'right', 'cabin']) { if (view.k !== k) return; await load(n).catch(() => {}); await reel(n).ok.catch(() => {}); } });
-  };
+    const me = ++shift, k = view.k, turns = ['bay', 'rear', 'right', 'cabin'], jobs = [];
+    for (const q of soon) { const v = keyIn(q); jobs.push(() => files(q)); if (v !== view) jobs.push(() => load(v.k), () => reels(v)); }
+    for (const v of VIEWS) jobs.push(() => load(v.k));
+    for (const q of data.views[k].parts) for (const x of ['.g', '', '.h']) jobs.push(() => load(q.k + x));
+    for (const n of turns) jobs.push(() => reel(n).ok);
+    if (!few()) for (const n of turns) jobs.push(() => finer(n));
+    await new Promise(r => (window.requestIdleCallback || setTimeout)(r));
+    for (const j of jobs) { if (me !== shift) return; await j().catch(() => {}); }
+  }
 
   for (const v of VIEWS) {
     const b = chip(v.n, v === view, () => go2(v)); b.className = 'car-tab'; b.dataset.k = v.k;
-    b.addEventListener('pointerenter', () => { if (data && v !== view) { reels(v).catch(() => {}); load(v.k).catch(() => {}); } });
+    b.addEventListener('pointerenter', () => { if (data && v !== view && !busy) load(v.k).then(() => reels(v)).catch(() => {}); });
     tabs.append(b);
   }
   stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !closing) hover(hit(e)); });
