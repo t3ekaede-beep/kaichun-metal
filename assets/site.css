@@ -509,4 +509,5 @@ footer.ft a:hover{text-decoration:underline}
 @media (max-width:760px){#car3d:not(.car3d){height:92vw;min-height:320px;max-height:66vh;border-radius:22px}}
 .ask-car[hidden]{display:none}
 #car3d .car-stage{scroll-margin-bottom:16px}
-@media (max-width:760px){#car3d .car-stage{scroll-margin-top:20px}body:has(#car3d.is-open) .chat-fab{display:none}}
+@media (max-width:760px){#car3d .car-stage{scroll-margin-top:20px}}
+@media (max-width:760px),(max-height:500px){body:has(#car3d.is-open) .chat-fab{display:none}}

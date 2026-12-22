@@ -86,7 +86,7 @@ function carStage(root, opt) {
     fit = fitOf(view); const wide1 = Math.round(Math.max(...VIEWS.map(v => Math.min(W / v.s[0], H / v.s[1] / RATIO))));
     if (wide1 !== B) { B = wide1; world.style.width = B + 'px'; world.style.height = B * RATIO + 'px'; }
     dots.style.setProperty('--d', B / fit.s);
-    if (cur) g = plan(cur);
+    if (cur) { g = plan(cur); size(now, g); }
     draw();
   }
   // 這個零件：原本在哪、特寫靠多近、最後停在哪
@@ -166,17 +166,19 @@ function carStage(root, opt) {
   };
 
   const files = q => Promise.all([load(q.k), load(q.k + '.h'), load(q.k + '.g')]);
+  // 零件那一層排多大：畫面變大變小（手機轉向）也要跟著重排
+  const size = (k, G) => { k.hero.style.width = G.w * G.S + 'px'; k.hero.style.height = G.h * G.S + 'px'; };
   // 把零件的圖放進備用的那一份，等瀏覽器準備好再換上
   async function dressPart(q) {
     const k = next, h = q.h, G = plan(q);
     k.piece.src = opt.base + q.k + '.webp'; k.glow.src = opt.base + q.k + '.g.webp'; k.hole.src = opt.base + q.k + '.h.webp';
     k.glow.style.cssText = `left:${-q.g[0] * 100}%;top:${-q.g[1] * 100}%;width:${(1 + 2 * q.g[0]) * 100}%;height:${(1 + 2 * q.g[1]) * 100}%`;
     k.hole.style.cssText = `opacity:.004;left:${h[0] * 100}%;top:${h[1] * 100}%;width:${(h[2] - h[0]) * 100}%;height:${(h[3] - h[1]) * 100}%`;
-    k.hero.style.cssText = `opacity:.004;width:${G.w * G.S}px;height:${G.h * G.S}px`;
+    k.hero.style.opacity = .004; size(k, G);
     await Promise.all([k.piece, k.hole, k.glow].map(x => x.decode().catch(() => {}))); await frame();
   }
   function wear(q) {
-    show(now.hero, 0); show(now.hole, 0); [now, next] = [next, now]; cur = q; g = plan(q); draw();
+    show(now.hero, 0); show(now.hole, 0); [now, next] = [next, now]; cur = q; g = plan(q); size(now, g); draw();
   }
   async function open(q, back2) {
     if (closing) { queue = [q, back2]; return; }   // 還在收上一個：記著，收好就開
