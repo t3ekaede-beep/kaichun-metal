@@ -45,7 +45,7 @@
       if (failed) return;
       load();
       const p = v.play();
-      if (p) p.catch(() => { wants = false; face(); });   // 省電模式不給自動播放：停在照片，按播放再播
+      if (p) p.catch(e => { if (e.name === 'NotAllowedError') { wants = false; face(); } });   // 省電模式不給自動播放：停在照片，按播放再播。被自己的暫停打斷（等下載、捲走）不算，之後會接著播
     };
     const go = i => {
       mark(i);
@@ -62,11 +62,11 @@
     // 網路太慢、播到一半沒了：停下來存幾秒再接著播，不要一頓一頓的
     const ahead = () => { for (let k = 0; k < v.buffered.length; k++) if (v.buffered.start(k) <= v.currentTime + .1 && v.buffered.end(k) > v.currentTime) return v.buffered.end(k) - v.currentTime; return 0; };
     const drop = () => { clearInterval(hold); hold = 0; };
+    const enough = () => ahead() >= Math.min(5, v.duration - v.currentTime - .1);
     v.addEventListener('waiting', () => {
-      if (hold || v.currentTime < .5) return;
+      if (hold || v.currentTime < .5 || enough()) return;   // 已經下載夠了，只是手機還在準備畫面，不要去暫停它
       hold = setInterval(() => {
-        if (!v.paused) v.pause();
-        if (ahead() < Math.min(5, v.duration - v.currentTime - .1)) return;
+        if (!enough()) { if (!v.paused) v.pause(); return; }
         drop();
         if (seen && wants) play(); else face();
       }, 250);
