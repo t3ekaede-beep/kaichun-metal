@@ -1,0 +1,99 @@
+/* 可以點的車（car.js） */
+.car3d{--c-bg:#010510;--c-ink:#eef3fa;--c-mut:#a3b1c6;--c-line:rgba(160,195,255,.2);--c-glow:#8fc4ff;color:var(--c-ink)}
+.car3d :is(button,a,input){font:inherit}
+.car-box{position:relative;background:var(--c-bg);border-radius:28px;overflow:hidden;isolation:isolate}
+.car-stage{position:relative;height:min(56vw,680px,78vh);min-height:440px;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.car-stage.on-part{cursor:pointer}
+.is-open .car-stage{cursor:zoom-out}
+.car-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity .7s}
+.ready .car-world{opacity:1}
+.car-world>*{position:absolute;max-width:none}
+.car-film,.car-base{left:0;top:0;width:100%;height:100%}
+.car-film,.car-hole,.car-base{opacity:0}
+.car-film,.car-base,.car-hole,.car-halo{will-change:opacity}
+.car-edge{inset:-2px;pointer-events:none;background:linear-gradient(90deg,var(--c-bg),transparent 7%,transparent 93%,var(--c-bg)),linear-gradient(var(--c-bg),transparent 9%,transparent 88%,var(--c-bg))}
+.car-halo{opacity:0;transition:opacity .22s;pointer-events:none}
+.car-halo.on{opacity:.95}
+.wait .car-halo.on{animation:car-breathe 1s ease-in-out infinite alternate}
+.car-dots{inset:0;pointer-events:none;transition:opacity .3s}
+.is-open .car-dots,.moving .car-dots{opacity:0}
+.car-dots i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:rgba(225,239,255,.92);box-shadow:0 0 0 5px rgba(120,180,255,.24),0 0 14px 3px rgba(120,180,255,.5);transform:scale(var(--d,1));transition:transform .2s}
+.car-dots i.hot{transform:scale(calc(var(--d,1)*1.35))}
+.car-dots i.picked{background:#4aa3ff;box-shadow:0 0 0 3px #fff,0 0 16px 5px rgba(74,163,255,.7)}
+.car-dim{will-change:opacity;position:absolute;inset:0;background:var(--c-bg);opacity:0;pointer-events:none}
+.car-pool{position:absolute;left:0;top:0;width:900px;height:900px;margin:-450px;background:radial-gradient(closest-side,rgba(74,132,220,.3),rgba(52,98,180,.12) 55%,transparent);opacity:0;pointer-events:none;will-change:transform,opacity}
+.car-hero{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;pointer-events:none;will-change:transform}
+.car-hero img{position:absolute;max-width:none}
+.car-piece{inset:0;width:100%;height:100%}
+@keyframes car-breathe{to{opacity:.55}}
+.car-tip{position:absolute;transform:translate(-50%,calc(-100% - 18px));padding:6px 14px;border-radius:999px;background:rgba(238,245,255,.95);color:#0b1a33;font-weight:600;font-size:15px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.car-tip.on{opacity:1}
+.car-hint{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;color:var(--c-mut);font-size:15px;pointer-events:none;transition:opacity .3s}
+.is-open .car-hint,.car-hint.off{opacity:0}
+
+/* 看哪裡 */
+.car-tabs{position:absolute;z-index:3;top:18px;left:50%;transform:translateX(-50%);display:flex;padding:4px;border-radius:999px;background:rgba(17,29,52,.88);transition:opacity .3s}
+.is-open .car-tabs{opacity:0}
+.car-tab{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#c9d6e8;font-size:16px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.car-tab:hover{color:#fff}
+.car-tab[aria-pressed=true]{background:#eef4fd;color:#0b1a33;font-weight:600}
+
+/* 選項 */
+.car-panel{position:absolute;z-index:2;right:24px;top:50%;width:min(380px,40%);max-height:calc(100% - 32px);overflow:auto;opacity:0;transform:translate3d(40px,-50%,0);will-change:transform,opacity;border-radius:24px;background:linear-gradient(160deg,rgba(24,39,69,.97),rgba(13,23,43,.97));box-shadow:inset 0 0 0 1px var(--c-line),0 24px 60px rgba(0,0,0,.45)}
+.car-panel[inert]{pointer-events:none}
+.car-panel-in{position:relative;padding:26px 26px 22px}
+.car-panel h3{margin:0;padding-right:44px;font-size:30px;line-height:1.2;font-weight:700;color:#fff;outline:0}
+.car-d{margin:4px 0 0;color:var(--c-mut);font-size:16px;line-height:1.5}
+.car-l{margin:20px 0 8px;font-size:15px;color:var(--c-mut)}
+.car-d+.car-opts{margin-top:18px}
+.car-opts{display:flex;flex-wrap:wrap;gap:8px}
+.car-chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(160,195,255,.32);background:transparent;color:var(--c-ink);font-size:16px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.car-opts .car-chip:hover{border-color:var(--c-glow)}
+.car-opts .car-chip[aria-pressed=true]{background:#dcebff;border-color:#dcebff;color:#0b1a33;font-weight:600;box-shadow:0 0 18px rgba(120,180,255,.4)}
+.car-row{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:10px;margin-top:20px}
+.car-f{display:grid;gap:6px;font-size:15px;color:var(--c-mut)}
+.car-f input{width:100%;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid rgba(160,195,255,.28);background:rgba(4,10,24,.6);color:#fff;font-size:16px}
+.car-f input::placeholder{color:#8191aa}
+.car-btns{display:grid;gap:10px;margin-top:20px}
+.car-go{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:linear-gradient(100deg,#24477f,#2f6fd6);color:#fff!important;font-size:17px;font-weight:600;text-decoration:none}
+.car-go:hover{filter:brightness(1.12)}
+.car-more{min-height:46px;border:0;border-radius:999px;background:rgba(160,195,255,.12);color:var(--c-ink);font-size:16px;cursor:pointer}
+.car-more:hover{background:rgba(160,195,255,.2)}
+.car-note{margin:12px 0 0;font-size:14px;color:var(--c-mut);text-align:center}
+.car-x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--c-mut);cursor:pointer;display:grid;place-items:center}
+.car-x svg{width:22px;height:22px}
+.car-x:hover{color:#fff;background:rgba(160,195,255,.14)}
+.car3d :is(button,a,input):focus-visible{outline:3px solid #4aa3ff;outline-offset:2px}
+
+/* 車下面：這個角度的零件、選了哪些 */
+.car-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;transition:opacity .3s}
+.car-list .car-chip{border-color:#d2d6de;color:#1d1d1f;background:#fff;font-size:15px}
+.car-list .car-chip:hover{border-color:#1e6fe0}
+.car-list .car-chip[aria-pressed=true]{background:#e4efff;border-color:#1e6fe0;color:#0b3d8a;font-weight:600}
+.car-bag{display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:18px}
+.car-bag.on{display:flex}
+.car-bag-n{color:#4b5563;font-size:15px}
+.car-picked{min-height:44px;padding:0 40px 0 16px;border:0;border-radius:999px;color:#0b1a33;font-size:15px;font-weight:600;cursor:pointer;background:#e9eef6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' stroke='%235b6b84' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
+.is-open .car-list{opacity:.35}
+.is-open .car-bag{display:none}
+
+@media (max-width:760px){
+  .car-box{border-radius:22px}
+  .car-stage{height:92vw;min-height:320px;max-height:66vh}
+  .car-tabs{top:12px;left:12px;right:12px;transform:none}
+  .car-tab{flex:1 0 auto;padding:0 6px;font-size:15px}
+  .car-dots i{width:9px;height:9px;margin:-4.5px;box-shadow:0 0 0 4px rgba(120,180,255,.22),0 0 10px 2px rgba(120,180,255,.45)}
+  .car-panel{position:static;width:auto;max-height:none;overflow:hidden;transform:none;opacity:1;display:grid;grid-template-rows:0fr;border-radius:0;box-shadow:none;background:linear-gradient(#010510,#0d182e);transition:grid-template-rows .5s .5s cubic-bezier(.3,.7,.2,1)}
+  .is-open .car-panel{grid-template-rows:1fr}
+  .car3d:not(.is-open) .car-panel{transition-delay:0s;transition-duration:.4s}
+  .car-panel-in{min-height:0;padding:0 20px;overflow:hidden}
+  .is-open .car-panel-in{padding-bottom:22px}
+  .car-panel h3{font-size:26px}
+  .car-opts .car-chip{padding:0 15px}
+  .car-x{top:0;right:8px}
+  .car-list{justify-content:flex-start}
+  .is-open .car-list{display:none}
+  .car-bag{justify-content:flex-start}
+  .car-bag .car-go{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.car3d *{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}

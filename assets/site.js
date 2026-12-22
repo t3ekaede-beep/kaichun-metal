@@ -203,9 +203,12 @@
     const pre = new URLSearchParams(location.search).get('car');
     if (pre) { $('pCar').value = pre; $('cCar').value = pre; }
 
-    // 買零件
-    const sel = new Map();
-    const grid = $('pGrid');
+    // 買零件：點車（assets/car.js）或用清單選，兩邊是同一份
+    let sel = [];   // [{ id, o }]，同一種零件可以選好幾個（左前車門＋左後車門）
+    let stage3d = null;
+    const grid = $('pGrid'), byId = id => D.parts.find(p => p.id === id);
+    const solo = o => /^(一對|\d|自排|手排)/.test(o);   // 這幾種跟同一格的其他選項不會一起選
+    const setSel = list => { sel = list; if (stage3d) stage3d.set(sel); drawGrid(); partsMsg(); };
     for (const p of D.parts) {
       const card = document.createElement('div'); card.className = 'part'; card.dataset.id = p.id;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'part-btn'; b.setAttribute('aria-pressed', 'false');
@@ -215,20 +218,32 @@
       if (p.o.length) {
         const opts = document.createElement('div'); opts.className = 'chips part-opts';
         for (const o of p.o) { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.dataset.v = o; c.textContent = o; c.setAttribute('aria-pressed', 'false'); opts.append(c); }
-        one(opts, () => { sel.set(p.id, picked(opts)); partsMsg(); });
+        opts.addEventListener('click', e => {
+          const c = e.target.closest('.chip'); if (!c) return;
+          const o = c.dataset.v, had = sel.some(x => x.id === p.id && x.o === o);
+          let mine = sel.filter(x => x.id === p.id && x.o && x.o !== o && (had || (!solo(o) && !solo(x.o))));
+          if (!had) mine.push({ id: p.id, o });
+          if (!mine.length) mine = [{ id: p.id, o: '' }];
+          setSel([...sel.filter(x => x.id !== p.id), ...mine]);
+        });
         const more = document.createElement('div'); more.className = 'part-more'; more.inert = true; more.append(opts);
         card.append(more);
       }
       b.addEventListener('click', () => {
-        const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
-        card.classList.toggle('on', on);
+        const on = !sel.some(x => x.id === p.id);
         b.classList.remove('pop'); if (on) { void b.offsetWidth; b.classList.add('pop'); }
-        const opts = card.querySelector('.part-opts'); if (opts) opts.parentElement.inert = !on;
-        if (on) sel.set(p.id, opts ? picked(opts) : ''); else sel.delete(p.id);
-        partsMsg();
+        setSel(on ? [...sel, { id: p.id, o: '' }] : sel.filter(x => x.id !== p.id));
       });
       b.addEventListener('animationend', () => b.classList.remove('pop'));
       grid.append(card);
+    }
+    function drawGrid() {
+      for (const card of grid.children) {
+        const mine = sel.filter(x => x.id === card.dataset.id), on = mine.length > 0;
+        card.classList.toggle('on', on); card.querySelector('.part-btn').setAttribute('aria-pressed', String(on));
+        const more = card.querySelector('.part-more'); if (more) more.inert = !on;
+        for (const c of card.querySelectorAll('.chip')) c.setAttribute('aria-pressed', String(mine.some(x => x.o === c.dataset.v)));
+      }
     }
     const ccBox = $('pCc');
     const drawCc = () => {
@@ -240,7 +255,8 @@
     one(ccBox, () => partsMsg()); one($('pShip'), () => partsMsg());
     function partsMsg() {
       const car = [$('pCar').value.trim(), picked(ccBox), $('pYear').value.trim()].filter(Boolean).join(' ');
-      const items = D.parts.filter(p => sel.has(p.id)).map(p => p.f.replace('{o}', sel.get(p.id) || '').replace('{n}', p.n).trim());
+      const items = D.parts.flatMap(p => sel.filter(x => x.id === p.id).map(x => p.f.replace('{o}', x.o).replace('{n}', p.n).trim()));
+      const got = $('pPicked'); if (got) got.textContent = items.length ? '選了：' + items.join('、') : '還沒選，點上面的車就可以。';
       if ($('pOther').value.trim()) items.push($('pOther').value.trim());
       const lines = D.fmt.map(l => l.replace('{car}', car));
       const set = (key, v) => { const i = lines.findIndex(l => l.startsWith(key)); if (i >= 0) lines[i] = key + v; };
@@ -249,9 +265,25 @@
       set('怎麼稱呼：', $('pName').value.trim());
       const text = lines.join('\n');
       $('pMsg').textContent = text; $('pSend').href = lineUrl(text);
+      if (stage3d) stage3d.refresh();
     }
     ['pCar', 'pYear', 'pOther', 'pName'].forEach(id => $(id).addEventListener('input', () => { if (id === 'pCar') drawCc(); partsMsg(); }));
     drawCc(); partsMsg(); copy($('pCopy'), $('pMsg'));
+
+    // 點車選零件：看到「買零件」才載入；載不到就收起來，照樣用清單選
+    const carBox = $('car3d'), listBox = $('pList');
+    const loadCar = async () => {
+      const add = (tag, attrs) => new Promise((yes, no) => { const n = Object.assign(document.createElement(tag), attrs); n.onload = yes; n.onerror = no; document.head.append(n); });
+      listBox.open = false; carBox.hidden = false;
+      try {
+        await Promise.all([add('link', { rel: 'stylesheet', href: 'assets/car.css' }), add('script', { src: 'assets/car.js' })]);
+        const c = await carStage(carBox, { base: 'assets/car/', parts: D.parts, car: $('pCar'), year: $('pYear'), href: () => $('pSend').href, onChange: list => { sel = list; drawGrid(); partsMsg(); } });
+        stage3d = c; if (sel.length) c.set(sel);
+      } catch (_) { carBox.closest('.ask-car').hidden = true; listBox.open = true; $('pPicked').hidden = true; }
+    };
+    let asked = false;
+    const wantCar = () => { if (!asked && carBox && !$('parts').hidden) { asked = true; loadCar(); } };
+    tabs.forEach(t => t.addEventListener('click', wantCar)); addEventListener('hashchange', wantCar); wantCar();
 
     // 賣報廢車
     one($('cRun'), () => carMsg()); one($('cWho'), () => carMsg());
