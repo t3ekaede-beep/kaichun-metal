@@ -1,7 +1,17 @@
 {
- "updated": "2026-12-22T03:21:48.355Z",
+ "updated": "2026-12-23T02:28:14.406Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261222-04",
+   "model": "V40",
+   "brand": "VOLVO",
+   "year": 2014,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261221-03",
    "model": "X-TRAIL",
