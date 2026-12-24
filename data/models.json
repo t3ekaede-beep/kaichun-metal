@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:28:09.125Z",
+ "updated": "2026-12-24T02:41:55.690Z",
  "source": "books",
  "models": [
   {
@@ -227,20 +227,6 @@
    "export_engine": 0
   },
   {
-   "name": "A秀",
-   "brand": "TOYOTA",
-   "brand_zh": "豐田",
-   "group": "TOYOTA／LEXUS",
-   "type": "房車",
-   "alias": null,
-   "cc": null,
-   "photo": "Toyota_Corona_(T190)_20.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Corona_(T190)_20.jpg",
-   "tier": 1,
-   "export_whole": 1,
-   "export_engine": 1
-  },
-  {
    "name": "YARIS",
    "brand": "TOYOTA",
    "brand_zh": "豐田",
@@ -253,6 +239,20 @@
    "tier": 1,
    "export_whole": 1,
    "export_engine": 0
+  },
+  {
+   "name": "A秀",
+   "brand": "TOYOTA",
+   "brand_zh": "豐田",
+   "group": "TOYOTA／LEXUS",
+   "type": "房車",
+   "alias": null,
+   "cc": null,
+   "photo": "Toyota_Corona_(T190)_20.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Corona_(T190)_20.jpg",
+   "tier": 1,
+   "export_whole": 1,
+   "export_engine": 1
   },
   {
    "name": "福利卡",
