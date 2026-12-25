@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-24T02:42:00.832Z",
+ "updated": "2026-12-25T02:37:59.515Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261223-03",
+   "model": "WISH",
+   "brand": "TOYOTA",
+   "year": 2009,
+   "type": "多人座",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261224-01",
+   "model": "331",
+   "brand": "NISSAN",
+   "year": 1996,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261222-02",
+   "model": "MARCH",
+   "brand": "NISSAN",
+   "year": 2003,
+   "type": "掀背",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261223-04",
    "model": "COLT PLUS",
