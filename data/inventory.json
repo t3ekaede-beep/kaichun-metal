@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-25T02:37:59.515Z",
+ "updated": "2026-12-26T02:22:30.219Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261224-04",
+   "model": "FOCUS",
+   "brand": "FORD",
+   "year": null,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261222-03",
+   "model": "COLT PLUS",
+   "brand": "MITSUBISHI",
+   "year": 2013,
+   "type": "掀背",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261225-01",
+   "model": "CAMRY",
+   "brand": "TOYOTA",
+   "year": 2006,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261223-03",
    "model": "WISH",
