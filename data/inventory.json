@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-26T02:22:30.219Z",
+ "updated": "2026-12-27T01:35:33.157Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261224-03",
+   "model": "普羅密歐",
+   "brand": "TOYOTA",
+   "year": null,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261226-02",
+   "model": "CR-V",
+   "brand": "HONDA",
+   "year": 2006,
+   "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261225-02",
+   "model": "SENTRA",
+   "brand": "NISSAN",
+   "year": null,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261224-04",
    "model": "FOCUS",
