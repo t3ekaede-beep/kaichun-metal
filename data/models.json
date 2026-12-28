@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T01:35:29.190Z",
+ "updated": "2026-12-28T02:11:33.581Z",
  "source": "books",
  "models": [
   {
@@ -451,20 +451,6 @@
    "export_engine": 0
   },
   {
-   "name": "威利",
-   "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華）",
-   "group": "其他日系",
-   "type": null,
-   "alias": "VARICA",
-   "cc": "1.2／1.3",
-   "photo": "CMC_Varica_1200_van_right-front.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:CMC_Varica_1200_van_right-front.jpg",
-   "tier": 1,
-   "export_whole": 0,
-   "export_engine": 1
-  },
-  {
    "name": "山土匪",
    "brand": "HYUNDAI",
    "brand_zh": "現代",
@@ -544,6 +530,20 @@
    "cc": "2.4／3.5",
    "photo": "2005_Toyota_Previa_2.4L_in_White_Pearl_Mica,_front_left.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:2005_Toyota_Previa_2.4L_in_White_Pearl_Mica%2C_front_left.jpg",
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
+   "name": "威利",
+   "brand": "MITSUBISHI",
+   "brand_zh": "三菱（中華）",
+   "group": "其他日系",
+   "type": null,
+   "alias": "VARICA",
+   "cc": "1.2／1.3",
+   "photo": "CMC_Varica_1200_van_right-front.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:CMC_Varica_1200_van_right-front.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0
