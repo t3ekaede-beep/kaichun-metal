@@ -20,10 +20,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=b1ef66f4">
 
 </head>
-<body data-api="https://app.kaiqunmetal.com">
+<body data-api="https://app.kaiqunmetal.com" data-qr="assets/qr.js?v=d1025776">
 <a class="skip" href="#main">跳到內容</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sil" viewBox="0 0 300 110"><path fill="currentColor" d="M8 84V62q2-11 22-13l52-4 30-29q6-6 15-6h76q10 0 17 8l28 27 30 5q14 3 14 16v18z"/><circle cx="76" cy="84" r="22" fill="currentColor"/><circle cx="234" cy="84" r="22" fill="currentColor"/></symbol></svg>
 <header class="hdr"><div class="bar">
@@ -54,7 +54,7 @@
 
     <h3>詢價格式</h3>
     <div class="copybox">
-      <div class="copyhead"><b>填好空的地方再傳，或直接按右邊的按鈕</b><span class="copyacts"><a class="btn sm dark" data-hit="line-ask-parts" data-goatcounter-click="line-ask-parts" data-goatcounter-no-session="1" href="https://line.me/R/oaMessage/%40375juggy/?%E3%80%90%E8%A9%A2%E5%83%B9%E3%80%91%0A%E8%BB%8A%E6%AC%BE%EF%BC%8B%E6%8E%92%E6%B0%A3%E9%87%8F%EF%BC%8B%E5%B9%B4%E4%BB%BD%EF%BC%9A%0A%E8%A6%81%E4%BB%80%E9%BA%BC%E9%9B%B6%E4%BB%B6%EF%BC%9A%0A%E6%95%B8%E9%87%8F%EF%BC%9A%0A%E9%9B%B6%E4%BB%B6%E7%B7%A8%E8%99%9F%E6%88%96%E7%85%A7%E7%89%87%EF%BC%9A%E6%9C%89%E7%9A%84%E8%A9%B1%E4%B8%80%E8%B5%B7%E5%82%B3%0A%E8%87%AA%E5%8F%96%E6%88%96%E5%AF%84%E9%80%81%EF%BC%9A%0A%E6%80%8E%E9%BA%BC%E7%A8%B1%E5%91%BC%EF%BC%9A">直接用 LINE 傳</a><button type="button" id="copyBtn">複製格式</button></span></div>
+      <div class="copyhead"><b>複製去填，或直接用 LINE 傳</b><span class="copyacts"><a class="btn sm dark" data-hit="line-ask-parts" data-goatcounter-click="line-ask-parts" data-goatcounter-no-session="1" href="https://line.me/R/oaMessage/%40375juggy/?%E3%80%90%E8%A9%A2%E5%83%B9%E3%80%91%0A%E8%BB%8A%E6%AC%BE%EF%BC%8B%E6%8E%92%E6%B0%A3%E9%87%8F%EF%BC%8B%E5%B9%B4%E4%BB%BD%EF%BC%9A%0A%E8%A6%81%E4%BB%80%E9%BA%BC%E9%9B%B6%E4%BB%B6%EF%BC%9A%0A%E6%95%B8%E9%87%8F%EF%BC%9A%0A%E9%9B%B6%E4%BB%B6%E7%B7%A8%E8%99%9F%E6%88%96%E7%85%A7%E7%89%87%EF%BC%9A%E6%9C%89%E7%9A%84%E8%A9%B1%E4%B8%80%E8%B5%B7%E5%82%B3%0A%E8%87%AA%E5%8F%96%E6%88%96%E5%AF%84%E9%80%81%EF%BC%9A%0A%E6%80%8E%E9%BA%BC%E7%A8%B1%E5%91%BC%EF%BC%9A">直接用 LINE 傳</a><button type="button" id="copyBtn">複製格式</button></span></div>
 <pre id="fmt">【詢價】
 車款＋排氣量＋年份：例 ALTIS 1.8 2013
 要什麼零件：例 右前大燈
@@ -69,9 +69,9 @@
     <div class="tbl"><table class="stack">
       <thead><tr><th>東西</th><th>怎麼算</th><th>報價有效</th></tr></thead>
       <tbody>
-        <tr><td>一般零件<br><small>大燈、車門、引擎蓋、電腦…</small></td><td>看車款、年份、零件狀況，一件一報</td><td class="nw">3 天</td></tr>
-        <tr><td>觸媒<br><small>排氣管中間那個金屬罐</small></td><td>照觸媒上的編號報，跟國際金屬價格走</td><td class="nw">當天</td></tr>
-        <tr><td>鋁圈</td><td>跟鋁價走，可以單顆或一組報（鐵圈目前沒有收）</td><td class="nw">當天</td></tr>
+        <tr><td>一般零件<br><small>大燈、車門、引擎蓋、電腦…</small></td><td>看車款、年份、零件狀況，一件一報</td><td class="nw" data-l="報價有效：">3 天</td></tr>
+        <tr><td>觸媒<br><small>排氣管中間那個金屬罐</small></td><td>照觸媒上的編號報，跟國際金屬價格走</td><td class="nw" data-l="報價有效：">當天</td></tr>
+        <tr><td>鋁圈</td><td>跟鋁價走，可以單顆或一組報（鐵圈目前沒有收）</td><td class="nw" data-l="報價有效：">當天</td></tr>
       </tbody>
     </table></div>
     <p class="note">金屬價格每天在變，所以觸媒、鋁圈沒辦法放固定價目表，價錢以 LINE 報給你的為主。</p>
@@ -136,7 +136,7 @@
         <tr><td>家人或別人代辦</td><td>上面全部，再加代辦人身分證、委託書</td></tr>
         <tr><td>公司車</td><td>車牌兩面、行照、公司登記證明、公司大小章</td></tr>
         <tr><td>車牌不見了</td><td>先去警察局報案，拿報案證明</td></tr>
-        <tr><td>有欠稅、罰單</td><td>燃料費和交通罰單繳清後就能辦報廢</td></tr>
+        <tr><td>有欠稅、罰單</td><td>公路養管費（以前的燃料費）和交通罰單繳清後就能辦報廢</td></tr>
         <tr><td>車主過世</td><td>先 LINE 問我們，要另外準備繼承文件</td></tr>
       </tbody>
     </table></div>
@@ -170,7 +170,7 @@
   </div>
   <div class="cgrid">
     <div><small>LINE ID</small><span>@375juggy</span></div>
-    <div><small>營業時間</small><span class="open-now" data-open hidden></span><span class="nw">週一到週五 8:00–17:00</span><br><span class="nw">週六 10:00–17:00</span><br>中午 12:00–13:00 休息，週日公休</div>
+    <div><small>營業時間</small><span class="open-now" data-open hidden></span><span class="nw">週一到週五 8:00–17:00</span><br><span class="nw">週六 10:00–17:00</span><br>中午 12:00–13:00 休息，週日公休<br>國定假日先用 LINE 問</div>
     <div><small>地址</small><span>高雄市阿蓮區中正路 16 巷 3-90 號</span><br><a data-hit="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%96%8B%E7%BE%A4%E9%87%91%E5%B1%AC%E8%A1%8C&amp;query_place_id=ChIJ3XGffF9tbjQRUe3NIeFh1gE">用 Google 地圖導航</a></div>
     <div><small>付款</small><span>現金、轉帳</span><br>不開統一發票，可開收據</div>
   </div>
@@ -178,7 +178,7 @@
 
 </main>
 <footer class="ft"><div class="wrap"><span>開群金屬行 Kaiqun Metal｜高雄市阿蓮區中正路 16 巷 3-90 號</span><nav aria-label="頁尾"><a href="index.html">首頁</a><a href="ask.html">線上詢價</a><a href="inventory.html">場內車源</a><a href="models.html">常收車款</a><a href="guide.html">客戶須知</a><a href="about.html">車場介紹</a></nav><span>價錢以 LINE 報價為準｜本站用不使用 cookie 的訪客統計</span></div></footer>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=c3140219" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a3192195524f4c8ebf54f2eaffcf8e47"}'></script>
 </body>
 </html>

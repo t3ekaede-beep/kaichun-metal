@@ -53,7 +53,14 @@
 - `models/*.html`：每款常收車款一頁（讓 Google 搜得到），由 `scripts/build.py` 產生。
 - 點車選零件：`assets/car.js`、`assets/car.css`，圖在 `assets/car/`（用 Blender 事先算好，約 11 MB，看到哪個角度才抓）。打開「買零件」才載入，載不到就自動打開原本的清單。零件名稱和選項跟清單共用 `scripts/build.py` 的 `PARTS`；要加新零件，車上也要重新算圖（模型在 Mac「官網3D圖／可以點的車」）。
 - 車子交給我們以後（2026-12-22，首頁 `#after`）：15.6 秒的短片＋四個步驟，`assets/after.js`、`assets/after.css`，影片和照片在 `assets/after/`。快捲到才下載（約 2 MB），看得到才播。改文字改 `src/home.html`；四段從第幾秒開始寫在 `data-t`，換影片要一起改。影片是 Blender 算的，原始檔在專案檔案 `customer-site/after-film-1222/src/`（film.py 算圖、encode.sh 接起來）。
-- 營業中／休息中：照台灣時間在瀏覽器算（`assets/site.js`），國定假日沒算。
+- 營業中／休息中：照台灣時間在瀏覽器算（`assets/site.js`）。國定假日寫「先用 LINE 問」，日期在同一段的 `HOLIDAYS`，**現在只列到 2027 年，每年要補下一年**。
 - 場內車源改接新系統：`scripts/fetch_inventory.py` 抓 `https://app.kaiqunmetal.com/public/inventory`，抓得到就自動顯示。
 - 報廢進度查詢、按鈕計數走新系統的 `/public/status`、`/public/hit`（yard-field-app 的 `cloudflare/src/public.js`）。
 - 流量統計：Cloudflare Web Analytics（`CF_BEACON`），在 Cloudflare 後台「Web Analytics」看。
+
+## 2026-12-29 當客人試用後改的
+
+- 電腦按「用 LINE 傳」：LINE 帶訊息的網址只有手機能用，電腦會跑到 LINE 首頁。改成跳出條碼（`assets/qr.js`，自己產生、不連外部服務），手機掃了開 `line.html`，同一段訊息已經在那裡，按一下打開 LINE。訊息放在網址 `#` 後面，不會送到伺服器。
+- 場內車源：可以打字找（車款、年份、品牌中文、叫法），每台多「挑零件」，帶車款、年份、場內編號到線上詢價。圖鑑沒填車型的車放「其他」。
+- `404.html`：網址打錯時看到的頁面，連結從根目錄寫。`line.html`、`404.html` 都不給 Google 收。
+- `site.css`、`site.js`、`qr.js`、`car.js`、`car.css` 的網址會自動帶版本號，改了客人馬上看到新的。

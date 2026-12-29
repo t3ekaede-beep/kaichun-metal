@@ -1,3 +1,8 @@
+// 這支程式放在哪（assets/site.js）→ 網站的根目錄；車款頁在 models/ 底下也算得對
+const KQ_ROOT = new URL('../', document.currentScript.src).href;
+// 比對車款：全形半形、大小寫、空白、減號不一樣也算同一個（CR-V＝crv、COLT PLUS＝coltplus）
+const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s\-_.]/g, '');
+
 {
   // 手機選單：把目前這一頁捲到看得到的位置
   const cur = document.querySelector('nav.main [aria-current="page"]');
@@ -51,11 +56,13 @@
     const count = box.parentElement.querySelector('.count');
     const none = box.parentElement.querySelector('.empty-filter');
     const state = {};
+    const keys = new Map(items.map(el => [el, kqNorm(el.dataset.search)]));
     const apply = () => {
-      const text = (q && q.value || '').trim().toLowerCase();
+      const typed = q ? q.value : '', text = kqNorm(typed), words = typed.split(/\s+/).map(kqNorm).filter(Boolean);
       let shown = 0;
       for (const el of items) {
-        let ok = !text || (el.dataset.search || '').includes(text);
+        const key = keys.get(el);
+        let ok = !text || key.includes(text) || words.every(w => key.includes(w));   // 「ALTIS 2008」這樣分開打也找得到
         for (const k in state) if (state[k] && el.dataset[k] !== state[k]) ok = false;
         if (ok && el.hidden) { el.classList.add('kq-back'); el.addEventListener('animationend', () => el.classList.remove('kq-back'), { once: true }); }
         el.hidden = !ok;
@@ -136,19 +143,31 @@
   }
 }
 
-// 營業中／休息中（照台灣時間算；國定假日以 LINE 公告為準）
+// 營業中／休息中（照台灣時間算）。國定假日不一定有開，不寫「營業中」，請客人先問
 {
+  // 2027 年放假日（人事行政總處 116 年辦公日曆表，含補假）。每年公布後補下一年
+  const HOLIDAYS = new Set(['2027-01-01', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09', '2027-02-10',
+    '2027-02-28', '2027-03-01', '2027-04-04', '2027-04-05', '2027-04-06', '2027-04-30', '2027-05-01', '2027-06-09', '2027-09-15', '2027-09-28',
+    '2027-10-10', '2027-10-11', '2027-10-25', '2027-12-24', '2027-12-25', '2027-12-31', '2028-01-01']);
   const els = document.querySelectorAll('[data-open]');
   if (els.length) {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const date = i => new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day) + i));   // 今天之後第 i 天
+    const off = i => HOLIDAYS.has(date(i).toISOString().slice(0, 10));
     const t = Number(p.hour) * 60 + Number(p.minute);
-    const opens = d => (d === 0 ? null : d === 6 ? 10 : 8);
+    const opens = i => [null, 8, 8, 8, 8, 8, 10][date(i).getUTCDay()];
     const ZH = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-    const next = () => { for (let i = 1; i <= 7; i++) { const d = (day + i) % 7; if (opens(d)) return (i === 1 ? '明天' : ZH[d]) + ' ' + opens(d) + ':00 開'; } return ''; };
+    const next = () => {
+      for (let i = 1; i <= 7; i++) {
+        if (!opens(i)) continue;
+        return off(i) ? '遇到國定假日，來之前先用 LINE 問' : (i === 1 ? '明天' : ZH[date(i).getUTCDay()]) + ' ' + opens(i) + ':00 開';
+      }
+      return '';
+    };
     let on = false, msg;
-    const o = opens(day);
+    const o = opens(0);
     if (!o) msg = '週日公休・' + next();
+    else if (off(0)) msg = '今天是國定假日・來之前先用 LINE 問';
     else if (t < o * 60) msg = '還沒開・今天 ' + o + ':00 開';
     else if (t < 720) { on = true; msg = '營業中・12:00 午休'; }
     else if (t < 780) msg = '午休中・13:00 開';
@@ -187,7 +206,15 @@
       try { await navigator.clipboard.writeText(pre.textContent); btn.textContent = '複製好了'; } catch (_) { btn.textContent = '請長按上面的文字複製'; }
       setTimeout(() => (btn.textContent = '複製文字'), 2200);
     });
-    const findModel = v => { const k = v.trim().toUpperCase(); return D.models.find(m => m.n.toUpperCase() === k || (m.a && m.a.toUpperCase() === k)); };
+    // 叫法只對到一款才算；「喜美」有 K6、K11、K12 三款，就照客人打的寫，不幫他猜
+    const findModel = v => {
+      const k = kqNorm(v); if (!k) return;
+      const byName = D.models.find(m => kqNorm(m.n) === k); if (byName) return byName;
+      const hit = D.models.filter(m => m.a && [m.a, ...m.a.split(/[（）()]/)].some(a => kqNorm(a) === k));
+      return hit.length === 1 ? hit[0] : undefined;
+    };
+    // 填了一半才提醒少什麼，不擋著不讓傳
+    const missing = (el, list) => { const no = list.filter(x => !x[1]).map(x => x[0]); el.hidden = !no.length || no.length === list.length; el.textContent = '還沒填' + no.join('、') + '，補上報價比較快。'; };
 
     // 分頁：網址 #parts／#car／#docs／#status 決定看哪一塊
     const panels = [...document.querySelectorAll('[data-panel]')], tabs = [...document.querySelectorAll('[data-tab]')];
@@ -200,8 +227,10 @@
     tabs.forEach(t => t.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#' + t.dataset.tab); showTab(t.dataset.tab); }));
     addEventListener('hashchange', () => showTab(location.hash.slice(1)));
     showTab(location.hash.slice(1));
-    const pre = new URLSearchParams(location.search).get('car');
-    if (pre) { $('pCar').value = pre; $('cCar').value = pre; }
+    // 從車款頁、場內車源過來：車款、年份、場內編號先帶好
+    const from = new URLSearchParams(location.search), pre = (from.get('car') || '').slice(0, 30), preYear = /^\d{4}$/.test(from.get('year') || '') ? from.get('year') : '';
+    let ref = pre && /^#?[\d-]{1,14}$/.test(from.get('ref') || '') ? from.get('ref') : '';
+    if (pre) { $('pCar').value = pre; $('pYear').value = preYear; if (!ref) $('cCar').value = pre; }
 
     // 買零件：點車（assets/car.js）或用清單選，兩邊是同一份
     let sel = [];   // [{ id, o }]，同一種零件可以選好幾個（左前車門＋左後車門）
@@ -258,16 +287,20 @@
       const items = D.parts.flatMap(p => sel.filter(x => x.id === p.id).map(x => p.f.replace('{o}', x.o).replace('{n}', p.n).trim()));
       const got = $('pPicked'); if (got) got.textContent = items.length ? '選了：' + items.join('、') : '還沒選，點上面的車就可以。';
       if ($('pOther').value.trim()) items.push($('pOther').value.trim());
-      const lines = D.fmt.map(l => l.replace('{car}', car));
+      // 零件選好了，一種就是一件；要好幾件寫在補充，空的「數量」不用帶
+      const lines = D.fmt.filter(l => !(items.length && l === '數量：')).map(l => l.replace('{car}', car));
       const set = (key, v) => { const i = lines.findIndex(l => l.startsWith(key)); if (i >= 0) lines[i] = key + v; };
       set('要什麼零件：', items.join('、'));
       set('自取或寄送：', picked($('pShip')));
       set('怎麼稱呼：', $('pName').value.trim());
+      if (ref) lines.splice(2, 0, '場內編號：' + ref);
+      $('pRef').hidden = !ref; $('pRef').textContent = ref ? '問的是場內 ' + ref + ' 這台' : '';
+      missing($('pMiss'), [['車款', $('pCar').value.trim()], ['年份', $('pYear').value.trim()], ['要什麼零件', items.length]]);
       const text = lines.join('\n');
       $('pMsg').textContent = text; $('pSend').href = lineUrl(text);
       if (stage3d) stage3d.refresh();
     }
-    ['pCar', 'pYear', 'pOther', 'pName'].forEach(id => $(id).addEventListener('input', () => { if (id === 'pCar') drawCc(); partsMsg(); }));
+    ['pCar', 'pYear', 'pOther', 'pName'].forEach(id => $(id).addEventListener('input', () => { if (id === 'pCar') drawCc(); if (id === 'pCar' || (id === 'pYear' && preYear)) ref = ''; partsMsg(); }));
     drawCc(); partsMsg(); copy($('pCopy'), $('pMsg'));
 
     // 點車選零件：看到「買零件」才載入；載不到就收起來，照樣用清單選
@@ -276,7 +309,7 @@
       const add = (tag, attrs) => new Promise((yes, no) => { const n = Object.assign(document.createElement(tag), attrs); n.onload = yes; n.onerror = no; document.head.append(n); });
       listBox.open = false; carBox.hidden = false;
       try {
-        await Promise.all([add('link', { rel: 'stylesheet', href: 'assets/car.css' }), add('script', { src: 'assets/car.js' })]);
+        await Promise.all([add('link', { rel: 'stylesheet', href: carBox.dataset.css }), add('script', { src: carBox.dataset.js })]);
         const c = await carStage(carBox, { base: 'assets/car/', parts: D.parts, car: $('pCar'), year: $('pYear'), href: () => $('pSend').href, onChange: list => { sel = list; drawGrid(); partsMsg(); } });
         stage3d = c; if (sel.length) c.set(sel);
       } catch (_) { carBox.closest('.ask-car').hidden = true; listBox.open = true; $('pPicked').hidden = true; }
@@ -296,6 +329,7 @@
         '誰來辦：' + picked($('cWho')), '怎麼稱呼：' + $('cName').value.trim(), '照片：車頭、車尾、側面、儀表板各一張（接著傳）'];
       const text = lines.join('\n');
       $('cMsg').textContent = text; $('cSend').href = lineUrl(text);
+      missing($('cMiss'), [['車款', $('cCar').value.trim()], ['年份', $('cYear').value.trim()], ['能不能發動', picked($('cRun'))], [way === '要拖車' ? '車子在哪裡' : '怎麼過來', way === '要拖車' ? $('cWhere').value.trim() : way]]);
     }
     ['cCar', 'cYear', 'cWhere', 'cName'].forEach(id => $(id).addEventListener('input', carMsg));
     carMsg(); copy($('cCopy'), $('cMsg'));
@@ -308,7 +342,7 @@
     };
     const IF = {
       plate: ['車牌兩面', '警察局的報案證明（車牌不見了先去報案）'],
-      tax: [null, '先繳清燃料費和交通罰單，才辦得了報廢'],
+      tax: [null, '先繳清公路養管費（以前的燃料費）和交通罰單，才辦得了報廢'],
       dead: [null, '繼承文件（先用 LINE 問我們要準備什麼）'],
     };
     // 瀏覽器擋住儲存空間（隱私設定）也要能用：讀不到、存不進去就只記在這一頁
@@ -354,7 +388,8 @@
       } catch (_) { r = { found: false, message: '現在查不到，請直接用 LINE 問我們。' }; }
       go.disabled = false; go.textContent = '查詢';
       out.replaceChildren();
-      if (!r.found) { const p = document.createElement('p'); p.className = 'st-msg'; p.textContent = r.message || '查不到這台車，請用 LINE 問我們。'; out.append(p); return; }
+      const askLine = document.createElement('a'); askLine.className = 'btn sm'; askLine.href = lineUrl('我想問報廢進度：車牌 ' + plate.toUpperCase()); askLine.dataset.hit = 'line-ask'; askLine.textContent = r.found ? '有問題用 LINE 問' : '用 LINE 問這台';
+      if (!r.found) { const p = document.createElement('p'); p.className = 'st-msg'; p.textContent = r.message || '查不到這台車，請用 LINE 問我們。'; out.append(p, askLine); return; }
       const ol = document.createElement('ol'); ol.className = 'st-steps';
       for (const s of r.steps) {
         const li = document.createElement('li'); li.dataset.done = s.done;
@@ -364,8 +399,7 @@
       }
       out.append(ol);
       if (r.registry) { const p = document.createElement('p'); p.className = 'st-msg'; p.textContent = '車籍：' + r.registry; out.append(p); }
-      const a = document.createElement('a'); a.className = 'btn sm'; a.href = lineUrl('我想問報廢進度：車牌 ' + plate.toUpperCase()); a.dataset.hit = 'line-ask'; a.textContent = '有問題用 LINE 問';
-      out.append(a);
+      out.append(askLine);
       try { navigator.sendBeacon(D.api + '/public/hit', JSON.stringify({ k: 'status' })); } catch (_) {}
     });
   }
@@ -478,19 +512,82 @@
   }
 }
 
-// 按「用 LINE 傳」時順便把訊息複製起來：萬一 LINE 帶進去的字變成問號，清掉貼上就好
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="line.me/R/oaMessage/"]');
-  if (!a) return;
-  const i = a.href.indexOf('/?');
-  if (i < 0 || !navigator.clipboard) return;
-  let text = '';
-  try { text = decodeURIComponent(a.href.slice(i + 2)); } catch (_) { return; }
-  if (!text) return;
-  navigator.clipboard.writeText(text).then(() => {
-    let t = document.querySelector('.kq-toast');
-    if (!t) { t = document.createElement('div'); t.className = 'kq-toast'; t.setAttribute('role', 'status'); document.body.append(t); }
-    t.textContent = '訊息也複製好了。LINE 裡的字如果不對，清掉後貼上就可以。';
-    t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 6000);
-  }, () => {});
-});
+// LINE 帶訊息的網址只有手機能用（LINE 官方文件：電腦版不支援），電腦按下去會跑到 LINE 首頁、訊息不見。
+// 所以電腦改成跳一個小視窗：手機掃條碼 → line.html 把同一段訊息帶到手機，再按一下打開 LINE。
+{
+  const ua = navigator.userAgent;
+  const phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const textOf = a => { const i = a.href.indexOf('/?'); try { return i < 0 ? '' : decodeURIComponent(a.href.slice(i + 2)); } catch (_) { return ''; } };
+  const pack = t => btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unpack = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+
+  // 手機掃了條碼開的那一頁
+  const got = document.getElementById('lineMsg');
+  if (got) {
+    let text = '';
+    try { text = unpack(location.hash.slice(1)).slice(0, 1000); } catch (_) {}
+    const go = document.getElementById('lineGo');
+    if (text) {
+      got.textContent = text;
+      go.href = 'https://line.me/R/oaMessage/' + encodeURIComponent('@375juggy') + '/?' + encodeURIComponent(text);
+      go.dataset.hit = text.startsWith('【詢價】') ? 'line-ask-parts' : text.startsWith('【報廢車估價】') ? 'line-car' : 'line-ask';
+    } else { got.hidden = true; document.getElementById('lineNone').hidden = false; go.textContent = '加 LINE 好友'; }
+  }
+
+  let box = null, qrJs = null;
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  const loadQr = () => qrJs || (qrJs = new Promise((yes, no) => { const s = el('script'); s.src = KQ_ROOT + document.body.dataset.qr; s.onload = yes; s.onerror = () => { qrJs = null; no(); }; document.head.append(s); }));
+  const show = async (text, link) => {
+    if (!box) {
+      box = el('dialog', 'kq-send'); box.setAttribute('aria-labelledby', 'kqSendT');
+      box.addEventListener('keydown', e => { if (e.key === 'Escape') e.stopPropagation(); });   // 只關這個視窗，不要連後面的零件選項一起關
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      document.body.append(box);
+    }
+    const x = el('button', 'kq-send-x', '×'); x.type = 'button'; x.setAttribute('aria-label', '關掉'); x.addEventListener('click', () => box.close());
+    const h = el('h2', '', '用手機掃一下，就能傳'); h.id = 'kqSendT';
+    const code = el('div', 'kq-send-qr'), pre = el('pre', '', text), copy = el('button', 'btn sm', '複製文字'); copy.type = 'button';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text); copy.textContent = '複製好了'; } catch (_) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = '已選取，請按複製'; }
+      setTimeout(() => { copy.textContent = '複製文字'; }, 2200);
+    });
+    const main = el('div', 'kq-send-in'), side = el('div');
+    side.append(pre, copy, el('p', 'note', '電腦版 LINE 有加我們的話，複製文字貼到 @375juggy 也可以。'));
+    // 手機、平板開「電腦版網站」會被當成電腦，沒辦法掃自己：給一個直接打開的連結（有觸控的才出現）
+    if (navigator.maxTouchPoints > 0) {
+      const p = el('p', 'note'), a = el('a', 'kq-send-here', '這台就是手機，直接打開 LINE');
+      a.href = link.href; a.dataset.direct = '1'; a.dataset.hit = link.dataset.hit || 'line-ask'; a.addEventListener('click', () => box.close());
+      p.append(a); side.append(p);
+    }
+    main.append(code, side);
+    const lead = el('p', 'lead', '打開手機相機對著條碼，這段訊息就會帶到手機上。');
+    box.replaceChildren(x, h, lead, main);
+    box.showModal(); h.tabIndex = -1; h.focus();
+    try {
+      await loadQr();
+      const q = kqQR(KQ_ROOT + 'line.html#' + pack(text)), size = q.n + 8;
+      let d = ''; for (let i = 0; i < q.n; i++) for (let j = 0; j < q.n; j++) if (q.on(j, i)) d += `M${j + 4} ${i + 4}h1v1h-1z`;
+      code.innerHTML = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="行動條碼" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${size}v${size}H0z"/><path d="${d}"/></svg>`;
+    } catch (_) { code.hidden = true; h.textContent = '把這段傳到我們的 LINE'; lead.textContent = '複製文字，貼到 LINE @375juggy 就可以。'; }
+  };
+  if (!phone && window.HTMLDialogElement) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href*="line.me/R/oaMessage/"]'), text = a && textOf(a);
+      if (!text || a.dataset.direct) return;
+      e.preventDefault(); e.stopImmediatePropagation();   // 這裡不算點擊次數，手機真的打開 LINE 才算
+      show(text, a);
+    }, true);
+  }
+
+  // 手機：按「用 LINE 傳」時順便把訊息複製起來，萬一 LINE 帶進去的字變成問號，清掉貼上就好
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="line.me/R/oaMessage/"]'), text = a && textOf(a);
+    if (!text || !navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(() => {
+      let t = document.querySelector('.kq-toast');
+      if (!t) { t = el('div', 'kq-toast'); t.setAttribute('role', 'status'); document.body.append(t); }
+      t.textContent = '訊息也複製好了。LINE 裡的字如果不對，清掉後貼上就可以。';
+      t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 6000);
+    }, () => {});
+  });
+}
