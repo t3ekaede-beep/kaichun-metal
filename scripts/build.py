@@ -60,6 +60,7 @@ SOURCE_APP = False
 HOME_INV = 4          # 首頁顯示幾台
 HOME_MODELS = 14      # 首頁顯示幾款（電腦版剛好兩排）
 TYPES = ["房車", "掀背", "休旅", "多人座", "廂型車", "貨車"]
+NO_TYPE = "其他"      # 圖鑑沒填車型的（得利卡這種箱型車、貨車都有的），篩選時放這一格，不然怎麼篩都找不到
 TYPE_EN = {"房車": "Sedan", "掀背": "Hatchback", "休旅": "SUV", "多人座": "MPV", "廂型車": "Van", "貨車": "Truck"}
 TIER = {2: "常有", 1: "偶爾有"}
 TIER_EN = {2: "Often", 1: "Sometimes"}
@@ -139,24 +140,26 @@ def model_card(m, href=None):
     credit = f'<a class="credit-link" href="{e(m["photo_page"])}" rel="nofollow">出處</a>' if m.get("photo") else ""
     search = " ".join(x for x in [m["name"], m.get("alias"), m.get("brand"), m.get("brand_zh")] if x).lower()
     msg = line_msg(parts_fmt(f"{m['name']}　年份："))
-    return (f'<article class="card" data-search="{e(search)}" data-brand="{e(m.get("brand"))}" data-type="{e(m.get("type"))}">'
+    return (f'<article class="card" data-search="{e(search)}" data-brand="{e(m.get("brand"))}" data-type="{e(m.get("type") or NO_TYPE)}">'
             f'<div class="ph">{photo(m, m["name"])}{tier}</div>'
             f'<div class="cb"><h3>{f"<a href=\"{e(href)}\">" if href else ""}{e(m["name"])}{alias}{"</a>" if href else ""}</h3><div class="meta">{e(meta)}</div>'
             f'<div class="acts"><a class="btn sm" href="{e(msg)}">LINE 問零件</a>{f"<a class=\"more\" href=\"{e(href)}\">看這款 ›</a>" if href else ""}{credit}</div></div></article>')
 
 
 def car_card(c, models, kind):
+    brand_zh = next((x.get("brand_zh") for x in models.values() if x.get("brand") == c.get("brand") and x.get("brand_zh")), None)
     m = models.get(c.get("model") or "")
     title = " ".join(str(x) for x in [c.get("model") or "車款確認中", c.get("year")] if x)
     meta = " ・ ".join(x for x in [c.get("brand"), c.get("type"), c.get("color"), c.get("condition")] if x)
     since = f'{int(c["since"][5:7])} 月進場' if c.get("since") else ""
     ask = "的零件，需要：" if kind == "parts" else "，想整台買"
     msg = line_msg(f"我想問場內車源 {c.get('ref')}：{title}{ask}")
-    search = " ".join(x for x in [c.get("model"), c.get("brand"), m and m.get("alias")] if x).lower()
-    return (f'<article class="card" data-search="{e(search)}" data-brand="{e(c.get("brand"))}" data-type="{e(c.get("type"))}">'
+    search = " ".join(str(x) for x in [c.get("model"), c.get("year"), c.get("brand"), brand_zh, m and m.get("alias"), c.get("ref")] if x).lower()
+    pick = "ask.html?" + urllib.parse.urlencode({k: c.get(v) for k, v in (("car", "model"), ("year", "year"), ("ref", "ref")) if c.get(v)}) + "#parts"
+    return (f'<article class="card" data-search="{e(search)}" data-brand="{e(c.get("brand"))}" data-type="{e(c.get("type") or NO_TYPE)}">'
             f'<div class="ph">{photo(m, title)}<span class="tag">{e(c.get("ref"))}</span></div>'
             f'<div class="cb"><h3>{e(title)}</h3><div class="meta">{e(meta)}</div><div class="meta">{e(since)}</div>'
-            f'<div class="acts"><a class="btn sm" href="{e(msg)}">LINE 問這台</a></div></div></article>')
+            f'<div class="acts"><a class="btn sm" href="{e(msg)}">LINE 問這台</a><a class="more" href="{e(pick)}">挑零件 ›</a></div></div></article>')
 
 
 def empty_state(n, kind):
@@ -173,13 +176,20 @@ def chips(values, label_all="全部"):
     return "".join(out)
 
 
+def types_of(items):
+    return [t for t in TYPES if any(x.get("type") == t for x in items)] + ([NO_TYPE] if any(not x.get("type") for x in items) else [])
+
+
 def filters(cars, target):
     brands = sorted({c.get("brand") for c in cars if c.get("brand")})
-    types = [t for t in TYPES if any(c.get("type") == t for c in cars)]
+    types = types_of(cars)
+    ask = line_msg("我想問有沒有這台車：車款＋年份：")
     return (f'<div class="filters" data-target="{target}">'
+            f'<input type="search" placeholder="搜尋車款、年份，例 CR-V 2006" aria-label="搜尋場內的車" autocomplete="off">'
             f'<div class="chips" data-key="brand" role="group" aria-label="品牌">{chips([(b, b) for b in brands])}</div>'
             f'<div class="chips" data-key="type" role="group" aria-label="車型">{chips([(t, t) for t in types])}</div></div>'
-            f'<p class="count" aria-live="polite"></p>')
+            f'<p class="count" aria-live="polite"></p>'
+            f'<div class="empty-filter" hidden><p class="note">清單上沒有這款。有些車還在建檔，直接用 LINE 問最快。</p><a class="btn sm" href="{e(ask)}">LINE 問有沒有這台</a></div>')
 
 
 def inv_block(cars, models, kind):
@@ -296,7 +306,7 @@ def mark_clicks(text):
     return re.sub(r'<a ((?:class="[^"]*" )?)href="(https://www\.google\.com/maps/[^"]*)"', r'<a \1data-hit="map" href="\2"', text)
 
 
-def layout(page, body, title, desc, root, lang="zh"):
+def layout(page, body, title, desc, root, lang="zh", noindex=False):
     zh = lang == "zh"
     url = BASE + ("" if page == "index.html" else page)
     nav = NAV_ZH if zh else NAV_EN
@@ -325,7 +335,7 @@ def layout(page, body, title, desc, root, lang="zh"):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#0b1a33">
-<link rel="canonical" href="{url}">{alt}
+{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">{alt}'}
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
@@ -339,10 +349,10 @@ def layout(page, body, title, desc, root, lang="zh"):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}{ver('assets/site.css')}">
 {JSONLD if page in ("index.html", "about.html") else ""}
 </head>
-<body data-api="{API}">
+<body data-api="{API}" data-qr="{ver('assets/qr.js')}">
 <a class="skip" href="#main">{"跳到內容" if zh else "Skip to content"}</a>
 {SPRITE}
 <header class="hdr"><div class="bar">
@@ -355,7 +365,7 @@ def layout(page, body, title, desc, root, lang="zh"):
 {contact}
 </main>
 {foot}
-<script src="{root}assets/site.js" defer></script>
+<script src="{root}{ver('assets/site.js')}" defer></script>
 {stats}
 </body>
 </html>
@@ -370,7 +380,7 @@ CONTACT_ZH = '''<section class="band contact" id="contact"><div class="wrap sec"
   </div>
   <div class="cgrid">
     <div><small>LINE ID</small><span>@375juggy</span></div>
-    <div><small>營業時間</small><span class="open-now" data-open hidden></span><span class="nw">週一到週五 8:00–17:00</span><br><span class="nw">週六 10:00–17:00</span><br>中午 12:00–13:00 休息，週日公休</div>
+    <div><small>營業時間</small><span class="open-now" data-open hidden></span><span class="nw">週一到週五 8:00–17:00</span><br><span class="nw">週六 10:00–17:00</span><br>中午 12:00–13:00 休息，週日公休<br>國定假日先用 LINE 問</div>
     <div><small>地址</small><span>高雄市阿蓮區中正路 16 巷 3-90 號</span><br><a href="{{MAP}}">用 Google 地圖導航</a></div>
     <div><small>付款</small><span>現金、轉帳</span><br>不開統一發票，可開收據</div>
   </div>
@@ -446,7 +456,7 @@ def main():
             brands.append((m["brand"], m.get("brand_zh") or m["brand"]))
     brands.sort(key=lambda b: -sum(1 for m in models if m.get("brand") == b[0]))
     brand_chips = chips([(b, z.split("（")[0]) for b, z in brands])
-    type_chips = chips([(t, t) for t in TYPES if any(m.get("type") == t for m in models)])
+    type_chips = chips([(t, t) for t in types_of(models)])
 
     pages = [
         ("index.html", "home.html", "開群金屬行｜高雄阿蓮汽車回收、中古零件、報廢車收購",
@@ -469,6 +479,10 @@ def main():
     for out, src, title, desc, extra in pages:
         body = fill(read("src/" + src), extra)
         write(out, layout(out, body, title, desc, ""))
+
+    # 不給 Google 收的兩頁：電腦掃條碼後手機開的那一頁、網址打錯時看到的（GitHub Pages 固定讀 404.html，連結要從根目錄寫）
+    write("line.html", layout("line.html", fill(read("src/line.html"), {}), "用 LINE 傳｜開群金屬行", "把電腦上寫好的訊息用 LINE 傳給開群金屬行。", "", noindex=True))
+    write("404.html", layout("404.html", fill(read("src/404.html"), {}), "找不到這一頁｜開群金屬行", "這一頁找不到，從線上詢價、場內車源或常收車款找。", "/", noindex=True))
 
     # 每款車一頁（2026-12-09）：讓 Google 搜「ALTIS 中古零件 高雄」找得到
     counts = {}

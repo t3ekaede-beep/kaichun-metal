@@ -10,7 +10,7 @@
 <section class="band ask-panel" id="parts" data-panel="parts"><div class="wrap ask-car">
   <h2>要哪個零件，點車上就好</h2>
   <p class="lead">不知道名稱也沒關係，點一下就看得到。</p>
-  <div id="car3d" hidden></div>
+  <div id="car3d" data-js="{{V:assets/car.js}}" data-css="{{V:assets/car.css}}" hidden></div>
 </div><div class="wrap ask">
   <div class="ask-side">
     <h2>再填一下你的車</h2>
@@ -24,6 +24,7 @@
         <label class="f">車款<input id="pCar" list="carList" placeholder="例 ALTIS、CAMRY、喜美" required></label>
         <label class="f sm">年份<input id="pYear" inputmode="numeric" maxlength="4" placeholder="例 2008"></label>
       </div>
+      <p class="picked" id="pRef" hidden></p>
       <div class="f grow">排氣量<span class="hint">不知道可以不選</span><div class="chips" id="pCc" role="group" aria-label="排氣量"></div></div>
     </fieldset>
     <fieldset>
@@ -39,6 +40,7 @@
     </fieldset>
     <div class="ask-out">
       <pre id="pMsg" aria-live="polite"></pre>
+      <p class="miss" id="pMiss" hidden></p>
       <div class="btns"><a class="btn dark" id="pSend" href="{{PARTS_LINE}}" data-hit="line-ask-parts">用 LINE 傳</a><button type="button" class="btn" id="pCopy">複製文字</button></div>
       <p class="note">有零件編號或舊零件的照片，送出之後接著傳，報價更快。</p>
     </div>
@@ -78,6 +80,7 @@
     </fieldset>
     <div class="ask-out">
       <pre id="cMsg" aria-live="polite"></pre>
+      <p class="miss" id="cMiss" hidden></p>
       <div class="btns"><a class="btn dark" id="cSend" href="{{LINE}}" data-hit="line-car">用 LINE 傳</a><button type="button" class="btn" id="cCopy">複製文字</button></div>
       <p class="note">送出之後，接著傳車頭、車尾、側面、儀表板 4 張照片。車況太差、沒有價值的車，可能要收拖車費，估價時會先講清楚。</p>
     </div>

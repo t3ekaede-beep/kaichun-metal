@@ -511,3 +511,29 @@ footer.ft a:hover{text-decoration:underline}
 #car3d .car-stage{scroll-margin-bottom:16px}
 @media (max-width:760px){#car3d .car-stage{scroll-margin-top:20px}}
 @media (max-width:760px),(max-height:500px){body:has(#car3d.is-open) .chat-fab{display:none}}
+
+/* ===== 12/29 當客人試用後改的 ===== */
+/* 手機的價目表沒有表頭，「3 天」前面補上是什麼 */
+@media (max-width:600px){.stack td[data-l]::before{content:attr(data-l);color:var(--mut)}}
+/* 減少動態：首頁那段字不動，就不用留一大片空白給它捲 */
+@media (prefers-reduced-motion:reduce){.story{height:auto}.story-in{position:relative;height:auto;padding:80px 0}}
+/* 手機上的小連結好按一點 */
+@media (pointer:coarse){.cb .acts a:not(.btn),.sec-head .more{padding-block:11px;margin-block:-11px}}
+.miss{margin:0 0 14px;font-size:15px;font-weight:500;color:#8a5a00}
+.st-msg+.btn{margin-top:4px}
+.empty-filter .btn{margin-top:12px}
+/* 電腦按「用 LINE 傳」：手機掃條碼 */
+.kq-send{width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;border:0;border-radius:28px;padding:32px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(11,26,51,.35)}
+.kq-send::backdrop{background:rgba(11,26,51,.45)}
+.kq-send h2{margin:0 48px 6px 0;font-size:26px;outline:none}
+.kq-send .lead{margin:0 0 22px;font-size:16px}
+.kq-send-x{position:absolute;top:20px;right:20px;width:40px;height:40px;border:0;border-radius:50%;background:var(--panel);color:var(--ink);font-family:inherit;font-size:24px;line-height:1;cursor:pointer}
+.kq-send-in{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.kq-send-qr{aspect-ratio:1;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.kq-send-qr[hidden]{display:none}.kq-send-qr[hidden]+div{grid-column:1/-1}
+.kq-send-qr svg{display:block;width:100%;height:100%}
+.kq-send pre,.line-pass pre{background:var(--panel);border-radius:16px;padding:14px 18px;margin:0 0 14px;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.kq-send .note{margin:12px 0 0;font-size:14px}
+.line-pass{max-width:620px}
+.line-pass pre{font-size:17px}
+@media (max-width:640px){.kq-send{padding:24px 20px}.kq-send-in{grid-template-columns:minmax(0,1fr)}.kq-send-qr{max-width:280px}}
