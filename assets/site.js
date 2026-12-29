@@ -537,7 +537,7 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
   let box = null, qrJs = null;
   const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
   const loadQr = () => qrJs || (qrJs = new Promise((yes, no) => { const s = el('script'); s.src = KQ_ROOT + document.body.dataset.qr; s.onload = yes; s.onerror = () => { qrJs = null; no(); }; document.head.append(s); }));
-  const show = async text => {
+  const show = async (text, link) => {
     if (!box) {
       box = el('dialog', 'kq-send'); box.setAttribute('aria-labelledby', 'kqSendT');
       box.addEventListener('keydown', e => { if (e.key === 'Escape') e.stopPropagation(); });   // 只關這個視窗，不要連後面的零件選項一起關
@@ -553,6 +553,12 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
     });
     const main = el('div', 'kq-send-in'), side = el('div');
     side.append(pre, copy, el('p', 'note', '電腦版 LINE 有加我們的話，複製文字貼到 @375juggy 也可以。'));
+    // 手機、平板開「電腦版網站」會被當成電腦，沒辦法掃自己：給一個直接打開的連結（有觸控的才出現）
+    if (navigator.maxTouchPoints > 0) {
+      const p = el('p', 'note'), a = el('a', 'kq-send-here', '這台就是手機，直接打開 LINE');
+      a.href = link.href; a.dataset.direct = '1'; a.dataset.hit = link.dataset.hit || 'line-ask'; a.addEventListener('click', () => box.close());
+      p.append(a); side.append(p);
+    }
     main.append(code, side);
     const lead = el('p', 'lead', '打開手機相機對著條碼，這段訊息就會帶到手機上。');
     box.replaceChildren(x, h, lead, main);
@@ -567,9 +573,9 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
   if (!phone && window.HTMLDialogElement) {
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href*="line.me/R/oaMessage/"]'), text = a && textOf(a);
-      if (!text) return;
+      if (!text || a.dataset.direct) return;
       e.preventDefault(); e.stopImmediatePropagation();   // 這裡不算點擊次數，手機真的打開 LINE 才算
-      show(text);
+      show(text, a);
     }, true);
   }
 

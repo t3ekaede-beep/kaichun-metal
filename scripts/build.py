@@ -306,7 +306,7 @@ def mark_clicks(text):
     return re.sub(r'<a ((?:class="[^"]*" )?)href="(https://www\.google\.com/maps/[^"]*)"', r'<a \1data-hit="map" href="\2"', text)
 
 
-def layout(page, body, title, desc, root, lang="zh", noindex=False):
+def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=True):
     zh = lang == "zh"
     url = BASE + ("" if page == "index.html" else page)
     nav = NAV_ZH if zh else NAV_EN
@@ -323,7 +323,9 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False):
             f'<span>Prices are quoted on LINE</span></div></footer>')
     stats = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
              if GOATCOUNTER else "")
-    if CF_BEACON:
+    if not stats_on:
+        stats = ""
+    elif CF_BEACON:
         stats += f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{{\"token\": \"{CF_BEACON}\"}}'></script>"
     body = mark_clicks(body + contact)
     contact = ""
@@ -480,8 +482,9 @@ def main():
         body = fill(read("src/" + src), extra)
         write(out, layout(out, body, title, desc, ""))
 
+    # line.html 不放流量統計：網址 # 後面是客人寫的訊息（稱呼、車牌），不讓別的程式讀到
     # 不給 Google 收的兩頁：電腦掃條碼後手機開的那一頁、網址打錯時看到的（GitHub Pages 固定讀 404.html，連結要從根目錄寫）
-    write("line.html", layout("line.html", fill(read("src/line.html"), {}), "用 LINE 傳｜開群金屬行", "把電腦上寫好的訊息用 LINE 傳給開群金屬行。", "", noindex=True))
+    write("line.html", layout("line.html", fill(read("src/line.html"), {}), "用 LINE 傳｜開群金屬行", "把電腦上寫好的訊息用 LINE 傳給開群金屬行。", "", noindex=True, stats_on=False))
     write("404.html", layout("404.html", fill(read("src/404.html"), {}), "找不到這一頁｜開群金屬行", "這一頁找不到，從線上詢價、場內車源或常收車款找。", "/", noindex=True))
 
     # 每款車一頁（2026-12-09）：讓 Google 搜「ALTIS 中古零件 高雄」找得到
