@@ -36,7 +36,7 @@
     x.putImageData(im, 0, 0); return c.toDataURL();
   };
   // [哪一塊, 邊緣多寬, 彎多少, 其他效果]
-  const KINDS = [['header.hdr', 22, 44, 'blur(9px)', 'saturate(185%)'], ['.beads i', 60, 90, 'blur(2px)', 'saturate(170%)']];
+  const KINDS = [['header.hdr', 22, 44, 'blur(9px)', 'saturate(185%)']];
   let n = 0;
   const fit = (el, [, bezel, scale, before, after]) => {
     const w = el.offsetWidth, h = el.offsetHeight, key = w + 'x' + h;

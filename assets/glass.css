@@ -1,5 +1,5 @@
 /* 2026-12-30 液態玻璃（偷米：官網也改成蘋果 Liquid Glass 那種高級感）。
-   全部收在這個檔和 glass.js；build.py 的 layout 拿掉這兩行，再把 src/home.html 的 .beads 拿掉，就回到原本的樣子。
+   全部收在這個檔和 glass.js；build.py 的 layout 拿掉這兩行，再把 src/home.html 的 .glow 拿掉，就回到原本的樣子。
    照蘋果自己的規矩：浮著的（選單、按鈕、視窗）才是玻璃，會透、邊緣有亮邊；內容（卡片、表格、要打字的格子）是霜面白，字清楚、捲動不卡。
    排在 site.css 後面。after.css、car.css 比較晚載入，要蓋過它們的選擇器前面加 body。 */
 :root{
@@ -58,20 +58,14 @@ html{scroll-padding-top:104px}
 .hero .mark{border-radius:22px;width:84px;height:84px;position:relative;box-shadow:0 0 0 7px rgba(255,255,255,.42),0 0 0 7.5px rgba(24,44,76,.1),0 24px 48px -14px rgba(31,46,69,.5)}
 .hero .mark::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.75),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.45);background:linear-gradient(150deg,rgba(255,255,255,.26),transparent 42%)}
 .eyebrow,.hero p{color:#59616e}
+.hero p{text-wrap:balance}
 .hero .where{color:#6a7280}
-.beads{position:absolute;inset:-80px 0 0;pointer-events:none;overflow:hidden;overflow:clip}
-.beads b,.beads i{position:absolute;display:block;border-radius:50%}
-.beads b{filter:blur(34px);opacity:.62;animation:kq-drift 26s ease-in-out infinite alternate}
-.beads b:nth-of-type(1){width:300px;height:300px;right:5%;top:14%;background:#7fb2f5}
-.beads b:nth-of-type(2){width:240px;height:240px;left:3%;top:50%;background:#8fd3dc;animation-duration:32s;animation-direction:alternate-reverse}
-.beads b:nth-of-type(3){width:180px;height:180px;left:15%;top:16%;background:#ecd19c;animation-duration:38s}
-.beads i{background:radial-gradient(60% 42% at 34% 20%,rgba(255,255,255,.75),transparent 70%),radial-gradient(70% 50% at 68% 92%,rgba(255,255,255,.55),transparent 70%),rgba(255,255,255,.12);-webkit-backdrop-filter:blur(3px) saturate(170%);backdrop-filter:blur(3px) saturate(170%);
-  box-shadow:inset 2px 2px 1.5px -1px #fff,inset -2px -2px 1.5px -1px rgba(255,255,255,.9),inset 0 0 26px rgba(255,255,255,.5),inset -10px -14px 34px -14px rgba(60,110,190,.35),0 0 0 .5px rgba(24,44,76,.1),0 34px 60px -26px rgba(24,60,120,.5);animation:kq-float 15s ease-in-out infinite alternate}
-.beads i:nth-of-type(1){width:clamp(150px,15vw,216px);aspect-ratio:1;right:8%;top:24%}
-.beads i:nth-of-type(2){width:clamp(96px,9.5vw,136px);aspect-ratio:1;left:9%;top:56%;animation-duration:19s;animation-delay:-6s}
-.beads i:nth-of-type(3){width:clamp(50px,4.6vw,66px);aspect-ratio:1;left:19%;top:30%;animation-duration:12s;animation-delay:-3s}
+.glow{position:absolute;inset:-80px 0 0;pointer-events:none;overflow:hidden;overflow:clip}
+.glow b{position:absolute;display:block;border-radius:50%;filter:blur(70px);opacity:.32;animation:kq-drift 26s ease-in-out infinite alternate}
+.glow b:nth-of-type(1){width:460px;height:460px;right:-4%;top:6%;background:#7fb2f5}
+.glow b:nth-of-type(2){width:380px;height:380px;left:-5%;top:44%;background:#8fd3dc;animation-duration:32s;animation-direction:alternate-reverse}
+.glow b:nth-of-type(3){width:280px;height:280px;left:13%;top:4%;background:#ecd19c;animation-duration:38s}
 @keyframes kq-drift{to{transform:translate3d(50px,-46px,0) scale(1.18)}}
-@keyframes kq-float{from{transform:translate3d(0,-10px,0)}to{transform:translate3d(-10px,18px,0)}}
 
 .page-head{padding-top:clamp(56px,7vw,96px)}
 .tabs{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.42);box-shadow:var(--rim),var(--drop)}
@@ -186,11 +180,8 @@ body .car-picked{background-color:rgba(255,255,255,.7);box-shadow:var(--edge)}
  nav.main{margin:0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding:0 20px 2px 0}
  nav.main a{min-height:42px}
  html{scroll-padding-top:132px}
- .beads{inset:-130px 0 0}
- .beads i:nth-of-type(1){width:104px;right:-14px;top:19%}
- .beads i:nth-of-type(2){width:74px;left:-10px;top:74%}
- .beads i:nth-of-type(3){width:40px;left:12%;top:23%}
- .beads b:nth-of-type(1){width:190px;height:190px;right:-12%}.beads b:nth-of-type(2){width:170px;height:170px;left:-14%;top:64%}.beads b:nth-of-type(3){width:120px;height:120px}
+ .glow{inset:-130px 0 0}
+ .glow b:nth-of-type(1){width:190px;height:190px;right:-12%}.glow b:nth-of-type(2){width:170px;height:170px;left:-14%;top:64%}.glow b:nth-of-type(3){width:120px;height:120px}
  .facts{gap:10px}
  .fact,.fact:last-child{padding:20px 22px;border-radius:26px;align-items:center}
  .fact strong{min-width:3.1em}
@@ -206,11 +197,11 @@ body .car-picked{background-color:rgba(255,255,255,.7);box-shadow:var(--edge)}
 /* 手機或電腦設了「降低透明度」「增加對比」，或太舊不支援：全部變回不透明 */
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
  :root{--glass:#fff;--glass-thick:#fff;--frost:#fff;--mut:#4a505b;--line:#b9c2cf}
- body::before,.beads{display:none}
+ body::before,.glow{display:none}
  header.hdr,header.hdr.on-dark,.chat-box,.kq-send,.tabs,.band.alt,.contact,.ask-form,.band:not(.alt) .ask-form,.btn:not(.dark),.chip:not([aria-pressed=true]),.part-btn{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
  .on-dark nav.main a,.on-dark .brand b,.on-dark .brand b small,.on-dark nav.main a[aria-current=page]{color:#1d1d1f}
  .chat-fab{background:#24477f}.kq-toast{background:#1f2e45}body .car-tabs,body .car-panel{background:#14213c}
 }
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.hdr,.chat-box,.kq-send{background:rgba(250,252,255,.97)}.chat-fab{background:#24477f}.kq-toast{background:#1f2e45}.beads i{display:none}body .car-tabs,body .car-panel{background:#14213c}}
-@media (prefers-reduced-motion:reduce){.beads b,.beads i{animation:none!important}}
-@media print{body::before,.beads{display:none!important}header.hdr{position:static;box-shadow:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.hdr,.chat-box,.kq-send{background:rgba(250,252,255,.97)}.chat-fab{background:#24477f}.kq-toast{background:#1f2e45}body .car-tabs,body .car-panel{background:#14213c}}
+@media (prefers-reduced-motion:reduce){.glow b{animation:none!important}}
+@media print{body::before,.glow{display:none!important}header.hdr{position:static;box-shadow:none}}
