@@ -35,6 +35,14 @@ nav.main a:hover{background:rgba(255,255,255,.55)}
 nav.main a[aria-current=page]{background:rgba(255,255,255,.78);box-shadow:var(--edge)}
 .cta{min-height:44px;padding:0 20px;font-size:15px;font-weight:600}
 html{scroll-padding-top:104px}
+/* 深色、淺色切換；深色的樣子在 dark.css */
+.look{flex:none;display:none;place-items:center;width:44px;height:44px;margin:0 -8px 0 -6px;padding:0;border:0;border-radius:50%;background:transparent;color:#2c3441;cursor:pointer;transition:background .25s,color .35s}
+html[data-look] .look{display:grid}
+.look:hover{background:rgba(255,255,255,.55)}
+.look svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.look .sun{display:none}
+.on-dark .look{color:#e8eef8}
+.hero-car{display:none}
 .sec>div:first-child{scroll-margin-top:0}
 
 /* 按鈕：主要的是深藍玻璃，次要的是透明玻璃 */
@@ -50,7 +58,7 @@ html{scroll-padding-top:104px}
 .hero .tlink:hover{text-decoration:none;background:rgba(255,255,255,.85)}
 .hero .btns{gap:14px}
 
-/* 首頁主視覺：後面有色塊慢慢飄，前面幾顆玻璃珠 */
+/* 首頁主視覺：後面有色塊慢慢飄 */
 .hero,.page-head{background:none}
 .hero{padding-top:clamp(84px,10vw,140px);overflow:visible}
 .hero::before{width:min(860px,96vw);height:620px;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));filter:none}
@@ -86,7 +94,8 @@ a.fact:hover{background:rgba(255,255,255,.86)}
 /* 一段一段：灰底那幾段改成一大片玻璃板 */
 .band.alt,.contact{margin:0 14px;padding-left:max(calc(5vw - 14px),16px);padding-right:max(calc(5vw - 14px),16px);border-radius:44px;background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.34));box-shadow:var(--rim),0 0 0 .5px rgba(24,44,76,.07),0 40px 80px -60px rgba(24,44,76,.4)}
 .contact{background:radial-gradient(520px 340px at 92% 0%,rgba(150,196,252,.42),transparent 70%),radial-gradient(460px 300px at 0% 100%,rgba(242,222,180,.38),transparent 70%),rgba(255,255,255,.46)}
-main{padding-bottom:14px}
+/* 平板上兩張服務卡從旁邊滑進來時，整頁會被撐寬、可以左右滑 */
+main{padding-bottom:14px;overflow-x:clip}
 .band~.contact{margin-top:14px}
 footer.ft{background:none;border:0;padding-top:18px}
 
@@ -179,6 +188,7 @@ body .car-picked{background-color:rgba(255,255,255,.7);box-shadow:var(--edge)}
  .bar{padding:8px 8px 6px 12px;gap:4px 10px}
  nav.main{margin:0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding:0 20px 2px 0}
  nav.main a{min-height:42px}
+ .look{margin:0 -4px 0 0}
  html{scroll-padding-top:132px}
  .glow{inset:-130px 0 0}
  .glow b:nth-of-type(1){width:190px;height:190px;right:-12%}.glow b:nth-of-type(2){width:170px;height:170px;left:-14%;top:64%}.glow b:nth-of-type(3){width:120px;height:120px}
@@ -191,6 +201,7 @@ body .car-picked{background-color:rgba(255,255,255,.7);box-shadow:var(--edge)}
  .tabs a{justify-content:center;padding:0 6px;border-radius:22px}
  .chat-fab{min-height:54px;min-width:54px;justify-content:center}
 }
+@media (max-width:374px){.bar .cta{padding:0 14px;font-size:14px}.brand{gap:7px}.brand b{font-size:15px}.brand b small{font-size:10px;letter-spacing:.04em}.bar{column-gap:4px}}
 @media (max-width:600px){.card{padding:6px;border-radius:24px}.card .ph{border-radius:18px}.cb{padding:12px 8px 8px}}
 @media (max-width:560px){.chat-box{border-radius:0;background:rgba(246,250,255,.95)}.kq-send{border-radius:30px}}
 

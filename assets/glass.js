@@ -1,3 +1,9 @@
+// 頁首的月亮／太陽：切換深色、淺色（怎麼記住、怎麼套用在 build.py 的 LOOK，放在 head 先跑）
+{
+  const b = document.getElementById('kqLook');
+  if (b && window.kqLook) { window.kqLook.apply(); b.addEventListener('click', () => window.kqLook.flip()); }
+}
+
 // 頁首捲到黑色的車（線上詢價）上面時，玻璃變深、字變白，才看得清楚
 {
   const hdr = document.querySelector('header.hdr'), car = document.getElementById('car3d');
