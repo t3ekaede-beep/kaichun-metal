@@ -336,7 +336,7 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#0b1a33">
+<meta name="theme-color" content="#eef3fa">
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">{alt}'}
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
@@ -352,6 +352,7 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{root}{ver('assets/site.css')}">
+<link rel="stylesheet" href="{root}{ver('assets/glass.css')}">
 {JSONLD if page in ("index.html", "about.html") else ""}
 </head>
 <body data-api="{API}" data-qr="{ver('assets/qr.js')}">
@@ -368,6 +369,7 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 </main>
 {foot}
 <script src="{root}{ver('assets/site.js')}" defer></script>
+<script src="{root}{ver('assets/glass.js')}" defer></script>
 {stats}
 </body>
 </html>

@@ -5,7 +5,8 @@
 ## 外觀（2026-12 改版）
 
 跟名片、LINE 頭像同一套：深色置中主視覺（只有名片 Logo 和大字）、黑白灰為主、深藍按鈕、細線分隔、捲動淡入。走簡約高級，不放卡通插圖和彩色漸層。
-樣式都在 `assets/site.css`，Logo 在 `scripts/build.py` 的 `LOGO`。
+2026-12-30 加上液態玻璃：頁首、按鈕、視窗是浮著的玻璃，卡片和表單是霜面白。全部收在 `assets/glass.css`、`assets/glass.js`（排在原本樣式後面）和首頁的 `.beads`，`scripts/build.py` 拿掉那兩行就回到原本的樣子。
+原本的樣式在 `assets/site.css`，Logo 在 `scripts/build.py` 的 `LOGO`。
 
 ## 開關
 

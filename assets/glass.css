@@ -1,0 +1,216 @@
+/* 2026-12-30 液態玻璃（偷米：官網也改成蘋果 Liquid Glass 那種高級感）。
+   全部收在這個檔和 glass.js；build.py 的 layout 拿掉這兩行，再把 src/home.html 的 .beads 拿掉，就回到原本的樣子。
+   照蘋果自己的規矩：浮著的（選單、按鈕、視窗）才是玻璃，會透、邊緣有亮邊；內容（卡片、表格、要打字的格子）是霜面白，字清楚、捲動不卡。
+   排在 site.css 後面。after.css、car.css 比較晚載入，要蓋過它們的選擇器前面加 body。 */
+:root{
+  --glass:rgba(255,255,255,.62);--glass-thick:rgba(250,252,255,.86);--frost:rgba(255,255,255,.68);
+  --blur:blur(20px) saturate(185%);--blur-hi:blur(36px) saturate(190%);
+  --rim:inset 1px 1px .5px -.5px #fff,inset -1px -1px .5px -.5px rgba(255,255,255,.85),inset 0 0 14px rgba(255,255,255,.4);
+  --drop:0 0 0 .5px rgba(24,44,76,.1),0 1px 3px rgba(24,44,76,.06),0 16px 38px -16px rgba(24,44,76,.3);
+  --shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgba(255,255,255,.8),0 0 0 .5px rgba(24,44,76,.07),0 1px 2px rgba(24,44,76,.04),0 22px 44px -28px rgba(24,44,76,.34);
+  --edge:inset 1px 1px .5px -.5px #fff,inset -1px -1px .5px -.5px rgba(255,255,255,.9),0 0 0 .5px rgba(24,44,76,.16),0 3px 8px -3px rgba(24,44,76,.16);
+  --rim-blue:inset 1px 1px .5px -.5px rgba(255,255,255,.75),inset -1px -1px .5px -.5px rgba(255,255,255,.42),inset 0 0 12px rgba(255,255,255,.12);
+  --panel:rgba(38,72,124,.065);--line:rgba(38,62,98,.13);--card:var(--frost);--mut:#5d6470;--r:26px;
+}
+/* 底：淡藍、青、一點名片的香檳金。玻璃要有東西可以透才像玻璃 */
+html{background:#eef3fa}
+body{background:none}
+body::before{content:"";position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:
+  radial-gradient(52vw 46vw at 94% -4%,#b5d0f3,transparent 70%),radial-gradient(44vw 50vw at -6% 26%,#cadef8,transparent 70%),
+  radial-gradient(46vw 40vw at 104% 80%,#c8e5e9,transparent 70%),radial-gradient(44vw 34vw at 18% 108%,#f2e5cc,transparent 72%),linear-gradient(180deg,#eff4fb,#f4f6fa)}
+
+/* 頁首：浮著的一條玻璃膠囊 */
+header.hdr{top:12px;width:min(1180px,calc(100% - 28px));margin:12px auto 0;border:0;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--rim),var(--drop)}
+.bar{max-width:none;padding:6px 10px 6px 14px;min-height:58px}
+.brand svg{border-radius:10px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.4),0 3px 10px -2px rgba(11,26,51,.4)}
+nav.main a{color:#2c3441}
+.brand b small{color:#4b5361}
+/* 捲到黑色的車上面：玻璃跟著變深、字變白（glass.js 加 on-dark） */
+header.hdr,nav.main a,.brand b,.brand b small{transition:background .35s,color .35s,box-shadow .35s}
+header.hdr.on-dark{background:rgba(58,82,124,.42);box-shadow:var(--rim-blue),0 0 0 .5px rgba(255,255,255,.12),0 16px 38px -16px rgba(0,0,0,.6)}
+.on-dark nav.main a{color:#e8eef8}.on-dark .brand b{color:#fff}.on-dark .brand b small{color:#c9d5e8}
+.on-dark nav.main a:hover{background:rgba(255,255,255,.16);color:#fff}
+.on-dark nav.main a[aria-current=page]{background:rgba(255,255,255,.2);color:#fff;box-shadow:var(--rim-blue)}
+nav.main a:hover{background:rgba(255,255,255,.55)}
+nav.main a[aria-current=page]{background:rgba(255,255,255,.78);box-shadow:var(--edge)}
+.cta{min-height:44px;padding:0 20px;font-size:15px;font-weight:600}
+html{scroll-padding-top:104px}
+.sec>div:first-child{scroll-margin-top:0}
+
+/* 按鈕：主要的是深藍玻璃，次要的是透明玻璃 */
+.btn.dark,.cta,.chat-line,body .car-go{box-shadow:var(--rim-blue),0 1px 2px rgba(20,38,66,.2),0 12px 24px -10px rgba(36,71,127,.6)}
+.btn.dark:hover,.cta:hover{box-shadow:var(--rim-blue),0 2px 4px rgba(20,38,66,.18),0 18px 32px -12px rgba(47,111,214,.62)}
+.btn{min-height:50px;padding:0 26px;border:0;font-weight:600}
+.btn:not(.dark),.copyhead button{border-color:transparent;background:rgba(255,255,255,.62);box-shadow:var(--edge)}
+.btn:not(.dark):hover,.copyhead button:hover{background:rgba(255,255,255,.92)}
+.btn.sm{min-height:42px;padding:0 18px}
+.btn,.cta,.chip,.tabs a{transition:background .25s,color .25s,box-shadow .3s,transform .35s cubic-bezier(.2,.9,.25,1.3)}
+.btn:active,.cta:active,.chat-line:active{transform:scale(.97)}
+.hero .tlink{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;color:var(--ink);font-weight:600;background:rgba(255,255,255,.5);box-shadow:var(--edge)}
+.hero .tlink:hover{text-decoration:none;background:rgba(255,255,255,.85)}
+.hero .btns{gap:14px}
+
+/* 首頁主視覺：後面有色塊慢慢飄，前面幾顆玻璃珠 */
+.hero,.page-head{background:none}
+.hero{padding-top:clamp(84px,10vw,140px);overflow:visible}
+.hero::before{width:min(860px,96vw);height:620px;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));filter:none}
+.sc-on .hero::before{transform:translate(-50%,-50%)}
+.hero .mark{border-radius:22px;width:84px;height:84px;position:relative;box-shadow:0 0 0 7px rgba(255,255,255,.42),0 0 0 7.5px rgba(24,44,76,.1),0 24px 48px -14px rgba(31,46,69,.5)}
+.hero .mark::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.75),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.45);background:linear-gradient(150deg,rgba(255,255,255,.26),transparent 42%)}
+.eyebrow,.hero p{color:#59616e}
+.hero .where{color:#6a7280}
+.beads{position:absolute;inset:-80px 0 0;pointer-events:none;overflow:hidden;overflow:clip}
+.beads b,.beads i{position:absolute;display:block;border-radius:50%}
+.beads b{filter:blur(34px);opacity:.62;animation:kq-drift 26s ease-in-out infinite alternate}
+.beads b:nth-of-type(1){width:300px;height:300px;right:5%;top:14%;background:#7fb2f5}
+.beads b:nth-of-type(2){width:240px;height:240px;left:3%;top:50%;background:#8fd3dc;animation-duration:32s;animation-direction:alternate-reverse}
+.beads b:nth-of-type(3){width:180px;height:180px;left:15%;top:16%;background:#ecd19c;animation-duration:38s}
+.beads i{background:radial-gradient(60% 42% at 34% 20%,rgba(255,255,255,.75),transparent 70%),radial-gradient(70% 50% at 68% 92%,rgba(255,255,255,.55),transparent 70%),rgba(255,255,255,.12);-webkit-backdrop-filter:blur(3px) saturate(170%);backdrop-filter:blur(3px) saturate(170%);
+  box-shadow:inset 2px 2px 1.5px -1px #fff,inset -2px -2px 1.5px -1px rgba(255,255,255,.9),inset 0 0 26px rgba(255,255,255,.5),inset -10px -14px 34px -14px rgba(60,110,190,.35),0 0 0 .5px rgba(24,44,76,.1),0 34px 60px -26px rgba(24,60,120,.5);animation:kq-float 15s ease-in-out infinite alternate}
+.beads i:nth-of-type(1){width:clamp(150px,15vw,216px);aspect-ratio:1;right:8%;top:24%}
+.beads i:nth-of-type(2){width:clamp(96px,9.5vw,136px);aspect-ratio:1;left:9%;top:56%;animation-duration:19s;animation-delay:-6s}
+.beads i:nth-of-type(3){width:clamp(50px,4.6vw,66px);aspect-ratio:1;left:19%;top:30%;animation-duration:12s;animation-delay:-3s}
+@keyframes kq-drift{to{transform:translate3d(50px,-46px,0) scale(1.18)}}
+@keyframes kq-float{from{transform:translate3d(0,-10px,0)}to{transform:translate3d(-10px,18px,0)}}
+
+.page-head{padding-top:clamp(56px,7vw,96px)}
+.tabs{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.42);box-shadow:var(--rim),var(--drop)}
+.tabs a,.ask-tabs a[aria-current=page]{min-height:44px;background:transparent;box-shadow:none}
+.tabs a:hover{background:rgba(255,255,255,.7)}
+.ask-tabs a[aria-current=page]{box-shadow:var(--rim-blue),0 8px 18px -8px rgba(36,71,127,.6)}
+
+/* 三個重點：三塊玻璃 */
+.facts{gap:16px;max-width:calc(1120px + 2*max(5vw,20px));padding-bottom:12px}
+.facts::after{display:none}
+.fact,.fact:last-child{padding:34px 24px;border:0;border-radius:30px;background:var(--frost);box-shadow:var(--shadow)}
+a.fact:hover{background:rgba(255,255,255,.86)}
+
+/* 那段會亮起來的字 */
+.story{background:none}
+.sc-on .story-txt span{color:#bcc5d2}
+
+/* 一段一段：灰底那幾段改成一大片玻璃板 */
+.band.alt,.contact{margin:0 14px;padding-left:max(calc(5vw - 14px),16px);padding-right:max(calc(5vw - 14px),16px);border-radius:44px;background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.34));box-shadow:var(--rim),0 0 0 .5px rgba(24,44,76,.07),0 40px 80px -60px rgba(24,44,76,.4)}
+.contact{background:radial-gradient(520px 340px at 92% 0%,rgba(150,196,252,.42),transparent 70%),radial-gradient(460px 300px at 0% 100%,rgba(242,222,180,.38),transparent 70%),rgba(255,255,255,.46)}
+main{padding-bottom:14px}
+.band~.contact{margin-top:14px}
+footer.ft{background:none;border:0;padding-top:18px}
+
+.svc-card,.svc-card:hover{padding:clamp(30px,4vw,54px);border-radius:36px;background:radial-gradient(420px 260px at 100% 0%,rgba(242,222,180,.5),transparent 70%),var(--frost);box-shadow:var(--shadow)}
+.svc-card.dark,.svc-card.dark:hover{background:radial-gradient(460px 300px at 100% 0%,rgba(120,178,250,.55),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.66),rgba(214,230,253,.72));box-shadow:var(--shadow)}
+.svc-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.55),transparent 34%);opacity:.8;transition:opacity .3s}
+.svc-card:hover::after{opacity:1}
+.svc-card>*{position:relative;z-index:1}
+.svc-card em{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:8px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.66);box-shadow:var(--edge)}
+.svc-card small{color:#5f6b7d}.svc-card.dark small{color:#4d6b96}
+
+/* 卡片：外圓內圓同一個圓心 */
+.card{padding:8px}.card .ph{border-radius:19px}.cb{padding:14px 10px 10px}
+.card:hover,.mini:hover{box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(24,44,76,.1),0 2px 5px rgba(24,44,76,.05),0 30px 50px -26px rgba(24,44,76,.45)}
+.ph{background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(206,223,247,.6))}
+.ph .tag,.ph .tier{background:rgba(255,255,255,.8);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--edge)}
+.mini{padding:6px;border-radius:24px}.mini .ph{border-radius:18px}.mini b{padding:9px 10px 7px}
+.empty,.copybox,.tbl,.faq div,.shots figure,.box,.band:not(.alt) .box,.checks li,.band:not(.alt) .checks li{background:var(--frost);box-shadow:var(--shadow)}
+.empty .big{border-radius:18px}
+.checks li{border-radius:20px}
+.law{border-radius:24px;background:rgba(255,255,255,.5);box-shadow:var(--shadow)}
+.flow li,.band.alt .flow li{background:rgba(255,255,255,.66);box-shadow:var(--edge)}
+.route li i,.mini-steps li::before{background:linear-gradient(150deg,#fff,#cfe1fb);box-shadow:var(--edge)}
+.route li::before{background:linear-gradient(90deg,#b5cdee,#dbe6f5)}
+.visit .tile{border-radius:36px;background:var(--frost);box-shadow:var(--shadow)}
+.visit .taxi{background:radial-gradient(420px 260px at 100% 0%,rgba(120,178,250,.5),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.66),rgba(214,230,253,.72))!important}
+.icons svg{border-radius:12px;background:rgba(255,255,255,.7);box-shadow:var(--edge)}
+.taxi small,.cgrid small{color:#4d6b96}
+.model-ph{border-radius:36px;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(200,220,248,.6));box-shadow:var(--shadow)}
+
+/* 篩選、表單：可以按的是玻璃膠囊，要打字的是白底 */
+.chip,.part-chips .chip{min-height:42px;background:rgba(255,255,255,.62);box-shadow:var(--edge)}
+.chip:hover{background:rgba(255,255,255,.95)}
+.chip[aria-pressed=true]{background:var(--g-btn);color:#fff;box-shadow:var(--rim-blue),0 8px 16px -8px rgba(36,71,127,.6)}
+.part-chips .chip:hover{box-shadow:var(--rim-blue),0 8px 16px -8px rgba(36,71,127,.6)}
+.filters input,.f input{background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px rgba(38,62,98,.2),inset 0 1px 3px rgba(24,44,76,.06)}
+.filters input{min-height:54px}
+.f input{border-radius:16px;min-height:50px}
+.filters input:focus,.f input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue2),0 0 0 4px rgba(74,163,255,.16)}
+.ask-form,.band:not(.alt) .ask-form{border-radius:36px;background:rgba(255,255,255,.7);box-shadow:var(--shadow)}
+.ask-form .chip[aria-pressed=true]{box-shadow:var(--rim-blue),0 8px 16px -8px rgba(36,71,127,.6)}
+.part-btn,.part-btn:hover{border-radius:22px;background:rgba(255,255,255,.62);box-shadow:var(--edge)}
+.part-btn[aria-pressed=true]{box-shadow:var(--rim-blue),0 14px 26px -12px rgba(36,71,127,.6)}
+.ask-out pre,.kq-send pre,.line-pass pre,.copybox pre{background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .5px rgba(24,44,76,.14)}
+.copybox pre{background:none;box-shadow:none}
+.checklist button{border-radius:20px;background:rgba(255,255,255,.62);box-shadow:var(--edge)}
+
+/* 車子交給我們以後 */
+body .after-stage{border-radius:32px;box-shadow:0 34px 60px -30px rgba(11,26,51,.55)}
+body .after-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.6),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.35)}
+body .after-ctl{z-index:1;width:48px;height:48px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);box-shadow:var(--rim-blue),0 8px 20px -8px rgba(0,0,0,.6)}
+body .after-js li{border-radius:24px}
+
+/* 手機的步驟是 display:contents，li 自己的進度線會跑到整頁最下面（以前被底色蓋住），手機用按鈕那兩條就好 */
+@media (max-width:900px){body .after-js li::before,body .after-js li::after{display:none}}
+
+/* 點車選零件：深色玻璃 */
+body .car-box{border-radius:36px;box-shadow:0 40px 70px -40px rgba(11,26,51,.7)}
+body .car-box::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.5),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.3)}
+body .car-tabs{background:rgba(120,160,220,.16);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:var(--rim-blue),0 14px 30px -14px rgba(0,0,0,.7)}
+body .car-tab[aria-pressed=true]{background:rgba(240,246,255,.94);box-shadow:inset 0 1px 0 #fff,0 4px 12px -4px rgba(0,0,0,.5)}
+body .car-chip{background:rgba(160,195,255,.1);border-color:rgba(190,215,255,.3)}
+body .car-list .car-chip{border-color:transparent;background:rgba(255,255,255,.62);box-shadow:var(--edge)}
+body .car-list .car-chip:hover{border-color:transparent;background:rgba(255,255,255,.95)}
+body .car-list .car-chip[aria-pressed=true]{background:#dbe9ff;box-shadow:inset 0 0 0 1.5px #1e6fe0}
+body .car-picked{background-color:rgba(255,255,255,.7);box-shadow:var(--edge)}
+@media (min-width:761px){body .car-panel{border-radius:32px;background:linear-gradient(160deg,rgba(70,108,176,.42),rgba(18,32,62,.62));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:var(--rim-blue),0 30px 60px -20px rgba(0,0,0,.6)}body .car-d,body .car-l,body .car-f,body .car-note{color:#c3d0e4}}
+
+/* 浮著的：客服、傳 LINE 的視窗、提示 */
+.chat-fab{min-height:52px;background:linear-gradient(150deg,rgba(47,102,184,.86),rgba(31,56,100,.86));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--rim-blue),0 18px 36px -14px rgba(24,54,110,.7)}
+.chat-fab:hover{box-shadow:var(--rim-blue),0 22px 40px -14px rgba(47,111,214,.7)}
+.chat-box{border:0;border-radius:34px;background:var(--glass-thick);-webkit-backdrop-filter:var(--blur-hi);backdrop-filter:var(--blur-hi);box-shadow:var(--rim),var(--drop),0 40px 90px -24px rgba(12,24,48,.5)}
+.chat-box header{padding:16px 16px 14px 20px;background:rgba(255,255,255,.42);border-bottom:.5px solid var(--line)}
+.chat-x,.kq-send-x{background:rgba(255,255,255,.75);box-shadow:var(--edge)}
+.chat-x{width:40px;height:40px}
+.chat-msg{border-radius:20px}
+.chat-msg.bot{background:rgba(255,255,255,.82);box-shadow:var(--edge)}
+.chat-msg.me{box-shadow:var(--rim-blue)}
+.chat-draft{border-radius:16px}
+.chat-form textarea{border-radius:22px;padding:10px 16px;background:rgba(255,255,255,.9);border-color:rgba(38,62,98,.2)}
+.chat-form button{border-radius:999px;padding:9px 18px;min-height:44px;box-shadow:var(--rim-blue)}
+.kq-send{border-radius:36px;background:rgba(250,252,255,.96);-webkit-backdrop-filter:var(--blur-hi);backdrop-filter:var(--blur-hi);box-shadow:var(--rim),0 0 0 .5px rgba(24,44,76,.14),0 40px 90px -20px rgba(12,24,48,.6)}
+.kq-send::backdrop{background:rgba(18,30,52,.36)}
+.kq-send-qr{border-radius:24px;background:#fff}
+.kq-toast{border-radius:999px;padding:14px 24px;background:rgba(24,36,58,.8);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--rim-blue),0 20px 40px -16px rgba(12,24,48,.6)}
+
+@media (max-width:760px){
+ body::before{background:radial-gradient(110vw 80vw at 100% -4%,#b5d0f3,transparent 70%),radial-gradient(90vw 100vw at -20% 40%,#d0e1f8,transparent 70%),radial-gradient(100vw 90vw at 110% 82%,#c8e5e9,transparent 70%),radial-gradient(90vw 70vw at 10% 106%,#f2e5cc,transparent 72%),linear-gradient(180deg,#eff4fb,#f4f6fa)}
+ header.hdr{top:8px;width:calc(100% - 20px);margin-top:8px;border-radius:30px;background:rgba(255,255,255,.66)}
+ .bar{padding:8px 8px 6px 12px;gap:4px 10px}
+ nav.main{margin:0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding:0 20px 2px 0}
+ nav.main a{min-height:42px}
+ html{scroll-padding-top:132px}
+ .beads{inset:-130px 0 0}
+ .beads i:nth-of-type(1){width:104px;right:-14px;top:19%}
+ .beads i:nth-of-type(2){width:74px;left:-10px;top:74%}
+ .beads i:nth-of-type(3){width:40px;left:12%;top:23%}
+ .beads b:nth-of-type(1){width:190px;height:190px;right:-12%}.beads b:nth-of-type(2){width:170px;height:170px;left:-14%;top:64%}.beads b:nth-of-type(3){width:120px;height:120px}
+ .facts{gap:10px}
+ .fact,.fact:last-child{padding:20px 22px;border-radius:26px;align-items:center}
+ .fact strong{min-width:3.1em}
+ .band.alt,.contact{margin-left:8px;margin-right:8px;border-radius:34px;padding-left:16px;padding-right:16px}
+ .svc-card,.svc-card:hover,.visit .tile{border-radius:30px;padding:28px 24px}
+ .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-radius:28px}
+ .tabs a{justify-content:center;padding:0 6px;border-radius:22px}
+ .chat-fab{min-height:54px;min-width:54px;justify-content:center}
+}
+@media (max-width:600px){.card{padding:6px;border-radius:24px}.card .ph{border-radius:18px}.cb{padding:12px 8px 8px}}
+@media (max-width:560px){.chat-box{border-radius:0;background:rgba(246,250,255,.95)}.kq-send{border-radius:30px}}
+
+/* 手機或電腦設了「降低透明度」「增加對比」，或太舊不支援：全部變回不透明 */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ :root{--glass:#fff;--glass-thick:#fff;--frost:#fff;--mut:#4a505b;--line:#b9c2cf}
+ body::before,.beads{display:none}
+ header.hdr,header.hdr.on-dark,.chat-box,.kq-send,.tabs,.band.alt,.contact,.ask-form,.band:not(.alt) .ask-form,.btn:not(.dark),.chip:not([aria-pressed=true]),.part-btn{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .on-dark nav.main a,.on-dark .brand b,.on-dark .brand b small,.on-dark nav.main a[aria-current=page]{color:#1d1d1f}
+ .chat-fab{background:#24477f}.kq-toast{background:#1f2e45}body .car-tabs,body .car-panel{background:#14213c}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.hdr,.chat-box,.kq-send{background:rgba(250,252,255,.97)}.chat-fab{background:#24477f}.kq-toast{background:#1f2e45}.beads i{display:none}body .car-tabs,body .car-panel{background:#14213c}}
+@media (prefers-reduced-motion:reduce){.beads b,.beads i{animation:none!important}}
+@media print{body::before,.beads{display:none!important}header.hdr{position:static;box-shadow:none}}
