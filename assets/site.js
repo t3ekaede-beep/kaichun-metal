@@ -58,7 +58,15 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
     const state = {};
     const keys = new Map(items.map(el => [el, kqNorm(el.dataset.search)]));
     const apply = () => {
-      const typed = q ? q.value : '', text = kqNorm(typed), words = typed.split(/\s+/).map(kqNorm).filter(Boolean);
+      const full = q ? q.value : ''; let shown = pass(full);
+      // 打了年份、沒有那一年的：同款別的年份還是列出來，不要說「沒有這款」（2026-12-30 買零件的客人試用）
+      const year = (full.match(/(?:19|20)\d{2}/) || [])[0], rest = year ? full.replace(year, ' ').trim() : '';
+      const near = !shown && rest ? (shown = pass(rest)) : 0;
+      if (count) count.textContent = near ? `沒有 ${year} 年的，同款有 ${near} 台` : `${shown} 筆`;
+      if (none) none.hidden = shown > 0;
+    };
+    const pass = typed => {
+      const text = kqNorm(typed), words = typed.split(/\s+/).map(kqNorm).filter(Boolean);
       let shown = 0;
       for (const el of items) {
         const key = keys.get(el);
@@ -68,8 +76,7 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
         el.hidden = !ok;
         if (ok) shown++;
       }
-      if (count) count.textContent = `${shown} 筆`;
-      if (none) none.hidden = shown > 0;
+      return shown;
     };
     for (const group of box.querySelectorAll('.chips')) {
       const key = group.dataset.key;
@@ -300,7 +307,7 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
       set('怎麼稱呼：', $('pName').value.trim());
       if (ref) lines.splice(2, 0, '場內編號：' + ref);
       $('pRef').hidden = !ref; $('pRef').textContent = ref ? '問的是場內 ' + ref + ' 這台' : '';
-      missing($('pMiss'), [['車款', $('pCar').value.trim()], ['年份', $('pYear').value.trim()], ['要什麼零件', items.length]]);
+      missing($('pMiss'), [['車款', $('pCar').value.trim()], ['年份', $('pYear').value.trim()], ['要什麼零件', items.length], ['怎麼拿', picked($('pShip'))]]);
       const text = lines.join('\n');
       $('pMsg').textContent = text; $('pSend').href = lineUrl(text);
       if (stage3d) stage3d.refresh();
@@ -348,7 +355,6 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
     const IF = {
       plate: ['車牌兩面', '警察局的報案證明（車牌不見了先去報案）'],
       tax: [null, '先繳清公路養管費（以前的燃料費）和交通罰單，才辦得了報廢'],
-      dead: [null, '繼承文件（先用 LINE 問我們要準備什麼）'],
     };
     // 瀏覽器擋住儲存空間（隱私設定）也要能用：讀不到、存不進去就只記在這一頁
     let ticked = new Set();
@@ -362,6 +368,9 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
     });
     one($('dWho'), () => drawDocs());
     function drawDocs() {
+      // 車主過世：一般那張清單（委託書、車主印章）不適用，先問再跑，不要列出來讓人白準備（2026-12-30）
+      const dead = ifs.has('dead'); $('dList').hidden = dead; $('dAsk').hidden = !dead;
+      if (dead) { $('dAsk').href = lineUrl('我想問報廢要準備什麼文件：車主過世了，由家人來辦。'); $('dDone').textContent = '車主過世的，要準備的文件不一樣。先不用跑一趟，用 LINE 問我們，會跟你說要帶哪些。'; return; }
       let list = [...BASE[picked($('dWho')) || 'self']];
       for (const k of ifs) { const [drop, add] = IF[k]; if (drop) list = list.filter(x => x !== drop); list.push(add); }
       const ul = $('dList'); ul.replaceChildren();
@@ -424,7 +433,7 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
     };
     const KEY = 'kq-chat';
     const MAX = 400;
-    const HELLO = '你好，我是開群的線上小幫手。可以問我怎麼買零件、報廢要帶什麼、營業時間，或場內有沒有某款車。價錢要看車況，會幫你整理好用 LINE 傳給我們報價。';
+    const HELLO = '你好，我是開群的線上客服。可以問我怎麼買零件、報廢要帶什麼、營業時間，或場內有沒有某款車。價錢要看車況，會幫你整理好用 LINE 傳給我們報價。';
     const ASKS = ['報廢車要帶什麼文件？', '怎麼買零件？', '場內有 ALTIS 嗎？', '可以到府拖車嗎？'];
     let turns = [];
     try { turns = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (_) { turns = []; }
@@ -438,7 +447,7 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
     const box = el('section', 'chat-box');
     box.hidden = true;
     box.setAttribute('aria-label', '線上客服');
-    box.innerHTML = '<header><div><b>線上小幫手</b><small>AI 自動回覆・價錢由專人在 LINE 報</small></div><button type="button" class="chat-x" aria-label="關閉">×</button></header><div class="chat-log" aria-live="polite"></div><div class="chat-asks"></div><form class="chat-form"><textarea rows="1" maxlength="' + MAX + '" placeholder="想問什麼？" aria-label="輸入問題"></textarea><button type="submit" aria-label="送出">送出</button></form><p class="chat-note">請不要打身分證字號、電話。回答僅供參考，以 LINE 回覆為準。</p>';
+    box.innerHTML = '<header><div><b>線上客服</b><small>AI 自動回覆・價錢由專人在 LINE 報</small></div><button type="button" class="chat-x" aria-label="關閉">×</button></header><div class="chat-log" aria-live="polite"></div><div class="chat-asks"></div><form class="chat-form"><textarea rows="1" maxlength="' + MAX + '" placeholder="想問什麼？" aria-label="輸入問題"></textarea><button type="submit" aria-label="送出">送出</button></form><p class="chat-note">請不要打身分證字號、電話。回答僅供參考，以 LINE 回覆為準。</p>';
     document.body.append(fab, box);
     const log = box.querySelector('.chat-log'), asks = box.querySelector('.chat-asks'), form = box.querySelector('form'), input = form.querySelector('textarea'), send = form.querySelector('button');
 

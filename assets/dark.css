@@ -71,7 +71,7 @@ body .look{color:#e3ebf8}.look:hover{background:rgba(255,255,255,.14)}.look .moo
 .empty,.copybox,.tbl,.faq div,.shots figure,.box,.band:not(.alt) .box,.checks li,.band:not(.alt) .checks li,.law,.visit .tile{background:var(--frost)}
 .empty .big{background:var(--panel)}
 .flow li,.band.alt .flow li,.icons svg{background:var(--clear)}
-.route li i,.mini-steps li::before{background:linear-gradient(150deg,rgba(190,214,255,.3),rgba(90,132,210,.24));color:#fff}
+.route li i{background:linear-gradient(150deg,rgba(190,214,255,.3),rgba(90,132,210,.24));color:#fff}
 .route li::before{background:linear-gradient(90deg,#33507f,#1d2f4e)}
 .shots svg,.part-btn svg{color:#9cc4ff}
 .miss{color:#f0c878}

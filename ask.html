@@ -20,9 +20,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=b1ef66f4">
-<link rel="stylesheet" href="assets/glass.css?v=921cbaa9">
-<link rel="stylesheet" id="kqDark" href="assets/dark.css?v=32c425c0" media="screen and (prefers-color-scheme:dark)">
+<link rel="stylesheet" href="assets/site.css?v=1612beab">
+<link rel="stylesheet" href="assets/glass.css?v=3c7bd3ad">
+<link rel="stylesheet" id="kqDark" href="assets/dark.css?v=23d2c43b" media="screen and (prefers-color-scheme:dark)">
 <script>(function(){var l=document.getElementById('kqDark'),m=matchMedia('(prefers-color-scheme:dark)'),t=document.querySelector('meta[name=theme-color]');var o;function get(){try{return localStorage.getItem('kq-look')}catch(e){return o}}function dark(){var v=get();return v?v==='dark':m.matches}function apply(){var d=dark();l.media=d?'screen':'not all';t.content=d?'#010612':'#eef3fa';document.documentElement.dataset.look=d?'dark':'light';var b=document.getElementById('kqLook');if(b)b.setAttribute('aria-label',d?'換成淺色':'換成深色')}window.kqLook={apply:apply,flip:function(){var n=dark()?'light':'dark';o=n;try{(n==='dark')===m.matches?localStorage.removeItem('kq-look'):localStorage.setItem('kq-look',n)}catch(e){}apply()}};apply();if(m.addEventListener)m.addEventListener('change',apply);addEventListener('storage',apply)})()</script>
 
 </head>
@@ -53,7 +53,6 @@
   <div class="ask-side">
     <h2>再填一下你的車</h2>
     <p class="lead">訊息會自動寫好，按送出就會打開 LINE。</p>
-    <ol class="mini-steps"><li>點要的零件</li><li>填你的車</li><li>按「用 LINE 傳」</li></ol>
   </div>
   <form class="ask-form" id="partsForm" autocomplete="off" onsubmit="return false">
     <fieldset>
@@ -73,7 +72,7 @@
     </fieldset>
     <fieldset>
       <legend><i>3</i>怎麼拿</legend>
-      <div class="chips" id="pShip" role="group" aria-label="怎麼拿"><button type="button" class="chip" data-v="自取" aria-pressed="true">來車場拿</button><button type="button" class="chip" data-v="寄送" aria-pressed="false">寄貨運</button></div>
+      <div class="chips" id="pShip" role="group" aria-label="怎麼拿"><button type="button" class="chip" data-v="自取" aria-pressed="false">來車場拿</button><button type="button" class="chip" data-v="寄送" aria-pressed="false">寄貨運</button></div>
       <label class="f">怎麼稱呼<input id="pName" maxlength="20" placeholder="例 王先生"></label>
     </fieldset>
     <div class="ask-out">
@@ -89,6 +88,7 @@
   <div class="ask-side">
     <h2>賣報廢車</h2>
     <p class="lead">填車子的狀況，訊息自動寫好。送出之後接著傳 4 張照片，就能估價。</p>
+    <p class="lead">價錢你同意，我們才過去拖。不同意，不收錢。</p>
     <p><a class="more" href="index.html#after">車子交給我們以後會怎樣 ›</a></p>
     <div class="shots">
       <figure><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="10" y="12" width="44" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 12l5-8h22l5 8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="18" cy="23" r="3.5" fill="currentColor"/><circle cx="46" cy="23" r="3.5" fill="currentColor"/><path d="M26 28h12" stroke="currentColor" stroke-width="2.4"/><path d="M12 34v5h7v-5M45 34v5h7v-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><figcaption>車頭</figcaption></figure>
@@ -113,14 +113,14 @@
     </fieldset>
     <fieldset>
       <legend><i>3</i>誰來辦</legend>
-      <div class="chips" id="cWho" role="group" aria-label="誰來辦"><button type="button" class="chip" data-v="車主本人" aria-pressed="false">車主本人</button><button type="button" class="chip" data-v="家人或別人代辦" aria-pressed="false">家人或別人代辦</button><button type="button" class="chip" data-v="公司車" aria-pressed="false">公司車</button></div>
+      <div class="chips" id="cWho" role="group" aria-label="誰來辦"><button type="button" class="chip" data-v="車主本人" aria-pressed="false">車主本人</button><button type="button" class="chip" data-v="家人或別人代辦" aria-pressed="false">家人或別人代辦</button><button type="button" class="chip" data-v="公司車" aria-pressed="false">公司車</button><button type="button" class="chip" data-v="家人（車主過世）" aria-pressed="false">車主過世</button></div>
       <label class="f">怎麼稱呼<input id="cName" maxlength="20" placeholder="例 王先生"></label>
     </fieldset>
     <div class="ask-out">
       <pre id="cMsg" aria-live="polite"></pre>
       <p class="miss" id="cMiss" hidden></p>
       <div class="btns"><a class="btn dark" id="cSend" href="https://line.me/R/ti/p/@375juggy" data-hit="line-car">用 LINE 傳</a><button type="button" class="btn" id="cCopy">複製文字</button></div>
-      <p class="note">送出之後，接著傳車頭、車尾、側面、儀表板 4 張照片。車況太差、沒有價值的車，可能要收拖車費，估價時會先講清楚。</p>
+      <p class="note">送出之後，接著傳車頭、車尾、側面、儀表板 4 張照片。車況太差、沒有價值的車，可能要收拖車費或代辦費，估價時會先講清楚。</p>
     </div>
   </form>
 </div></section>
@@ -130,6 +130,7 @@
     <h2>要帶什麼文件</h2>
     <p class="lead">選你的情況，只列你要帶的。點一下打勾，可以截圖帶著走。</p>
     <p class="note">不確定的話，先拍文件用 LINE 問我們（身分證字號可以先遮住）。</p>
+    <p class="note">行照先拍一張留著，之後查報廢進度要用上面的引擎號碼。</p>
   </div>
   <div class="ask-form">
     <fieldset>
@@ -142,6 +143,7 @@
     </fieldset>
     <ul class="checklist" id="dList" aria-live="polite"></ul>
     <p class="note" id="dDone"></p>
+    <a class="btn dark" id="dAsk" href="https://line.me/R/ti/p/@375juggy" data-hit="line-ask" hidden>用 LINE 問要準備什麼</a>
     <noscript><p>文件清單請看 <a href="guide.html#car">客戶須知的報廢車段落</a>。</p></noscript>
   </div>
 </div></section>
@@ -183,7 +185,7 @@
 
 </main>
 <footer class="ft"><div class="wrap"><span>開群金屬行 Kaiqun Metal｜高雄市阿蓮區中正路 16 巷 3-90 號</span><nav aria-label="頁尾"><a href="index.html">首頁</a><a href="ask.html">線上詢價</a><a href="inventory.html">場內車源</a><a href="models.html">常收車款</a><a href="guide.html">客戶須知</a><a href="about.html">車場介紹</a></nav><span>價錢以 LINE 報價為準｜本站用不使用 cookie 的訪客統計</span></div></footer>
-<script src="assets/site.js?v=e4e4cbbd" defer></script>
+<script src="assets/site.js?v=c753421c" defer></script>
 <script src="assets/glass.js?v=68fd782c" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a3192195524f4c8ebf54f2eaffcf8e47"}'></script>
 </body>

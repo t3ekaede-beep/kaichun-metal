@@ -13,7 +13,7 @@
 ## 開關
 
 - `SITE_BASE`：正式網址，預設 `https://kaiqunmetal.com/`（canonical、og、sitemap、robots.txt 都用它）。
-- `SHOW_INVENTORY=1`：才顯示場內車源清單。Notion 2026-12-04 起不再維護，改接新系統前先關著。
+- 場內車源：`data/inventory.json` 是從新系統抓的（`source` 是 `app`）就自動顯示。`SHOW_INVENTORY=1` 只在用舊的 Notion 資料時才需要。
 
 ## 頁面
 

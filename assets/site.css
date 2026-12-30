@@ -334,9 +334,6 @@ footer.ft a:hover{text-decoration:underline}
 .ask-tabs a[aria-current=page]{background:var(--g-btn);color:#fff;box-shadow:0 6px 16px rgba(36,71,127,.22)}
 .ask{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);align-items:start}
 .ask-side h2{margin-bottom:12px}
-.mini-steps{margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
-.mini-steps li{counter-increment:s;display:flex;align-items:center;gap:12px;padding:8px 0;font-weight:500}
-.mini-steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:linear-gradient(135deg,#eaf2ff,#cfe1ff);color:#1f2e45;flex:none}
 .ask-form{background:#fff;border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:var(--shadow)}
 .band:not(.alt) .ask-form{box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .ask-form fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
@@ -538,3 +535,4 @@ footer.ft a:hover{text-decoration:underline}
 .line-pass{max-width:620px}
 .line-pass pre{font-size:17px}
 @media (max-width:640px){.kq-send{padding:24px 20px}.kq-send-in{grid-template-columns:minmax(0,1fr)}.kq-send-qr{max-width:280px}}
+#dAsk{margin-top:14px}
