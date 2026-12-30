@@ -1,0 +1,133 @@
+/* 2026-12-30 深色版（偷米：想更高級，比方說用暗色）。
+   他要淺色、深色兩種都有：手機或電腦設深色就自動用這份，也可以按頁首的月亮／太陽切換。
+   排在 glass.css 後面，只改顏色和首頁第一個畫面；build.py 的 layout 拿掉 kqDark、LOOK 和 .look 按鈕就只剩淺色。列印不套用。
+   底色跟黑色 3D 車、報廢流程短片的背景同一個深藍黑，車才會像直接停在頁面上。
+   金色是名片的香檳金，只用在小字；after.css、car.css 比較晚載入，要蓋過它們的前面加 body。 */
+:root{
+  color-scheme:dark;
+  --bg:#010612;--ink:#f3f6fb;--mut:#a9b5c7;--link:#93c1ff;--gold:#dcc08a;--ok:#2f9e63;--red:#e2574a;
+  --panel:rgba(160,190,240,.09);--line:rgba(180,205,245,.16);--card:var(--frost);
+  --glass:rgba(34,46,72,.5);--glass-thick:rgba(16,23,39,.86);--frost:rgba(140,172,228,.085);
+  --rim:inset 1px 1px .5px -.5px rgba(255,255,255,.5),inset -1px -1px .5px -.5px rgba(255,255,255,.22),inset 0 0 16px rgba(170,200,255,.05);
+  --drop:0 0 0 .5px rgba(190,212,250,.1),0 18px 44px -16px rgba(0,0,0,.8);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(190,212,250,.16),0 26px 50px -30px #000;
+  --edge:inset 1px 1px .5px -.5px rgba(255,255,255,.42),inset -1px -1px .5px -.5px rgba(255,255,255,.18),0 4px 12px -4px rgba(0,0,0,.5);
+  --clear:rgba(160,190,240,.13);--clear-hi:rgba(180,206,250,.22);
+  --g-text:linear-gradient(180deg,#fff 20%,#b4c7e6 100%);--g-btn:linear-gradient(135deg,#1f4a94,#2f6fd6)
+}
+html{background:#010612}
+body::before{background:radial-gradient(60vw 44vw at 88% -12%,rgba(43,88,170,.36),transparent 70%),radial-gradient(50vw 50vw at -12% 40%,rgba(28,62,128,.3),transparent 70%),radial-gradient(56vw 34vw at 70% 112%,rgba(150,118,62,.16),transparent 70%),#010612}
+
+/* 頁首 */
+header.hdr,header.hdr.on-dark{background:var(--glass);box-shadow:var(--rim),var(--drop)}
+nav.main a,.on-dark nav.main a{color:#d5deec}.brand b,.on-dark .brand b{color:#fff}.brand b small,.on-dark .brand b small{color:#aab7cb}
+nav.main a:hover,.on-dark nav.main a:hover{background:rgba(255,255,255,.12);color:#fff}
+nav.main a[aria-current=page],.on-dark nav.main a[aria-current=page]{background:rgba(255,255,255,.16);color:#fff;box-shadow:var(--edge)}
+
+body .look{color:#e3ebf8}.look:hover{background:rgba(255,255,255,.14)}.look .moon{display:none}.look .sun{display:block}
+
+/* 按鈕：最重要的那顆是白的，在深色上最清楚；其他是透明玻璃 */
+.btn.dark,.cta,.btn.dark:hover,.cta:hover{background:linear-gradient(180deg,#fff,#d9e5f7);color:#0b1a33;filter:none;box-shadow:inset 0 1px 0 #fff,0 14px 34px -14px rgba(150,190,255,.55)}
+.btn.dark:hover,.cta:hover{background:#fff}
+.btn:not(.dark),.copyhead button,.hero .tlink{color:var(--ink);background:var(--clear);box-shadow:var(--edge)}
+.btn:not(.dark):hover,.copyhead button:hover,.hero .tlink:hover{background:var(--clear-hi)}
+
+/* 首頁第一個畫面：黑車從暗處亮起來 */
+.glow,.hero::before{display:none}
+.hero{padding-top:clamp(52px,6vw,84px);padding-bottom:clamp(40px,6vw,80px)}
+.hero .mark{display:none}
+.hero .wrap{max-width:1180px}
+.hero .eyebrow{background:linear-gradient(90deg,#b8965a,#f0dcb0);-webkit-background-clip:text;background-clip:text;margin-bottom:14px}
+.hero h1{font-size:clamp(46px,6.2vw,84px);margin-bottom:18px}
+.hero p{color:#b9c5d7;margin-bottom:28px}
+.hero-car{display:block;position:relative;z-index:-1;width:min(1080px,100vw);max-width:none;height:auto;aspect-ratio:8/5;margin:clamp(-76px,-5vw,-20px) 0 clamp(-60px,-3vw,-14px) 50%;transform:translateX(-50%);mix-blend-mode:lighten;background:url(car/front.webp) center/100% 100% no-repeat;
+  -webkit-mask:radial-gradient(54% 50% at 50% 50%,#000 66%,transparent 100%);mask:radial-gradient(54% 50% at 50% 50%,#000 66%,transparent 100%);animation:kq-lights 1.8s cubic-bezier(.3,.1,.2,1) both}
+@keyframes kq-lights{from{opacity:0;filter:brightness(.15)}35%{opacity:1;filter:brightness(.3)}to{opacity:1;filter:none}}
+.hero .where{color:#9aa7ba;margin-top:0}
+.open-now[data-on=true]{color:#5fd68f}
+.sc-on .hero .wrap{transform:translate3d(0,calc(var(--hp,0)*80px),0);opacity:calc(1 - var(--hp,0)*1.1)}
+
+.tabs{background:var(--clear)}
+.tabs a:hover{background:var(--clear-hi)}
+.ask-tabs a[aria-current=page]{background:transparent}
+.fact strong,.fact:hover strong,.taxi strong{background:var(--g-text);-webkit-background-clip:text;background-clip:text}
+.fact:hover,a.fact:hover{background:rgba(150,182,238,.15)}
+.sc-on .story-txt span{color:#3a4860}
+.story-in::before{background:radial-gradient(40% 35% at calc(20% + var(--p,0)*60%) 50%,rgba(52,104,200,.3),transparent 70%)}
+
+/* 一段一段、卡片 */
+.band.alt,.contact{background:linear-gradient(180deg,rgba(130,164,224,.09),rgba(130,164,224,.045));box-shadow:var(--rim),0 0 0 .5px rgba(190,212,250,.08)}
+.contact{background:radial-gradient(520px 340px at 92% 0%,rgba(52,104,200,.28),transparent 70%),radial-gradient(460px 300px at 0% 100%,rgba(168,132,70,.16),transparent 70%),rgba(130,164,224,.06)}
+.svc-card,.svc-card:hover{background:radial-gradient(460px 280px at 100% 0%,rgba(190,150,82,.26),transparent 70%),var(--frost)}
+.svc-card.dark,.svc-card.dark:hover,.visit .taxi{background:radial-gradient(480px 300px at 100% 0%,rgba(58,118,226,.42),transparent 70%),var(--frost)!important}
+.svc-card::after{background:linear-gradient(150deg,rgba(255,255,255,.09),transparent 34%)}
+.svc-card em,.svc-card.dark em{color:#fff;background:var(--clear);box-shadow:var(--edge)}
+.svc-card small{color:var(--gold)}.svc-card.dark small,.taxi small,.cgrid small{color:#9fbde6}
+.cgrid div{border-top-color:var(--line)}
+.card:hover,.mini:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(190,212,250,.3),0 30px 50px -26px #000}
+.ph,.model-ph{background:linear-gradient(160deg,rgba(120,156,220,.2),rgba(60,90,150,.14))}
+.ph .sil,.model-ph .sil{color:#3b5684}
+.ph .tag,.ph .tier{background:rgba(10,18,34,.82);color:#f3f6fb}
+.empty,.copybox,.tbl,.faq div,.shots figure,.box,.band:not(.alt) .box,.checks li,.band:not(.alt) .checks li,.law,.visit .tile{background:var(--frost)}
+.empty .big{background:var(--panel)}
+.flow li,.band.alt .flow li,.icons svg{background:var(--clear)}
+.route li i,.mini-steps li::before{background:linear-gradient(150deg,rgba(190,214,255,.3),rgba(90,132,210,.24));color:#fff}
+.route li::before{background:linear-gradient(90deg,#33507f,#1d2f4e)}
+.shots svg,.part-btn svg{color:#9cc4ff}
+.miss{color:#f0c878}
+
+/* 篩選、表單 */
+.chip,.part-chips .chip,.part-btn,.part-btn:hover,.checklist button{background:var(--clear);color:var(--ink)}
+.chip:hover,.part-btn:hover{background:var(--clear-hi)}
+.chip[aria-pressed=true],.part-chips .chip:hover{background:var(--g-btn);color:#fff}
+.filters input,.f input,.chat-form textarea{color:var(--ink);background:rgba(3,9,22,.62);box-shadow:inset 0 0 0 1px rgba(170,198,245,.34)}
+.filters input::placeholder,.f input::placeholder,.chat-form textarea::placeholder{color:#8f9db3;opacity:1}
+.filters input:focus,.f input:focus{background:rgba(3,9,22,.8);box-shadow:inset 0 0 0 2px var(--blue2),0 0 0 4px rgba(74,163,255,.2)}
+.ask-form,.band:not(.alt) .ask-form{background:rgba(130,164,224,.09)}
+.ask-out pre,.kq-send pre,.line-pass pre{background:rgba(3,9,22,.5);box-shadow:inset 0 0 0 .5px rgba(180,205,245,.24)}
+.copyhead{background:var(--panel)}
+.checklist button::before,.st-steps li::before{background-color:transparent;box-shadow:inset 0 0 0 2px #6d7f9c}
+.kq-send-qr,.kq-send-qr svg{background:#fff}
+
+/* 車子交給我們以後、點車選零件 */
+body .after-steps i{color:#93c1ff}
+body .after-js li:hover{background:rgba(150,182,238,.08)}
+body .after-js li.on{background:rgba(130,170,240,.16);box-shadow:var(--edge)}
+@media (max-width:900px){body .after-js li.on button{background:rgba(130,170,240,.2);box-shadow:var(--edge)}}
+body .after-js li::before,body .after-js .after-steps button::before{background:rgba(160,195,255,.25)}
+body .after-js li::after,body .after-js .after-steps button::after{background:linear-gradient(90deg,#4a8bf0,#a9d0ff)}
+body .car-box{box-shadow:var(--shadow)}
+body .car-list .car-chip{color:var(--ink);background:var(--clear)}
+body .car-list .car-chip:hover{background:var(--clear-hi)}
+body .car-list .car-chip[aria-pressed=true]{color:#fff;background:rgba(47,111,214,.5);box-shadow:inset 0 0 0 1.5px #7db3ff}
+body .car-picked{color:var(--ink);background-color:var(--clear)}
+body .car-bag-n{color:var(--mut)}
+
+/* 客服、傳 LINE 的視窗 */
+.chat-box header{background:rgba(150,182,238,.1);border-bottom-color:var(--line)}
+.chat-x,.kq-send-x{color:#dbe5f3;background:var(--clear)}
+.chat-msg.bot{background:var(--clear)}
+.chat-draft{background:rgba(3,9,22,.5);border-color:#50688f}
+.chat-page{background:var(--clear);border-color:var(--line)}
+.chat-form textarea{border-color:transparent}
+.kq-send{background:rgba(15,22,38,.95)}
+.kq-send::backdrop{background:rgba(0,3,10,.6)}
+.kq-toast{background:rgba(46,60,90,.86)}
+
+@media (max-width:760px){
+ body::before{background:radial-gradient(120vw 80vw at 100% -8%,rgba(43,88,170,.36),transparent 70%),radial-gradient(100vw 110vw at -30% 46%,rgba(28,62,128,.3),transparent 70%),radial-gradient(110vw 60vw at 80% 108%,rgba(150,118,62,.15),transparent 70%),#010612}
+ header.hdr,header.hdr.on-dark{background:rgba(26,36,58,.62)}
+ .hero{padding-top:40px}
+ .hero-car{width:100vw;aspect-ratio:1.31;background-size:122% auto;margin-top:-34px;margin-bottom:-22px;-webkit-mask:linear-gradient(transparent,#000 14%,#000 72%,transparent 98%);mask:linear-gradient(transparent,#000 14%,#000 72%,transparent 98%)}
+}
+@media (min-width:761px){.hero h1 br{display:none}.hero p{max-width:none}}
+@media (max-width:560px){.chat-box{background:rgba(12,18,32,.97)}}
+
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ :root{--glass:#141d30;--glass-thick:#141d30;--frost:#101828;--panel:#1a2438;--clear:#1f2b43;--clear-hi:#2b3a58;--mut:#c6d0df;--line:#4b5c79}
+ header.hdr,header.hdr.on-dark,.chat-box,.kq-send,.tabs,.band.alt,.contact,.ask-form,.band:not(.alt) .ask-form,.part-btn{background:#141d30}
+ .btn:not(.dark),.chip:not([aria-pressed=true]){background:#1f2b43}
+ nav.main a,.on-dark nav.main a,.brand b,.on-dark .brand b,.brand b small,.on-dark .brand b small,.on-dark nav.main a[aria-current=page]{color:#fff}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.hdr,header.hdr.on-dark,.chat-box,.kq-send{background:#141d30}}
+@media (forced-colors:active){.hero-car{mix-blend-mode:normal}}

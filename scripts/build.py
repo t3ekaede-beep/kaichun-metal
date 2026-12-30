@@ -283,6 +283,16 @@ def ask_data(models):
 
 # ---------- 版型 ----------
 
+# 淺色、深色：沒按過就跟著手機或電腦的設定；按過頁首的切換鈕就記在那台裝置（kq-look）。放在 head 裡先跑，換頁才不會閃一下白的
+LOOK = ("(function(){var l=document.getElementById('kqDark'),m=matchMedia('(prefers-color-scheme:dark)'),t=document.querySelector('meta[name=theme-color]');"
+        "var o;function get(){try{return localStorage.getItem('kq-look')}catch(e){return o}}"
+        "function dark(){var v=get();return v?v==='dark':m.matches}"
+        "function apply(){var d=dark();l.media=d?'screen':'not all';t.content=d?'#010612':'#eef3fa';document.documentElement.dataset.look=d?'dark':'light';"
+        "var b=document.getElementById('kqLook');if(b)b.setAttribute('aria-label',d?'換成淺色':'換成深色')}"
+        "window.kqLook={apply:apply,flip:function(){var n=dark()?'light':'dark';o=n;try{(n==='dark')===m.matches?localStorage.removeItem('kq-look'):localStorage.setItem('kq-look',n)}catch(e){}apply()}};"
+        "apply();if(m.addEventListener)m.addEventListener('change',apply);addEventListener('storage',apply)})()")
+LOOK_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.2 8.2 0 1 0 10.4 10.4z"/>'
+             '<g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></svg>')
 SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sil" viewBox="0 0 300 110">'
           '<path fill="currentColor" d="M8 84V62q2-11 22-13l52-4 30-29q6-6 15-6h76q10 0 17 8l28 27 30 5q14 3 14 16v18z"/>'
           '<circle cx="76" cy="84" r="22" fill="currentColor"/><circle cx="234" cy="84" r="22" fill="currentColor"/></symbol></svg>')
@@ -336,7 +346,7 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#0b1a33">
+<meta name="theme-color" content="#eef3fa">
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">{alt}'}
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
@@ -352,6 +362,9 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{root}{ver('assets/site.css')}">
+<link rel="stylesheet" href="{root}{ver('assets/glass.css')}">
+<link rel="stylesheet" id="kqDark" href="{root}{ver('assets/dark.css')}" media="screen and (prefers-color-scheme:dark)">
+<script>{LOOK}</script>
 {JSONLD if page in ("index.html", "about.html") else ""}
 </head>
 <body data-api="{API}" data-qr="{ver('assets/qr.js')}">
@@ -360,6 +373,7 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 <header class="hdr"><div class="bar">
 <a class="brand" href="{root}index.html">{LOGO}<b>{"開群金屬行" if zh else "Kaiqun Metal"}<small>{"Kaiqun Metal" if zh else "開群金屬行"}</small></b></a>
 <nav class="main" aria-label="{"主選單" if zh else "Main"}">{links}</nav>
+<button type="button" class="look" id="kqLook" aria-label="換成深色">{LOOK_ICON}</button>
 {line_btn}
 </div></header>
 <main id="main">
@@ -368,6 +382,7 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 </main>
 {foot}
 <script src="{root}{ver('assets/site.js')}" defer></script>
+<script src="{root}{ver('assets/glass.js')}" defer></script>
 {stats}
 </body>
 </html>
