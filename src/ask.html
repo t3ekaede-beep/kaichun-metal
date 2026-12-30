@@ -15,7 +15,6 @@
   <div class="ask-side">
     <h2>再填一下你的車</h2>
     <p class="lead">訊息會自動寫好，按送出就會打開 LINE。</p>
-    <ol class="mini-steps"><li>點要的零件</li><li>填你的車</li><li>按「用 LINE 傳」</li></ol>
   </div>
   <form class="ask-form" id="partsForm" autocomplete="off" onsubmit="return false">
     <fieldset>
@@ -35,7 +34,7 @@
     </fieldset>
     <fieldset>
       <legend><i>3</i>怎麼拿</legend>
-      <div class="chips" id="pShip" role="group" aria-label="怎麼拿"><button type="button" class="chip" data-v="自取" aria-pressed="true">來車場拿</button><button type="button" class="chip" data-v="寄送" aria-pressed="false">寄貨運</button></div>
+      <div class="chips" id="pShip" role="group" aria-label="怎麼拿"><button type="button" class="chip" data-v="自取" aria-pressed="false">來車場拿</button><button type="button" class="chip" data-v="寄送" aria-pressed="false">寄貨運</button></div>
       <label class="f">怎麼稱呼<input id="pName" maxlength="20" placeholder="例 王先生"></label>
     </fieldset>
     <div class="ask-out">
@@ -75,14 +74,14 @@
     </fieldset>
     <fieldset>
       <legend><i>3</i>誰來辦</legend>
-      <div class="chips" id="cWho" role="group" aria-label="誰來辦"><button type="button" class="chip" data-v="車主本人" aria-pressed="false">車主本人</button><button type="button" class="chip" data-v="家人或別人代辦" aria-pressed="false">家人或別人代辦</button><button type="button" class="chip" data-v="公司車" aria-pressed="false">公司車</button></div>
+      <div class="chips" id="cWho" role="group" aria-label="誰來辦"><button type="button" class="chip" data-v="車主本人" aria-pressed="false">車主本人</button><button type="button" class="chip" data-v="家人或別人代辦" aria-pressed="false">家人或別人代辦</button><button type="button" class="chip" data-v="公司車" aria-pressed="false">公司車</button><button type="button" class="chip" data-v="家人（車主過世）" aria-pressed="false">車主過世</button></div>
       <label class="f">怎麼稱呼<input id="cName" maxlength="20" placeholder="例 王先生"></label>
     </fieldset>
     <div class="ask-out">
       <pre id="cMsg" aria-live="polite"></pre>
       <p class="miss" id="cMiss" hidden></p>
       <div class="btns"><a class="btn dark" id="cSend" href="{{LINE}}" data-hit="line-car">用 LINE 傳</a><button type="button" class="btn" id="cCopy">複製文字</button></div>
-      <p class="note">送出之後，接著傳車頭、車尾、側面、儀表板 4 張照片。車況太差、沒有價值的車，可能要收拖車費，估價時會先講清楚。</p>
+      <p class="note">送出之後，接著傳車頭、車尾、側面、儀表板 4 張照片。車況太差、沒有價值的車，可能要收拖車費或代辦費，估價時會先講清楚。</p>
     </div>
   </form>
 </div></section>
@@ -92,6 +91,7 @@
     <h2>要帶什麼文件</h2>
     <p class="lead">選你的情況，只列你要帶的。點一下打勾，可以截圖帶著走。</p>
     <p class="note">不確定的話，先拍文件用 LINE 問我們（身分證字號可以先遮住）。</p>
+    <p class="note">行照先拍一張留著，之後查報廢進度要用上面的引擎號碼。</p>
   </div>
   <div class="ask-form">
     <fieldset>
@@ -104,6 +104,7 @@
     </fieldset>
     <ul class="checklist" id="dList" aria-live="polite"></ul>
     <p class="note" id="dDone"></p>
+    <a class="btn dark" id="dAsk" href="{{LINE}}" data-hit="line-ask" hidden>用 LINE 問要準備什麼</a>
     <noscript><p>文件清單請看 <a href="guide.html#car">客戶須知的報廢車段落</a>。</p></noscript>
   </div>
 </div></section>

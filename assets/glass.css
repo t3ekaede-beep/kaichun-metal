@@ -118,7 +118,7 @@ footer.ft{background:none;border:0;padding-top:18px}
 .checks li{border-radius:20px}
 .law{border-radius:24px;background:rgba(255,255,255,.5);box-shadow:var(--shadow)}
 .flow li,.band.alt .flow li{background:rgba(255,255,255,.66);box-shadow:var(--edge)}
-.route li i,.mini-steps li::before{background:linear-gradient(150deg,#fff,#cfe1fb);box-shadow:var(--edge)}
+.route li i{background:linear-gradient(150deg,#fff,#cfe1fb);box-shadow:var(--edge)}
 .route li::before{background:linear-gradient(90deg,#b5cdee,#dbe6f5)}
 .visit .tile{border-radius:36px;background:var(--frost);box-shadow:var(--shadow)}
 .visit .taxi{background:radial-gradient(420px 260px at 100% 0%,rgba(120,178,250,.5),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.66),rgba(214,230,253,.72))!important}
