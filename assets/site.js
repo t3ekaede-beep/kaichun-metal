@@ -146,9 +146,14 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
 // 營業中／休息中（照台灣時間算）。國定假日不一定有開，不寫「營業中」，請客人先問
 {
   // 2027 年放假日（人事行政總處 116 年辦公日曆表，含補假）。每年公布後補下一年
-  const HOLIDAYS = new Set(['2027-01-01', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09', '2027-02-10',
+  const HOLIDAYS = new Set(['2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09', '2027-02-10',
     '2027-02-28', '2027-03-01', '2027-04-04', '2027-04-05', '2027-04-06', '2027-04-30', '2027-05-01', '2027-06-09', '2027-09-15', '2027-09-28',
     '2027-10-10', '2027-10-11', '2027-10-25', '2027-12-24', '2027-12-25', '2027-12-31', '2028-01-01']);
+  // 確定有開的國定假日：不要放進 HOLIDAYS，寫在這裡，那天過了字會自己收起來
+  const OPEN_DAYS = [['2027-01-01', '1/1 元旦照常營業']];
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const sure = OPEN_DAYS.find(([d]) => d >= today);
+  if (sure) for (const el of document.querySelectorAll('[data-holiday]')) el.textContent = sure[1] + '，其他國定假日先用 LINE 問';
   const els = document.querySelectorAll('[data-open]');
   if (els.length) {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
