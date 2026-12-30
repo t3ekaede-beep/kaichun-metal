@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:14:00.627Z",
+ "updated": "2026-12-30T02:44:21.869Z",
  "source": "books",
  "models": [
   {
@@ -227,20 +227,6 @@
    "export_engine": 0
   },
   {
-   "name": "YARIS",
-   "brand": "TOYOTA",
-   "brand_zh": "豐田",
-   "group": "TOYOTA／LEXUS",
-   "type": "掀背",
-   "alias": "大鴨",
-   "cc": "1.5",
-   "photo": "Toyota_Yaris_II_front.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_II_front.jpg",
-   "tier": 1,
-   "export_whole": 1,
-   "export_engine": 0
-  },
-  {
    "name": "A秀",
    "brand": "TOYOTA",
    "brand_zh": "豐田",
@@ -255,18 +241,18 @@
    "export_engine": 1
   },
   {
-   "name": "福利卡",
-   "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華）",
-   "group": "其他日系",
-   "type": null,
-   "alias": "FREECA",
-   "cc": "1.8／2.0",
-   "photo": "Mitsubishi_Freeca_second_facelift.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Freeca_second_facelift.jpg",
+   "name": "YARIS",
+   "brand": "TOYOTA",
+   "brand_zh": "豐田",
+   "group": "TOYOTA／LEXUS",
+   "type": "掀背",
+   "alias": "大鴨",
+   "cc": "1.5",
+   "photo": "Toyota_Yaris_II_front.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_II_front.jpg",
    "tier": 1,
-   "export_whole": 0,
-   "export_engine": 1
+   "export_whole": 1,
+   "export_engine": 0
   },
   {
    "name": "LANCER",
@@ -281,6 +267,20 @@
    "tier": 1,
    "export_whole": 1,
    "export_engine": 0
+  },
+  {
+   "name": "福利卡",
+   "brand": "MITSUBISHI",
+   "brand_zh": "三菱（中華）",
+   "group": "其他日系",
+   "type": null,
+   "alias": "FREECA",
+   "cc": "1.8／2.0",
+   "photo": "Mitsubishi_Freeca_second_facelift.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Freeca_second_facelift.jpg",
+   "tier": 1,
+   "export_whole": 0,
+   "export_engine": 1
   },
   {
    "name": "TIIDA",
@@ -339,6 +339,20 @@
    "export_engine": 1
   },
   {
+   "name": "GOLF",
+   "brand": "VW",
+   "brand_zh": "福斯",
+   "group": "歐美系",
+   "type": "掀背",
+   "alias": null,
+   "cc": "1.4／1.6／2.0",
+   "photo": "VW_Golf_V_front_20081127.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:VW_Golf_V_front_20081127.jpg",
+   "tier": 1,
+   "export_whole": 0,
+   "export_engine": 1
+  },
+  {
    "name": "土尚",
    "brand": "HYUNDAI",
    "brand_zh": "現代",
@@ -365,20 +379,6 @@
    "tier": 1,
    "export_whole": 0,
    "export_engine": 1
-  },
-  {
-   "name": "GOLF",
-   "brand": "VW",
-   "brand_zh": "福斯",
-   "group": "歐美系",
-   "type": "掀背",
-   "alias": null,
-   "cc": "1.4／1.6／2.0",
-   "photo": "VW_Golf_V_front_20081127.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:VW_Golf_V_front_20081127.jpg",
-   "tier": 1,
-   "export_whole": 0,
-   "export_engine": 0
   },
   {
    "name": "K12",
@@ -759,6 +759,20 @@
    "export_engine": 0
   },
   {
+   "name": "海力士",
+   "brand": "TOYOTA",
+   "brand_zh": "豐田",
+   "group": "TOYOTA／LEXUS",
+   "type": "貨車",
+   "alias": "HILUX",
+   "cc": "2.4／2.8 柴油",
+   "photo": "Toyota_Hilux_Pickup_4x4_2-door_1987.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Pickup_4x4_2-door_1987.jpg",
+   "tier": 0,
+   "export_whole": 0,
+   "export_engine": 0
+  },
+  {
    "name": "CITY",
    "brand": "HONDA",
    "brand_zh": "本田",
@@ -1034,20 +1048,6 @@
    "cc": "1.4／1.5／1.6",
    "photo": null,
    "photo_page": null,
-   "tier": 0,
-   "export_whole": 0,
-   "export_engine": 0
-  },
-  {
-   "name": "海力士",
-   "brand": "TOYOTA",
-   "brand_zh": "豐田",
-   "group": "TOYOTA／LEXUS",
-   "type": "貨車",
-   "alias": "HILUX",
-   "cc": "2.4／2.8 柴油",
-   "photo": "Toyota_Hilux_Pickup_4x4_2-door_1987.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Pickup_4x4_2-door_1987.jpg",
    "tier": 0,
    "export_whole": 0,
    "export_engine": 0

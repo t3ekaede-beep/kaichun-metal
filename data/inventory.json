@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:14:02.741Z",
+ "updated": "2026-12-30T02:44:25.049Z",
  "source": "app",
  "parts": [
   {
@@ -8,6 +8,26 @@
    "brand": "TOYOTA",
    "year": null,
    "type": "多人座",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261229-04",
+   "model": "WISH",
+   "brand": "TOYOTA",
+   "year": 2011,
+   "type": "多人座",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261229-06",
+   "model": "菱利",
+   "brand": "MITSUBISHI",
+   "year": 2002,
+   "type": null,
    "color": null,
    "condition": null,
    "since": "2026-12"
