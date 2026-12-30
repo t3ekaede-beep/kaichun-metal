@@ -351,6 +351,8 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
       self: ['車牌兩面', '行照', '車主身分證', '車主印章'],
       agent: ['車牌兩面', '行照', '車主身分證', '車主印章', '代辦人身分證', '委託書'],
       company: ['車牌兩面', '行照', '公司登記證明', '公司大小章'],
+      // 車主過世：照公路局寫的報廢文件（168.motc.gov.tw/theme/news/post/1906121102297），2026-12-30
+      heir: ['車牌兩面', '行照', '繼承人的身分證（要能證明跟車主的關係）', '繼承人的印章'],
     };
     const IF = {
       plate: ['車牌兩面', '警察局的報案證明（車牌不見了先去報案）'],
@@ -368,11 +370,11 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
     });
     one($('dWho'), () => drawDocs());
     function drawDocs() {
-      // 車主過世：一般那張清單（委託書、車主印章）不適用，先問再跑，不要列出來讓人白準備（2026-12-30）
-      const dead = ifs.has('dead'); $('dList').hidden = dead; $('dAsk').hidden = !dead;
-      if (dead) { $('dAsk').href = lineUrl('我想問報廢要準備什麼文件：車主過世了，由家人來辦。'); $('dDone').textContent = '車主過世的，要準備的文件不一樣。先不用跑一趟，用 LINE 問我們，會跟你說要帶哪些。'; return; }
-      let list = [...BASE[picked($('dWho')) || 'self']];
-      for (const k of ifs) { const [drop, add] = IF[k]; if (drop) list = list.filter(x => x !== drop); list.push(add); }
+      // 車主過世換成繼承人那一張，上面選誰來辦都一樣
+      const dead = ifs.has('dead'); $('dAsk').hidden = !dead;
+      if (dead) $('dAsk').href = lineUrl('車主過世了，由家人來辦報廢。我先拍文件，請幫我看還缺什麼。');
+      let list = [...BASE[dead ? 'heir' : picked($('dWho')) || 'self']];
+      for (const k of ifs) { if (!IF[k]) continue; const [drop, add] = IF[k]; if (drop) list = list.filter(x => x !== drop); list.push(add); }
       const ul = $('dList'); ul.replaceChildren();
       for (const item of list) {
         const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
@@ -385,6 +387,7 @@ const kqNorm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s
     function docsDone(list) {
       const n = list.filter(x => ticked.has(x)).length;
       $('dDone').textContent = n === list.length ? '都準備好了。來之前先用 LINE 約時間。' : '準備好 ' + n + ' / ' + list.length + ' 樣。少一樣就要等補件，車子也要多放好幾天。';
+      if (ifs.has('dead')) $('dDone').textContent += '委託別人來辦，再加代辦人身分證。過世一年內要辦，超過一年車牌會被註銷。';
     }
     drawDocs();
 
