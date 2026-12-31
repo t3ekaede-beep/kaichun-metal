@@ -1,0 +1,89 @@
+<section class="hero">
+  <div class="glow" aria-hidden="true"><b></b><b></b><b></b></div>
+  <div class="wrap">
+    <span class="mark">{{LOGO}}</span>
+    <p class="eyebrow">Kaiqun Metal · 開群金屬行</p>
+    <h1>Used car parts <br>in Kaohsiung, Taiwan</h1>
+    <p>Tell us your car and the part you need. We reply with a price on WhatsApp.</p>
+    <div class="btns"><a class="btn dark" href="{{WA_HELLO}}">Ask on WhatsApp</a><a class="tlink" href="#parts">Choose parts ›</a></div>
+    <div class="hero-car" aria-hidden="true"></div>
+    <p class="where"><span class="nw">Alian District, Kaohsiung</span> <span class="nw">Under the power tower</span></p>
+    <p class="open-now" data-open hidden></p>
+  </div>
+</section>
+
+<section class="band alt" id="parts"><div class="wrap ask">
+  <div class="ask-side">
+    <h2>Which part do you need?</h2>
+    <p class="lead">Tap the parts. We write the message for you, in English and Chinese.</p>
+    <p class="lead en-gap">Part not on the list? Type it in the box, or send us a photo.</p>
+  </div>
+  <form class="ask-form" id="enForm" autocomplete="off" onsubmit="return false">
+    <fieldset>
+      <legend><i>1</i>Your car</legend>
+      <div class="f-row">
+        <label class="f">Car model<input id="eCar" list="eCars" maxlength="40" placeholder="Toyota ALTIS"></label>
+        <label class="f">Year<input id="eYear" inputmode="numeric" maxlength="4" placeholder="2008"></label>
+      </div>
+      <label class="f">Engine size, if you know<input id="eCc" maxlength="12" placeholder="1.8"></label>
+      <datalist id="eCars">{{EN_OPTIONS}}</datalist>
+    </fieldset>
+    <fieldset>
+      <legend><i>2</i>Parts<span class="hint">You can choose more than one</span></legend>
+      <div class="parts-grid" id="eGrid"></div>
+      <label class="f">Other parts or notes<input id="eOther" maxlength="120" placeholder="Front right fender"></label>
+    </fieldset>
+    <fieldset>
+      <legend><i>3</i>How to get it</legend>
+      <div class="chips" id="eShip" role="group" aria-label="How to get it"><button type="button" class="chip" data-v="Pick up at the yard" data-zh="自取" aria-pressed="false">Pick up at the yard</button><button type="button" class="chip" data-v="Delivery in Taiwan" data-zh="寄送" aria-pressed="false">Delivery in Taiwan</button></div>
+      <label class="f en-gap">Your name<input id="eName" maxlength="30"></label>
+    </fieldset>
+    <div class="ask-out">
+      <pre id="eMsg" aria-live="polite">{{WA_TEXT}}</pre>
+      <p class="miss" id="eMiss" hidden></p>
+      <div class="btns"><a class="btn dark" href="{{WA_HELLO}}" id="eSend">Send on WhatsApp</a><button type="button" class="btn" id="eCopy">Copy text</button></div>
+      <p class="note">Have a photo of the old part, or a part number? Send it in the same chat.</p>
+    </div>
+  </form>
+</div></section>
+<script type="application/json" id="enData">{{EN_DATA}}</script>
+<script src="{{V:assets/en.js}}" defer></script>
+
+<section class="band" id="how"><div class="wrap">
+  <div class="sec-head center"><h2>How it works</h2><p class="lead">We take the part off the car after you agree on the price.</p></div>
+  <ol class="route">
+    <li><i>1</i><b>Message us</b><span>Send the car model, the year and the part you need.</span></li>
+    <li><i>2</i><b>Get a price</b><span>We reply within one working day.</span></li>
+    <li><i>3</i><b>Say yes</b><span>You agree on the price, then we remove the part.</span></li>
+    <li><i>4</i><b>See photos</b><span>We send you photos of the part.</span></li>
+    <li><i>5</i><b>Pick up and pay</b><span>Come to the yard. Pay by cash or bank transfer.</span></li>
+  </ol>
+  <p class="note en-note">Delivery in Taiwan: you pay the shipping cost, and we send the part after payment. For big parts like doors and hoods, it is better to pick up.</p>
+</div></section>
+
+<section class="band alt" id="cars"><div class="wrap">
+  <div class="sec-head"><h2>Cars we often have</h2><p class="lead">Tap your car to ask for parts. You can ask about other cars too.</p></div>
+  <div class="model-strip en-cars">{{EN_CARS}}</div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap">
+  <div class="sec-head center"><h2>Find us</h2><p class="lead">Please message us before you come. Cars and machines are moving in the yard, so we will show you around.</p></div>
+  <div class="visit">
+    <div class="tile">
+      <h3>Kaiqun Metal</h3>
+      <p>Car Recycling Yard · 開群金屬行</p>
+      <ul class="icons">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7m0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5"/></svg><span>No. 3-90, Ln. 16, Zhongzheng Rd., Alian Dist., Kaohsiung 822, Taiwan</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Mon–Fri 8:00–17:00<br>Sat 10:00–17:00<br>Sunday closed<small>Taiwan time. Lunch break 12:00–13:00. <bdi data-holiday>On public holidays, message us first.</bdi></small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/></svg><span>WhatsApp, or LINE @375juggy</span></li>
+      </ul>
+      <div class="btns"><a class="btn dark sm" href="{{WA_HELLO}}">WhatsApp</a><a class="btn sm" href="{{LINE}}">LINE</a><a class="btn sm" href="{{MAP}}">Google Maps</a></div>
+    </div>
+    <div class="tile taxi">
+      <small>Show this to the taxi driver</small>
+      <strong lang="zh-Hant-TW">高雄市阿蓮區<br>中正路 16 巷 3-90 號<br>開群金屬行</strong>
+      <span lang="zh-Hant-TW">在電塔下方。請載我到這個地址，謝謝！</span>
+      <span class="en-mean">“Please take me to this address. It is under the power tower. Thank you!”</span>
+    </div>
+  </div>
+</div></section>

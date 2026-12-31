@@ -24,7 +24,7 @@ nav.main a,.on-dark nav.main a{color:#d5deec}.brand b,.on-dark .brand b{color:#f
 nav.main a:hover,.on-dark nav.main a:hover{background:rgba(255,255,255,.12);color:#fff}
 nav.main a[aria-current=page],.on-dark nav.main a[aria-current=page]{background:rgba(255,255,255,.16);color:#fff;box-shadow:var(--edge)}
 
-body .look{color:#e3ebf8}.look:hover{background:rgba(255,255,255,.14)}.look .moon{display:none}.look .sun{display:block}
+body .look{color:#e3ebf8}.look:hover,.lang:hover{background:rgba(255,255,255,.14)}.lang{color:#e3ebf8}.look .moon{display:none}.look .sun{display:block}
 
 /* 按鈕：最重要的那顆是白的，在深色上最清楚；其他是透明玻璃 */
 .btn.dark,.cta,.btn.dark:hover,.cta:hover{background:linear-gradient(180deg,#fff,#d9e5f7);color:#0b1a33;filter:none;box-shadow:inset 0 1px 0 #fff,0 14px 34px -14px rgba(150,190,255,.55)}
@@ -120,7 +120,7 @@ body .car-bag-n{color:var(--mut)}
  .hero{padding-top:40px}
  .hero-car{width:100vw;aspect-ratio:1.31;background-size:122% auto;margin-top:-34px;margin-bottom:-22px;-webkit-mask:linear-gradient(transparent,#000 14%,#000 72%,transparent 98%);mask:linear-gradient(transparent,#000 14%,#000 72%,transparent 98%)}
 }
-@media (min-width:761px){.hero h1 br{display:none}.hero p{max-width:none}}
+@media (min-width:761px){html:not([lang=en]) .hero h1 br{display:none}.hero p{max-width:none}}
 @media (max-width:560px){.chat-box{background:rgba(12,18,32,.97)}}
 
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){

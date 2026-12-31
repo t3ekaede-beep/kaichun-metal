@@ -40,6 +40,27 @@ PARTS = [
     ("seat", "座椅", "要講哪一個位子", ["駕駛座", "副駕駛座", "後座"], "{o}{n}", '<path d="M16 6h10q3 0 3 3l-2 21H14z"/><path d="M12 30h22q4 0 4 4v4H10v-4q0-4 2-4zM16 38v4M32 38v4"/>'),
     ("cluster", "儀表板", "方向盤後面看速度的那塊", [], "{n}", '<rect x="4" y="12" width="40" height="24" rx="8"/><circle cx="16" cy="24" r="6"/><circle cx="32" cy="24" r="6"/><path d="M16 24l3-3M32 24l-2-4"/>'),
 ]
+# 英文頁（en.html）的零件：代號 → 名稱、簡單說明、每個選項整句怎麼講（順序跟 PARTS 的選項一樣）、按鈕上的短字。
+# 只給買零件的外國客人看。用字挑簡單的，很多人英文也不是母語。PARTS 加了新零件，這裡沒加的話英文頁就先不列
+PARTS_EN = {
+    "headlight": ("Headlight", "Front light", ["Left headlight", "Right headlight", "Pair of headlights"], ["Left", "Right", "Pair"]),
+    "taillight": ("Tail light", "Rear light", ["Left tail light", "Right tail light", "Pair of tail lights"], ["Left", "Right", "Pair"]),
+    "mirror": ("Side mirror", "Outside, on the door", ["Left side mirror", "Right side mirror"], ["Left", "Right"]),
+    "door": ("Door", "Which one?", ["Front left door", "Front right door", "Rear left door", "Rear right door"], ["Front left", "Front right", "Rear left", "Rear right"]),
+    "hood": ("Hood", "Also called bonnet", [], []),
+    "bumper": ("Bumper", "Front or rear", ["Front bumper", "Rear bumper"], ["Front", "Rear"]),
+    "radiator": ("Radiator", "Cools the engine", [], []),
+    "ac": ("AC compressor", "For air conditioning", [], []),
+    "alternator": ("Alternator", "Charges the battery", [], []),
+    "starter": ("Starter motor", "Starts the engine", [], []),
+    "ecu": ("ECU", "Engine computer", [], []),
+    "engine": ("Engine", "Complete engine", [], []),
+    "gearbox": ("Gearbox", "Transmission", ["Automatic gearbox", "Manual gearbox"], ["Automatic", "Manual"]),
+    "rim": ("Alloy wheel", "The metal rim", ["1 alloy wheel", "Set of 4 alloy wheels"], ["1 piece", "Set of 4"]),
+    "seat": ("Seat", "Which one?", ["Driver seat", "Front passenger seat", "Rear seat"], ["Driver", "Front passenger", "Rear"]),
+    "cluster": ("Instrument cluster", "Speed meter panel", [], []),
+}
+WA_TEXT = "Hello, I want to buy used car parts. 我想買中古零件。"
 # 名片 Logo（深藍圓角底、金圓、電塔、小貓），頁首和主視覺共用
 LOGO = ('<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1f2e45"/>'
         '<circle cx="256" cy="297" r="162" fill="#b8975a"/>'
@@ -59,6 +80,7 @@ MIN_SHOW = 5          # 一類車少於這個數字，就不列清單，改顯�
 SOURCE_APP = False
 HOME_INV = 4          # 首頁顯示幾台
 HOME_MODELS = 14      # 首頁顯示幾款（電腦版剛好兩排）
+EN_MODELS = 12        # 英文頁顯示幾款
 TYPES = ["房車", "掀背", "休旅", "多人座", "廂型車", "貨車"]
 NO_TYPE = "其他"      # 圖鑑沒填車型的（得利卡這種箱型車、貨車都有的），篩選時放這一格，不然怎麼篩都找不到
 TYPE_EN = {"房車": "Sedan", "掀背": "Hatchback", "休旅": "SUV", "多人座": "MPV", "廂型車": "Van", "貨車": "Truck"}
@@ -121,14 +143,42 @@ def nice_time(iso, en=False):
 
 
 def en_name(m):
-    """英文頁用的車款名：中文名就換成別名（例如 普羅密歐 → PREMIO）。"""
-    name = m["name"]
-    if not name.isascii() and m.get("alias") and m["alias"].isascii():
-        name = m["alias"]
-    if not name.isascii():
+    """英文頁用的車款名：中文名換成英文別名（普羅密歐 → PREMIO）；別名裡的英文是大家認得的車名就放前面（K12 → CIVIC K12）。"""
+    name, alias = m["name"], m.get("alias") or ""
+    inside = re.search(r"（([A-Z0-9 -]+)）", alias)
+    if name.isascii():
+        name = f"{inside.group(1)} {name}" if inside else name
+    elif alias.isascii() and alias:
+        name = alias
+    else:
         return None
-    brand = (m.get("brand") or "").title() if m.get("brand") not in ("BMW", "VW") else m.get("brand")
-    return f"{brand} {name}".strip()
+    brand = m.get("brand") or ""
+    if name.startswith(brand):   # MAZDA3 本來就有廠牌
+        return name
+    return f"{brand if len(brand) <= 3 else brand.title()} {name}".strip()
+
+
+def wa_msg(text):
+    return f"{WHATSAPP}?text={urllib.parse.quote(text)}"
+
+
+def en_data(models):
+    solo = re.compile(r"一對|\d|自排|手排")   # 不跟同一格其他選項一起選的
+    parts = []
+    for i, n, _, o, f, svg in PARTS:
+        en = PARTS_EN.get(i)
+        if not en or not len(o) == len(en[2]) == len(en[3]):
+            continue
+        parts.append({"id": i, "n": en[0], "d": en[1], "full": en[2], "o": en[3], "zn": n, "svg": svg,
+                      "zh": [f.replace("{o}", x).replace("{n}", n) for x in o], "alone": [k for k, x in enumerate(o) if solo.search(x)]})
+    cars = [[en_name(m), "" if m["name"].isascii() else m["name"]] for m in models if en_name(m)]
+    return json.dumps({"wa": WHATSAPP, "hello": WA_TEXT, "parts": parts, "cars": cars}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def en_cars(models):
+    """常有的車：點一下把車款帶到上面的詢價。"""
+    named = [(m, en_name(m)) for m in models if en_name(m) and m.get("photo") and m.get("tier") in TIER]
+    return "".join(f'<a class="mini" href="#parts" data-car="{e(n)}"><div class="ph">{photo(m, n)}</div><b>{e(n)}</b></a>' for m, n in named[:EN_MODELS])
 
 
 # ---------- 卡片 ----------
@@ -288,7 +338,7 @@ LOOK = ("(function(){var l=document.getElementById('kqDark'),m=matchMedia('(pref
         "var o;function get(){try{return localStorage.getItem('kq-look')}catch(e){return o}}"
         "function dark(){var v=get();return v?v==='dark':m.matches}"
         "function apply(){var d=dark();l.media=d?'screen':'not all';t.content=d?'#010612':'#eef3fa';document.documentElement.dataset.look=d?'dark':'light';"
-        "var b=document.getElementById('kqLook');if(b)b.setAttribute('aria-label',d?'換成淺色':'換成深色')}"
+        "var b=document.getElementById('kqLook');if(b)b.setAttribute('aria-label',document.documentElement.lang==='en'?(d?'Light mode':'Dark mode'):d?'換成淺色':'換成深色')}"
         "window.kqLook={apply:apply,flip:function(){var n=dark()?'light':'dark';o=n;try{(n==='dark')===m.matches?localStorage.removeItem('kq-look'):localStorage.setItem('kq-look',n)}catch(e){}apply()}};"
         "apply();if(m.addEventListener)m.addEventListener('change',apply);addEventListener('storage',apply)})()")
 LOOK_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.2 8.2 0 1 0 10.4 10.4z"/>'
@@ -299,7 +349,7 @@ SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true
 
 NAV_ZH = [("index.html", "首頁"), ("ask.html", "線上詢價"), ("inventory.html", "場內車源"), ("models.html", "常收車款"),
           ("guide.html", "客戶須知"), ("about.html", "車場介紹")]
-NAV_EN = [("#stock", "Export stock"), ("#how", "How to buy"), ("#contact", "Contact"), ("../", "中文")]
+NAV_EN = [("#parts", "Parts"), ("#how", "How it works"), ("#cars", "Cars"), ("#visit", "Find us")]   # 英文只有一頁，都是跳到那一段
 
 
 def mark_clicks(text):
@@ -323,14 +373,19 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
     links = "".join(
         f'<a href="{(root + h) if zh else h}"' + (' aria-current="page"' if h == page else "") + f'>{t}</a>'
         for h, t in nav)
-    line_btn = mark_clicks(f'<a class="cta" href="{LINE_ADD}">{"LINE 詢價" if zh else "LINE"}</a>')
-    alt = ""
-    contact = (CONTACT_ZH if zh else CONTACT_EN).replace("{{MAP}}", e(MAP)).replace("{{LINE_ADD}}", LINE_ADD)
+    line_btn = mark_clicks(f'<a class="cta" href="{LINE_ADD}">LINE<span>&nbsp;詢價</span></a>' if zh else f'<a class="cta" href="{e(wa_msg(WA_TEXT))}" aria-label="WhatsApp"><span>WhatsApp</span><i>Chat</i></a>')
+    swap = (f'<a class="lang" href="{root}en.html" hreflang="en" lang="en" aria-label="English">EN</a>' if zh else
+            f'<a class="lang" href="{root}index.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a>')
+    # 首頁和英文頁互相指，Google 才知道給誰看哪一頁
+    alt = "".join(f'\n<link rel="alternate" hreflang="{k}" href="{BASE}{v}">' for k, v in
+                  (("zh-Hant-TW", ""), ("en", "en.html"), ("x-default", ""))) if page in ("index.html", "en.html") else ""
+    contact = CONTACT_ZH.replace("{{MAP}}", e(MAP)).replace("{{LINE_ADD}}", LINE_ADD) if zh else ""   # 英文頁的地址、時間寫在 src/en.html
     foot = (f'<footer class="ft"><div class="wrap"><span>開群金屬行 Kaiqun Metal｜高雄市阿蓮區中正路 16 巷 3-90 號</span>'
             f'<nav aria-label="頁尾">' + "".join(f'<a href="{root}{h}">{t}</a>' for h, t in NAV_ZH) + '</nav>'
             f'<span>價錢以 LINE 報價為準{"｜本站用不使用 cookie 的訪客統計" if GOATCOUNTER or CF_BEACON else ""}</span></div></footer>') if zh else (
-            f'<footer class="ft"><div class="wrap"><span>Kaiqun Metal (開群金屬行), Alian District, Kaohsiung, Taiwan</span>'
-            f'<span>Prices are quoted on LINE</span></div></footer>')
+            f'<footer class="ft"><div class="wrap"><span>Kaiqun Metal 開群金屬行, Alian District, Kaohsiung, Taiwan</span>'
+            f'<nav aria-label="Footer"><a href="{root}index.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文網站</a></nav>'
+            f'<span>We give prices by message{". This site counts visits without cookies" if GOATCOUNTER or CF_BEACON else ""}</span></div></footer>')
     stats = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
              if GOATCOUNTER else "")
     if not stats_on:
@@ -353,11 +408,11 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{"zh_TW" if zh else "en_US"}">
-<meta property="og:site_name" content="開群金屬行">
+<meta property="og:site_name" content="{"開群金屬行" if zh else "Kaiqun Metal"}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}og.png">
+<meta property="og:image" content="{BASE}{"og.png" if zh else "assets/og-en.png"}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -373,7 +428,8 @@ def layout(page, body, title, desc, root, lang="zh", noindex=False, stats_on=Tru
 <header class="hdr"><div class="bar">
 <a class="brand" href="{root}index.html">{LOGO}<b>{"開群金屬行" if zh else "Kaiqun Metal"}<small>{"Kaiqun Metal" if zh else "開群金屬行"}</small></b></a>
 <nav class="main" aria-label="{"主選單" if zh else "Main"}">{links}</nav>
-<button type="button" class="look" id="kqLook" aria-label="換成深色">{LOOK_ICON}</button>
+<button type="button" class="look" id="kqLook" aria-label="{"換成深色" if zh else "Dark mode"}">{LOOK_ICON}</button>
+{swap}
 {line_btn}
 </div></header>
 <main id="main">
@@ -400,20 +456,6 @@ CONTACT_ZH = '''<section class="band contact" id="contact"><div class="wrap sec"
     <div><small>營業時間</small><span class="open-now" data-open hidden></span><span class="nw">週一到週五 8:00–17:00</span><br><span class="nw">週六 10:00–17:00</span><br>中午 12:00–13:00 休息，週日公休<br><bdi data-holiday>國定假日先用 LINE 問</bdi></div>
     <div><small>地址</small><span>高雄市阿蓮區中正路 16 巷 3-90 號</span><br><a href="{{MAP}}">用 Google 地圖導航</a></div>
     <div><small>付款</small><span>現金、轉帳</span><br>不開統一發票，可開收據</div>
-  </div>
-</div></section>'''
-
-CONTACT_EN = '''<section class="band contact" id="contact"><div class="wrap sec">
-  <div>
-    <h2>Contact us on LINE</h2>
-    <p class="lead">Send the model, year, quantity, and whether you want whole cars or engines.</p>
-    <div class="btns" style="margin-top:18px"><a class="btn dark" href="{{LINE_ADD}}">Add us on LINE</a></div>
-  </div>
-  <div class="cgrid">
-    <div><small>LINE ID</small><span>@375juggy</span></div>
-    <div><small>Opening hours (GMT+8)</small><span class="nw">Mon–Fri 8:00–17:00</span><br><span class="nw">Sat 10:00–17:00</span><br>Lunch break 12:00–13:00, closed Sunday</div>
-    <div><small>Address</small><span>No. 3-90, Ln. 16, Zhongzheng Rd., Alian Dist., Kaohsiung City 822, Taiwan</span><br><a href="{{MAP}}">Open in Google Maps</a></div>
-    <div><small>Yard</small><span>Alian, Kaohsiung</span><br>Visits by appointment</div>
   </div>
 </div></section>'''
 
@@ -497,6 +539,13 @@ def main():
         body = fill(read("src/" + src), extra)
         write(out, layout(out, body, title, desc, ""))
 
+    # 英文頁（2026-12-31）：只有一頁，給買零件的外國客人；報廢車、文件、法規不翻
+    write("en.html", layout("en.html", fill(read("src/en.html"), {
+        "{{WA_HELLO}}": e(wa_msg(WA_TEXT)), "{{WA_TEXT}}": e(WA_TEXT), "{{EN_DATA}}": en_data(models), "{{EN_CARS}}": en_cars(models),
+        "{{EN_OPTIONS}}": "".join(f'<option value="{e(en_name(m))}">' for m in models if en_name(m))}),
+        "Used Car Parts in Kaohsiung, Taiwan | Kaiqun Metal",
+        "Used car parts from a car recycling yard in Alian, Kaohsiung, Taiwan. Send us your car model, year and the part you need on WhatsApp.", "", lang="en"))
+
     # line.html 不放流量統計：網址 # 後面是客人寫的訊息（稱呼、車牌），不讓別的程式讀到
     # 不給 Google 收的兩頁：電腦掃條碼後手機開的那一頁、網址打錯時看到的（GitHub Pages 固定讀 404.html，連結要從根目錄寫）
     write("line.html", layout("line.html", fill(read("src/line.html"), {}), "用 LINE 傳｜開群金屬行", "把電腦上寫好的訊息用 LINE 傳給開群金屬行。", "", noindex=True, stats_on=False))
@@ -513,7 +562,7 @@ def main():
         write(f"models/{slug}.html", layout(f"models/{slug}.html", body,
               f"{m['name']} 中古零件、報廢車收購｜高雄阿蓮 開群金屬行",
               f"{brand} {m['name']}" + (f"（{m['cc']}）" if m.get("cc") else "") + " 中古零件、報廢車收購。高雄阿蓮汽車回收場，LINE @375juggy 詢價，零件接單才拆。", "../"))
-    urls = ["", "ask.html", "inventory.html", "models.html", "guide.html", "about.html"] + [f"models/{slug_of[m['name']]}.html" for m in models]
+    urls = ["", "ask.html", "inventory.html", "models.html", "guide.html", "about.html", "en.html"] + [f"models/{slug_of[m['name']]}.html" for m in models]
     day = (inv.get("updated") or "")[:10]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{day}</lastmod></url>" for u in urls) + "</urlset>\n")

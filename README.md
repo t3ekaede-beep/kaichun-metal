@@ -24,6 +24,7 @@
 | 常收車款 | `models.html` | `src/models.html`＋`data/models.json` |
 | 客戶須知 | `guide.html` | `src/guide.html` |
 | 車場介紹 | `about.html` | `src/about.html` |
+| 英文頁 | `en.html` | `src/en.html`＋`data/models.json` |
 
 根目錄的 `.html` 都是產生出來的，**不要直接改**。改文字就改 `src/`，再跑 `python scripts/build.py`。
 
@@ -67,3 +68,11 @@
 - 場內車源：可以打字找（車款、年份、品牌中文、叫法），每台多「挑零件」，帶車款、年份、場內編號到線上詢價。圖鑑沒填車型的車放「其他」。
 - `404.html`：網址打錯時看到的頁面，連結從根目錄寫。`line.html`、`404.html` 都不給 Google 收。
 - `site.css`、`site.js`、`qr.js`、`car.js`、`car.css` 的網址會自動帶版本號，改了客人馬上看到新的。
+
+## 2026-12-31 英文頁 `en.html`
+
+- 只有一頁，給買零件的外國客人：賣什麼零件、怎麼詢價（WhatsApp）、常有的車、營業時間、中英並排的地址。報廢車、文件、法規不翻，也不寫整車或引擎外銷。
+- 中文頁右上角「EN」、英文頁右上角「中文」互相切換（`scripts/build.py` 的 `layout`）。
+- 選零件：`assets/en.js`。零件的英文在 `scripts/build.py` 的 `PARTS_EN`，`PARTS` 加新零件時要一起加，沒加的話英文頁不會列。組好的 WhatsApp 訊息中英並排，同事看中文就知道要什麼。
+- **改營業時間、地址、付款、寄送的說法時，`src/en.html` 也要改。** 國定假日有開的那天寫在 `assets/site.js` 的 `OPEN_DAYS`，第三格是英文。
+- 線上客服只會中文，英文頁不放。分享連結的圖是 `assets/og-en.png`。
