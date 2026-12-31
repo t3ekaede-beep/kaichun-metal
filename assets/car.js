@@ -8,6 +8,7 @@
      回傳 { set(picks) 外面的清單改了，車上跟著改；refresh() 訊息改了，換掉 LINE 連結 }
      car / year 車款、年份輸入框，給了就兩邊一起改 */
 function carStage(root, opt) {
+  const EN = document.documentElement.lang === 'en', T = window.kqT;   // 英文版：畫面上換成英文，對零件還是照中文代號
   const VIEWS = [
     // 看得到的範圍：中心 x、中心 y、要露出來的寬、高（占整張圖的比例）
     { k: 'front', n: '車頭', c: [.482, .505], s: [.9, .84] },
@@ -28,10 +29,11 @@ function carStage(root, opt) {
   const pop = t => soft(1 - (1 - t) ** 1.7);             // 跳出來：慢起、滑一段、輕輕停
   const calm = t => .5 - Math.cos(Math.PI * t) / 2;
   const info = id => opt.parts.find(p => p.id === id);
-  const label = (id, o) => id === 'seat' ? (o === '後座' ? '後座椅' : o || '座椅') : /^(左|右|前|後)/.test(o || '') ? o + info(id).n : info(id).n;
+  const nameOf = q => (EN ? q.e.n : q.n), optOf = (q, o) => (EN ? q.e.o[o] : o);
+  const label = (id, o) => EN ? info(id).e.full[o] || info(id).e.n : id === 'seat' ? (o === '後座' ? '後座椅' : o || '座椅') : /^(左|右|前|後)/.test(o || '') ? o + info(id).n : info(id).n;
 
   // 畫面
-  const tabs = el('div', 'car-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '看哪裡');
+  const tabs = el('div', 'car-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', T('看哪裡'));
   const stage = el('div', 'car-stage');
   const world = el('div', 'car-world'), film = el('canvas', 'car-film'), halo = el('img', 'car-halo'), dots = el('div', 'car-dots');
   let base = el('img', 'car-base'), spare = el('img', 'car-base');
@@ -39,7 +41,7 @@ function carStage(root, opt) {
   // 零件的圖準備兩份輪流用：換零件時先把下一個放好，才不會在動畫中間卡一下
   const kit = () => { const k = { hole: el('img', 'car-hole'), hero: el('div', 'car-hero'), glow: el('img', 'car-glow'), piece: el('img', 'car-piece') }; k.hero.append(k.glow, k.piece); return k; };
   let now = kit(), next = kit();
-  const tip = el('div', 'car-tip'), hint = el('p', 'car-hint', '點車上的零件');
+  const tip = el('div', 'car-tip'), hint = el('p', 'car-hint', T('點車上的零件'));
   const panel = el('div', 'car-panel'), inner = el('div', 'car-panel-in');
   const list = el('div', 'car-list'), bag = el('div', 'car-bag');
   for (const i of [base, spare, halo, now.hole, now.glow, now.piece, next.hole, next.glow, next.piece]) { i.alt = ''; i.draggable = false; }
@@ -49,8 +51,8 @@ function carStage(root, opt) {
   stage.append(world, dim, pool, now.hero, next.hero, tip, hint); panel.append(inner);
   const box = el('div', 'car-box'); box.append(tabs, stage, panel);
   root.classList.add('car3d'); root.append(box, list, bag);
-  list.setAttribute('role', 'group'); list.setAttribute('aria-label', '這個角度看得到的零件');
-  panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', '零件選項'); panel.inert = true;
+  list.setAttribute('role', 'group'); list.setAttribute('aria-label', T('這個角度看得到的零件'));
+  panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', T('零件選項')); panel.inert = true;
 
   // 圖檔：同一張只抓一次
   const cache = new Map(), here = new Set();   // here：已經抓好的
@@ -187,7 +189,7 @@ function carStage(root, opt) {
     lay(halo, q); halo.src = opt.base + q.k + '.g.webp'; halo.classList.add('on');
     if (![q.k, q.k + '.h', q.k + '.g'].every(n => here.has(n))) hush([]);
     try { await files(q); }
-    catch (_) { stage.classList.remove('wait'); halo.classList.remove('on'); busy = false; hint.textContent = '圖片沒載到，麻煩再點一次'; warm(); return; }
+    catch (_) { stage.classList.remove('wait'); halo.classList.remove('on'); busy = false; hint.textContent = T('圖片沒載到，麻煩再點一次'); warm(); return; }
     stage.classList.remove('wait');
     await dressPart(q); p = 0; wear(q);
     let pick = picks.find(x => x.k === keyOf(q)); fresh = !pick;
@@ -247,17 +249,20 @@ function carStage(root, opt) {
     return l;
   };
   let go = null;
-  const send = () => { for (const a of root.querySelectorAll('.car-go')) a.href = opt.href(chosen()); };
+  // 送出的按鈕：中文版一顆 LINE，英文版再多一顆 WhatsApp（opt.wa）
+  const goBtn = (text, hit) => { const a = el('a', 'car-go', text); a.target = '_blank'; a.rel = 'noopener'; a.dataset.hit = hit; return a; };
+  const lineGo = () => goBtn(T('用 LINE 傳'), 'line-ask-parts'), waGo = () => (opt.wa ? [goBtn('WhatsApp', 'whatsapp')] : []);
+  const send = () => { for (const a of root.querySelectorAll('.car-go')) a.href = (a.dataset.hit === 'whatsapp' ? opt.wa : opt.href)(chosen()); };
   // 同一樣只留一個（例：點左大燈改成右，又另外點了右大燈）
   const chosen = () => picks.filter((x, i) => picks.findIndex(y => y.id === x.id && y.o === x.o) === i).map(({ id, o }) => ({ id, o }));
   function fill(pick) {
-    const q = info(pick.id), h = el('h3', '', q.n); h.tabIndex = -1;
-    const x = el('button', 'car-x'); x.type = 'button'; x.setAttribute('aria-label', '關掉'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const q = info(pick.id), h = el('h3', '', nameOf(q)); h.tabIndex = -1;
+    const x = el('button', 'car-x'); x.type = 'button'; x.setAttribute('aria-label', T('關掉')); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     x.addEventListener('click', () => close(false));
-    inner.replaceChildren(x, h, el('p', 'car-d', q.d));
+    inner.replaceChildren(x, h, el('p', 'car-d', EN ? q.e.d : q.d));
     if (q.o.length) {
-      const g = el('div', 'car-opts'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', '要哪一個');
-      for (const o of q.o) g.append(chip(o, pick.o === o, e => {
+      const g = el('div', 'car-opts'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', T('要哪一個'));
+      for (const o of q.o) g.append(chip(optOf(q, o), pick.o === o, e => {
         pick.o = pick.o === o ? '' : o;
         for (const c of g.children) c.setAttribute('aria-pressed', String(c === e.currentTarget && !!pick.o));
         const n = pick.o && findPart(pick.id, pick.o);
@@ -267,29 +272,29 @@ function carStage(root, opt) {
         }
         changed();
       }));
-      if (!q.d.startsWith('要講')) inner.append(el('p', 'car-l', '要哪一個'));
+      if (!q.d.startsWith('要講')) inner.append(el('p', 'car-l', T('要哪一個')));
       inner.append(g);
     }
     const row = el('div', 'car-row');
-    row.append(twin(opt.car, '你的車', '例 ALTIS、喜美', { id: 'kCar' }), twin(opt.year, '年份', '例 2008', { id: 'kYear', inputMode: 'numeric', maxLength: 4 }));
-    go = el('a', 'car-go', '用 LINE 傳'); go.target = '_blank'; go.rel = 'noopener'; go.dataset.hit = 'line-ask-parts';
-    const more = el('button', 'car-more', '再選一個零件'); more.type = 'button'; more.addEventListener('click', () => close(true));
-    const btns = el('div', 'car-btns'); btns.append(go, more);
-    inner.append(row, btns, el('p', 'car-note', '會打開 LINE，訊息已經幫你寫好。'));
+    row.append(twin(opt.car, T('你的車'), T('例 ALTIS、喜美'), { id: 'kCar' }), twin(opt.year, T('年份'), T('例 2008'), { id: 'kYear', inputMode: 'numeric', maxLength: 4 }));
+    go = lineGo();
+    const more = el('button', 'car-more', T('再選一個零件')); more.type = 'button'; more.addEventListener('click', () => close(true));
+    const btns = el('div', 'car-btns'); btns.append(go, ...waGo(), more);
+    inner.append(row, btns, el('p', 'car-note', T('會打開 LINE，訊息已經幫你寫好。')));
   }
   function changed() {
     // 下面那排：選了哪些
     bag.replaceChildren();
     bag.classList.toggle('on', picks.length > 0);
     if (picks.length) {
-      bag.append(el('span', 'car-bag-n', `選了 ${picks.length} 樣`));
+      bag.append(el('span', 'car-bag-n', T('選了 {n} 樣', { n: picks.length })));
       for (const x of picks) {
-        const t = label(x.id, x.o) + (/^(左|右|前|後|駕|副)/.test(x.o || '') || !x.o ? '' : ' ' + x.o);
-        const c = el('button', 'car-picked', t); c.type = 'button'; c.setAttribute('aria-label', '拿掉 ' + t);
+        const t = label(x.id, x.o) + (EN || /^(左|右|前|後|駕|副)/.test(x.o || '') || !x.o ? '' : ' ' + x.o);
+        const c = el('button', 'car-picked', t); c.type = 'button'; c.setAttribute('aria-label', T('拿掉 {p}', { p: t }));
         c.addEventListener('click', () => { picks.splice(picks.indexOf(x), 1); changed(); });
         bag.append(c);
       }
-      const a = el('a', 'car-go', '用 LINE 傳'); a.target = '_blank'; a.rel = 'noopener'; a.dataset.hit = 'line-ask-parts'; bag.append(a);
+      bag.append(lineGo(), ...waGo());
     }
     opt.onChange && opt.onChange(chosen()); mark(); send();
   }
@@ -348,7 +353,7 @@ function carStage(root, opt) {
     stage.classList.add('moving');
     const A = a || fit, end = () => { if (!b) return fitOf(v); const f = fit; fit = fitOf(v); const c = b(); fit = f; return c; };
     stage.classList.add('wait'); hush(here.has(v.k) ? legsTo(v).map(l => l[0] + '.b') : []);
-    const slow = setTimeout(() => { hint.textContent = '圖片載入中'; hint.classList.remove('off'); }, 700);
+    const slow = setTimeout(() => { hint.textContent = T('圖片載入中'); hint.classList.remove('off'); }, 700);
     await wait(load(v.k), 15000).catch(() => {}); clearTimeout(slow); hint.classList.add('off');
     spare.src = opt.base + v.k + '.webp'; show(spare, .004); await spare.decode().catch(() => {});
     if (!still.matches) {
@@ -412,7 +417,7 @@ function carStage(root, opt) {
   }
 
   for (const v of VIEWS) {
-    const b = chip(v.n, v === view, () => go2(v)); b.className = 'car-tab'; b.dataset.k = v.k;
+    const b = chip(T(v.n), v === view, () => go2(v)); b.className = 'car-tab'; b.dataset.k = v.k;
     b.addEventListener('pointerenter', () => { if (data && v !== view && !busy) load(v.k).then(() => reels(v)).catch(() => {}); });
     tabs.append(b);
   }

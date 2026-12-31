@@ -1,79 +1,155 @@
-// 英文頁（en.html）的詢價：點零件、填車款 → 寫好一段 WhatsApp 訊息。
-// 訊息中英並排：客人看得懂自己寫了什麼，同事看中文就知道要哪個零件。零件名稱在 scripts/build.py 的 PARTS、PARTS_EN。
-{
-  const D = JSON.parse(document.getElementById('enData').textContent), $ = id => document.getElementById(id);
-  const norm = v => String(v || '').normalize('NFKC').toUpperCase().replace(/[\s\-_.]/g, '');
-  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
-  const chip = (v, i) => { const c = el('button', 'chip', v); c.type = 'button'; c.dataset.i = i; c.setAttribute('aria-pressed', 'false'); return c; };
-  const press = (b, on) => b.setAttribute('aria-pressed', String(on)), on = b => b.getAttribute('aria-pressed') === 'true';
-
-  // 選了哪些：零件代號 → 選項（第幾個），沒有選項的是空的
-  const sel = new Map(), grid = $('eGrid');
-  for (const p of D.parts) {
-    const card = el('div', 'part'), b = el('button', 'part-btn');
-    b.type = 'button'; press(b, false);
-    b.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + p.svg + '</svg>';
-    b.append(el('b', '', p.n), el('small', '', p.d)); card.append(b);
-    let more = null, opts = [];
-    if (p.o.length) {
-      const box = el('div', 'chips part-opts'); more = el('div', 'part-more'); more.inert = true;
-      opts = p.o.map(chip); box.append(...opts); more.append(box); card.append(more);
-      box.addEventListener('click', e => {
-        const c = e.target.closest('.chip'); if (!c) return;
-        const i = Number(c.dataset.i), had = sel.get(p.id), alone = k => p.alone.includes(k);   // 一對、自排手排這幾種，不跟同一格的其他選項一起選
-        if (had.has(i)) had.delete(i);
-        else { for (const k of [...had]) if (alone(i) || alone(k)) had.delete(k); had.add(i); }
-        paint();
-      });
-    }
-    const paint = () => {
-      const mine = sel.get(p.id);
-      card.classList.toggle('on', !!mine); press(b, !!mine); if (more) more.inert = !mine;
-      opts.forEach((c, i) => press(c, !!mine && mine.has(i))); draw();
-    };
-    b.addEventListener('click', () => { sel.has(p.id) ? sel.delete(p.id) : sel.set(p.id, new Set()); paint(); });
-    grid.append(card);
-  }
-
-  // 自取、寄送：再按一次取消
-  $('eShip').addEventListener('click', e => {
-    const c = e.target.closest('.chip'); if (!c) return;
-    const was = on(c); for (const x of $('eShip').children) press(x, false); press(c, !was); draw();
-  });
-
-  function draw() {
-    const v = id => $(id).value.trim(), car = v('eCar');
-    // 台灣叫中文名的車，後面補上中文，同事才對得到（DELICA → 得利卡）
-    const known = D.cars.find(c => norm(c[0]) === norm(car) || norm(c[0].split(' ').slice(1).join(' ')) === norm(car));
-    const items = D.parts.filter(p => sel.has(p.id)).flatMap(p => {
-      const pick = [...sel.get(p.id)].sort((a, b) => a - b);
-      return pick.length ? pick.map(i => [p.full[i], p.zh[i]]) : [[p.n, p.zn]];
-    }).map(([en, zh]) => en + ' ' + zh);
-    const ship = [...$('eShip').children].find(on);
-    const lines = [D.hello,
-      'Car 車款: ' + [car && known && known[1] ? car + '（' + known[1] + '）' : car, v('eYear')].filter(Boolean).join(' '),
-      v('eCc') && 'Engine size 排氣量: ' + v('eCc'),
-      'Parts 零件: ' + items.join(', '),
-      v('eOther') && 'Other 其他: ' + v('eOther'),
-      ship && 'Pickup or delivery 取貨: ' + ship.dataset.v + ' ' + ship.dataset.zh,
-      v('eName') && 'Name 稱呼: ' + v('eName')].filter(Boolean);
-    const text = lines.join('\n');
-    $('eMsg').textContent = text; $('eSend').href = D.wa + '?text=' + encodeURIComponent(text);
-    // 填了一半才提醒少什麼，不擋著不讓傳
-    const need = [['the car model', car], ['the year', v('eYear')], ['the part', items.length || v('eOther')]], no = need.filter(x => !x[1]).map(x => x[0]);
-    $('eMiss').hidden = !no.length || no.length === need.length;
-    $('eMiss').textContent = 'Please add ' + no.join(' and ') + '. It helps us reply faster.';
-  }
-  for (const id of ['eCar', 'eYear', 'eCc', 'eOther', 'eName']) $(id).addEventListener('input', draw);
-
-  // 點下面的車款：帶進「你的車」，回到上面接著選
-  for (const a of document.querySelectorAll('[data-car]')) a.addEventListener('click', () => { $('eCar').value = a.dataset.car; draw(); });
-
-  $('eCopy').addEventListener('click', async () => {
-    const b = $('eCopy');
-    try { await navigator.clipboard.writeText($('eMsg').textContent); b.textContent = 'Copied'; }
-    catch (_) { const r = document.createRange(), s = getSelection(); r.selectNodeContents($('eMsg')); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, now copy'; }
-    setTimeout(() => { b.textContent = 'Copy text'; }, 2200);
-  });
-  draw();
-}
+// 英文版（en/）的按鈕、訊息、3D 車、線上客服的字：左邊中文原句、右邊英文。網頁裡的句子在 src/en.json。
+// 中文改了，左邊要跟著改；沒跟上的話產生網頁時會停下來（scripts/lang.py）。{ } 是會換的字，[[ ]] 是要並排的中文。
+window.KQ_EN = {
+ "已複製，貼到 LINE 就可以": "Copied. Paste it in LINE or WhatsApp.",
+ "已選取，請按複製": "Selected. Now tap copy.",
+ "沒有 {y} 年的，同款有 {n} 台": "None from {y}. Other years of this model: {n}",
+ "{n} 筆": "Results: {n}",
+ "1/1 元旦照常營業": "Open on 1 January",
+ "{d}，其他國定假日先用 LINE 問": "{d}. On other public holidays, please message us first.",
+ "週日": "Sunday",
+ "週一": "Monday",
+ "週二": "Tuesday",
+ "週三": "Wednesday",
+ "週四": "Thursday",
+ "週五": "Friday",
+ "週六": "Saturday",
+ "明天": "tomorrow",
+ "遇到國定假日，來之前先用 LINE 問": "Public holiday next. Please message us first.",
+ "{d} {t} 開": "Opens {d} {t}",
+ "週日公休・": "Closed on Sunday · ",
+ "今天是國定假日・來之前先用 LINE 問": "Public holiday today · Please message us first",
+ "還沒開・今天 {t} 開": "Closed now · Opens today {t}",
+ "營業中・12:00 午休": "Open now · Lunch break at 12:00",
+ "午休中・13:00 開": "Lunch break · Opens at 13:00",
+ "營業中・17:00 休息": "Open now · Closes at 17:00",
+ "休息中・": "Closed now · ",
+ "複製好了": "Copied",
+ "請長按上面的文字複製": "Press and hold the text to copy",
+ "複製文字": "Copy text",
+ "還沒填{x}，補上報價比較快。": "Still missing: {x}. Adding it helps us reply faster.",
+ "選了：": "Selected: ",
+ "還沒選，點上面的車就可以。": "Nothing selected yet. Tap the car above.",
+ "【詢價】": "Parts inquiry",
+ "【報廢車估價】": "Scrap car quote",
+ "車款＋排氣量＋年份": "Car, engine size, year",
+ "數量": "Quantity",
+ "要什麼零件": "Parts",
+ "零件編號或照片": "Part number or photo",
+ "有的話一起傳": "send it too, if you have one",
+ "自取或寄送": "Pickup or delivery",
+ "怎麼稱呼": "Your name",
+ "場內編號": "Yard number",
+ "問的是場內 {r} 這台": "You are asking about car {r} in our yard",
+ "車款": "Car model",
+ "年份": "Year",
+ "怎麼拿": "How to get it",
+ "能不能發動": "Does it start?",
+ "怎麼過來": "How will it get here?",
+ "誰來辦": "Who will handle it?",
+ "照片": "Photos",
+ "車子在哪裡": "Where is the car?",
+ "車頭、車尾、側面、儀表板各一張（接著傳）": "front, rear, side and dashboard, one each (I will send them next)",
+ "可以": "Yes",
+ "不行": "No",
+ "不確定": "Not sure",
+ "自己開過來": "I will drive it there",
+ "要拖車": "It needs towing",
+ "車主本人": "The owner",
+ "家人或別人代辦": "Family or someone else",
+ "公司車": "Company car",
+ "家人（車主過世）": "Family (the owner has passed away)",
+ "自取": "Pick up at the yard",
+ "寄送": "Delivery in Taiwan",
+ "車牌兩面": "Both license plates ([[車牌]])",
+ "行照": "Vehicle registration ([[行照]])",
+ "車主身分證": "Owner's Taiwan ID card or ARC ([[國民身分證或居留證]])",
+ "車主印章": "Owner's name seal ([[印章]])",
+ "代辦人身分證": "ID of the person who comes for the owner ([[代辦人身分證]])",
+ "委託書": "Letter of authorization ([[委託書]])",
+ "公司登記證明": "Company registration certificate ([[公司登記證明]])",
+ "公司大小章": "Company seals, large and small ([[公司大小章]])",
+ "繼承人的身分證（要能證明跟車主的關係）": "ID of the heir, showing the relationship to the owner ([[繼承人身分證]])",
+ "繼承人的印章": "Name seal of the heir ([[繼承人印章]])",
+ "警察局的報案證明（車牌不見了先去報案）": "Police report ([[報案證明]]). Plates lost? Please report it to the police first",
+ "先繳清公路養管費（以前的燃料費）和交通罰單，才辦得了報廢": "Pay the highway fee ([[公路養管費]], the old fuel fee) and traffic fines first. Then the car can be scrapped",
+ "車主過世了，由家人來辦報廢。我先拍文件，請幫我看還缺什麼。": "The owner has passed away and the family will scrap the car. I will send photos of the documents. Please tell me what is missing.",
+ "都準備好了。來之前先用 LINE 約時間。": "All ready. Please message us to set a time before you come.",
+ "準備好 {n} / {all} 樣。少一樣就要等補件，車子也要多放好幾天。": "{n} of {all} ready. If one is missing, the paperwork has to wait and it takes a few more days.",
+ "委託別人來辦，再加代辦人身分證。過世一年內要辦，超過一年車牌會被註銷。": "If someone else comes for you, also bring that person's ID. Please do this within one year of the death. After one year the plates are cancelled.",
+ "車牌和引擎號碼末 4 碼都要填。": "Please fill in the plate and the last 4 characters of the engine number.",
+ "查詢中…": "Checking…",
+ "查詢": "Check",
+ "現在查不到，請直接用 LINE 問我們。": "We cannot check right now. Please message us.",
+ "我想問報廢進度：車牌 {p}": "I want to ask about my scrap car. Plate: {p}",
+ "有問題用 LINE 問": "Questions? Ask on LINE",
+ "用 LINE 問這台": "Ask on LINE",
+ "查不到這台車，請用 LINE 問我們。": "We cannot find this car. Please message us.",
+ "完成": "Done",
+ "還沒到這一步": "Not yet",
+ "車籍：": "Registration: ",
+ "車子收到了": "Car received",
+ "回收開單（環境部系統）": "Recycling record opened (Ministry of Environment system)",
+ "整台車出口": "Whole car exported",
+ "拆解回收完成": "Dismantled and recycled",
+ "已報廢": "scrapped ([[已報廢]])",
+ "已繳銷": "plates handed in and cancelled ([[已繳銷]])",
+ "已註銷": "cancelled ([[已註銷]])",
+ "已繳回牌照": "plates handed in ([[已繳回牌照]])",
+ "查不到這台車。車牌和引擎號碼末 4 碼再確認一次，或直接用 LINE 問我們。": "We cannot find this car. Please check the plate and the last 4 characters of the engine number again, or message us.",
+ "查太多次了，等一個小時再試，或直接用 LINE 問我們。": "Too many tries. Please wait one hour, or message us.",
+ "買零件：看圖挑零件": "Buy parts: choose by picture",
+ "報廢車估價": "Scrap car quote",
+ "要帶的文件清單": "Documents to bring",
+ "查報廢進度": "Check progress",
+ "場內車源": "Cars in the yard",
+ "常收車款": "Common models",
+ "客戶須知": "Customer guide",
+ "車場介紹、怎麼來": "About us and how to get here",
+ "你好，我是開群的線上客服。可以問我怎麼買零件、報廢要帶什麼、營業時間，或場內有沒有某款車。價錢要看車況，會幫你整理好用 LINE 傳給我們報價。": "Hello, I am the online assistant of Kaiqun Metal. Ask me how to buy parts, what to bring to scrap a car, our opening hours, or if we have a certain model in the yard. Prices depend on the car, so I will help you write a message and our staff will reply with a price.",
+ "報廢車要帶什麼文件？": "What do I bring to scrap my car?",
+ "怎麼買零件？": "How do I buy a part?",
+ "場內有 ALTIS 嗎？": "Do you have an ALTIS?",
+ "可以到府拖車嗎？": "Can you tow my car?",
+ "打開線上客服": "Open chat",
+ "線上客服": "Chat",
+ "AI 自動回覆・價錢由專人在 LINE 報": "AI replies · Our staff give prices on LINE or WhatsApp",
+ "關掉": "Close",
+ "想問什麼？": "Your question",
+ "輸入問題": "Type your question",
+ "送出": "Send",
+ "請不要打身分證字號、電話。回答僅供參考，以 LINE 回覆為準。": "Please do not type ID or phone numbers. Answers are for reference. Our staff's reply is final.",
+ "用 LINE 傳這段": "Send on LINE",
+ "現在連不上，直接用 LINE @375juggy 問我們最快。": "We cannot connect right now. Please message us on LINE @375juggy or WhatsApp.",
+ "加 LINE 好友": "Add us on LINE",
+ "用手機掃一下，就能傳": "Scan with your phone to send",
+ "電腦版 LINE 有加我們的話，複製文字貼到 @375juggy 也可以。": "If you added us in LINE on this computer, you can also copy the text and paste it to @375juggy.",
+ "這台就是手機，直接打開 LINE": "I am on a phone. Open LINE now",
+ "打開手機相機對著條碼，這段訊息就會帶到手機上。": "Point your phone camera at the code. The message will open on your phone.",
+ "把這段傳到我們的 LINE": "Send this to our LINE",
+ "複製文字，貼到 LINE @375juggy 就可以。": "Copy the text and paste it to LINE @375juggy.",
+ "訊息也複製好了。LINE 裡的字如果不對，清掉後貼上就可以。": "The message is copied too. If the text in LINE looks wrong, clear it and paste.",
+ "車頭": "Front",
+ "右邊": "Right side",
+ "車尾": "Rear",
+ "引擎室": "Engine bay",
+ "車內": "Inside",
+ "看哪裡": "Choose a view",
+ "點車上的零件": "Tap a part on the car",
+ "這個角度看得到的零件": "Parts you can see from here",
+ "零件選項": "Part options",
+ "圖片沒載到，麻煩再點一次": "The picture did not load. Please tap again.",
+ "用 LINE 傳": "Send on LINE",
+ "要哪一個": "Which one?",
+ "你的車": "Your car",
+ "例 ALTIS、喜美": "Toyota ALTIS",
+ "例 2008": "2008",
+ "再選一個零件": "Choose another part",
+ "會打開 LINE，訊息已經幫你寫好。": "The message is already written for you.",
+ "選了 {n} 樣": "Selected: {n}",
+ "拿掉 {p}": "Remove {p}",
+ "圖片載入中": "Loading",
+ "從頭再看一次": "Watch again",
+ "播放": "Play",
+ "暫停": "Pause"
+};

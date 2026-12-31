@@ -39,7 +39,7 @@
     const face = () => {
       const s = v.ended ? 'again' : v.paused && !hold ? 'play' : 'pause';
       ctl.dataset.s = s;
-      ctl.setAttribute('aria-label', { again: '從頭再看一次', play: '播放', pause: '暫停' }[s]);
+      ctl.setAttribute('aria-label', kqT({ again: '從頭再看一次', play: '播放', pause: '暫停' }[s]));
     };
     const play = () => {
       if (failed) return;
