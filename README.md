@@ -24,7 +24,8 @@
 | 常收車款 | `models.html` | `src/models.html`＋`data/models.json` |
 | 客戶須知 | `guide.html` | `src/guide.html` |
 | 車場介紹 | `about.html` | `src/about.html` |
-| 英文頁 | `en.html` | `src/en.html`＋`data/models.json` |
+| 英文版（每一頁） | `en/` 整個資料夾，跟中文同一批模板產生 | `src/en.json`（網頁文字）＋`assets/en.js`（按鈕、訊息、3D 車的字） |
+| 舊的英文頁 | `en.html` | 只剩轉址，轉到 `en/index.html` |
 
 根目錄的 `.html` 都是產生出來的，**不要直接改**。改文字就改 `src/`，再跑 `python scripts/build.py`。
 
@@ -69,10 +70,13 @@
 - `404.html`：網址打錯時看到的頁面，連結從根目錄寫。`line.html`、`404.html` 都不給 Google 收。
 - `site.css`、`site.js`、`qr.js`、`car.js`、`car.css` 的網址會自動帶版本號，改了客人馬上看到新的。
 
-## 2026-12-31 英文頁 `en.html`
+## 2026-12-31 每一頁都能切換英文
 
-- 只有一頁，給買零件的外國客人：賣什麼零件、怎麼詢價（WhatsApp）、常有的車、營業時間、中英並排的地址。報廢車、文件、法規不翻，也不寫整車或引擎外銷。
-- 中文頁右上角「EN」、英文頁右上角「中文」互相切換（`scripts/build.py` 的 `layout`）。
-- 選零件：`assets/en.js`。零件的英文在 `scripts/build.py` 的 `PARTS_EN`，`PARTS` 加新零件時要一起加，沒加的話英文頁不會列。組好的 WhatsApp 訊息中英並排，同事看中文就知道要什麼。
-- **改營業時間、地址、付款、寄送的說法時，`src/en.html` 也要改。** 國定假日有開的那天寫在 `assets/site.js` 的 `OPEN_DAYS`，第三格是英文。
-- 線上客服只會中文，英文頁不放。分享連結的圖是 `assets/og-en.png`。
+- 右上角「EN／中文」在同一頁切換，位置、填到一半的資料都留著。選過的語言記在瀏覽器（localStorage `kq-lang`），換頁也是同一種。
+- 對象是**住在台灣的外國人**（Tommie 12/31）。零件不寄國外。所有規定跟中文頁一樣，沒有多答應什麼。
+- 中文還是只寫在 `src/*.html`、`scripts/build.py`、`assets/*.js`。英文是對照表：左邊中文、右邊英文，放在 `src/en.json` 和 `assets/en.js`。
+- **改了中文、英文沒跟上，`build.py` 會停下來列出缺哪幾句**，網站先維持舊的那一版。補上英文再跑一次就好。每天自動更新的車款資料不會因此停住。
+- 英文裡的 `[[中文]]` 會把中文一起秀出來，用在文件名稱（行照、印章），客人可以拿給別人看。`data-only="zh"`、`data-only="en"` 的段落只出現在那一種語言。
+- 英文頁送出的 LINE、WhatsApp 訊息中英並排，同事看中文就知道要什麼。
+- 外國車主帶居留證：照公路局「車輛報廢」的說明（https://www.thb.gov.tw/cp.aspx?n=168 和英文問答 News_Toggle.aspx?n=872&sms=13071）。
+- 舊網址 `/en`、`/en#parts` 還能用，會轉到新的頁面。

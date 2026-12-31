@@ -43,15 +43,25 @@ html[data-look] .look{display:grid}
 .lang{flex:none;display:grid;place-items:center;min-width:44px;height:44px;margin:0 -6px 0 -8px;padding:0 8px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.02em;text-decoration:none;color:#2c3441;transition:background .25s,color .35s}
 .lang:hover{background:rgba(255,255,255,.55)}.on-dark .lang{color:#e8eef8}.on-dark .lang:hover{background:rgba(255,255,255,.16)}
 @media (max-width:760px){.lang{margin:0 -4px 0 -10px}}
-.cta i{display:none;font-style:normal}
-@media (max-width:420px){.cta span{display:none}.cta i{display:inline}}   /* 手機放不下整串字：LINE 詢價 → LINE、WhatsApp → Chat */
-/* 英文頁 */
-@media (max-width:340px){html[lang=en] .cta{display:none}}   /* 最小的手機放不下，下面第一顆按鈕就是 WhatsApp */
-.en-gap{margin-top:14px}
-html[lang=en] .hero .open-now{font-size:18px}html[lang=en] .where .nw{margin:0 8px}
-.en-note{max-width:44em;margin:30px auto 0;text-align:center}
+@media (max-width:420px){.cta span{display:none}}   /* 手機放不下整串字：LINE 詢價 → LINE */
+/* 英文版：字比中文長，頁首的按鈕收小一點；最小的手機放不下就不放（每頁最下面都有 LINE、WhatsApp） */
+@media (max-width:420px){html[lang=en] .bar .cta{padding:0 13px;font-size:14px}}
+@media (max-width:340px){html[lang=en] .bar .cta{display:none}}
+html[lang=en] .hero .where .nw{margin:0 8px}
+html[lang=en] li span[lang],html[lang=en] p span[lang]{display:inline}
+html[lang=en] .fact strong{font-size:clamp(26px,2.9vw,36px)}
+html[lang=en] .cb .acts{justify-content:flex-start}html[lang=en] .cb .acts .credit-link{margin-left:auto}
+html[lang=en] .cgrid span span[lang]{font-size:.9em}html[lang=en] .cgrid div>span[lang]{font:inherit;color:inherit}
+@media (max-width:760px){
+ html[lang=en] .hero h1{font-size:clamp(34px,10.2vw,64px)}
+ html[lang=en] .fact{flex-direction:column;align-items:flex-start;gap:6px}
+ html[lang=en] .after-js .after-steps button{font-size:13px;padding-inline:0}
+}
+@media (max-width:480px){
+ html[lang=en] .car-tab{padding:0 4px;font-size:clamp(11.5px,3.45vw,14px)}
+ html[lang=en] .cb .acts .btn{padding:0 8px;font-size:12px}html[lang=en] .cb .acts{gap:5px}
+}
 .icons small{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--mut)}
-.en-mean{margin-top:10px}
 .look svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .look .sun{display:none}
 .on-dark .look{color:#e8eef8}
