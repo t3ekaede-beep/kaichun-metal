@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:44:21.869Z",
+ "updated": "2026-12-31T02:47:46.820Z",
  "source": "books",
  "models": [
   {
@@ -325,6 +325,20 @@
    "export_engine": 0
   },
   {
+   "name": "土尚",
+   "brand": "HYUNDAI",
+   "brand_zh": "現代",
+   "group": "韓系＋國產",
+   "type": "休旅",
+   "alias": "TUCSON",
+   "cc": "2.0／2.7",
+   "photo": "Hyundai_Tucson_2.0_CRDi_(JM)_–_Frontansicht,_14._März_2011,_Wülfrath.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_2.0_CRDi_(JM)_%E2%80%93_Frontansicht%2C_14._M%C3%A4rz_2011%2C_W%C3%BClfrath.jpg",
+   "tier": 1,
+   "export_whole": 0,
+   "export_engine": 1
+  },
+  {
    "name": "COLT PLUS",
    "brand": "MITSUBISHI",
    "brand_zh": "三菱（中華）",
@@ -348,20 +362,6 @@
    "cc": "1.4／1.6／2.0",
    "photo": "VW_Golf_V_front_20081127.jpg",
    "photo_page": "https://commons.wikimedia.org/wiki/File:VW_Golf_V_front_20081127.jpg",
-   "tier": 1,
-   "export_whole": 0,
-   "export_engine": 1
-  },
-  {
-   "name": "土尚",
-   "brand": "HYUNDAI",
-   "brand_zh": "現代",
-   "group": "韓系＋國產",
-   "type": "休旅",
-   "alias": "TUCSON",
-   "cc": "2.0／2.7",
-   "photo": "Hyundai_Tucson_2.0_CRDi_(JM)_–_Frontansicht,_14._März_2011,_Wülfrath.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_2.0_CRDi_(JM)_%E2%80%93_Frontansicht%2C_14._M%C3%A4rz_2011%2C_W%C3%BClfrath.jpg",
    "tier": 1,
    "export_whole": 0,
    "export_engine": 1
@@ -409,20 +409,6 @@
    "export_engine": 1
   },
   {
-   "name": "ZINGER",
-   "brand": "MITSUBISHI",
-   "brand_zh": "三菱（中華）",
-   "group": "其他日系",
-   "type": "多人座",
-   "alias": null,
-   "cc": "2.4",
-   "photo": "CMC_Zinger_prefacelift.jpg",
-   "photo_page": "https://commons.wikimedia.org/wiki/File:CMC_Zinger_prefacelift.jpg",
-   "tier": 1,
-   "export_whole": 0,
-   "export_engine": 1
-  },
-  {
    "name": "MAZDA3",
    "brand": "MAZDA",
    "brand_zh": "馬自達",
@@ -432,6 +418,20 @@
    "cc": "1.6／2.0／2.5",
    "photo": null,
    "photo_page": null,
+   "tier": 1,
+   "export_whole": 0,
+   "export_engine": 1
+  },
+  {
+   "name": "ZINGER",
+   "brand": "MITSUBISHI",
+   "brand_zh": "三菱（中華）",
+   "group": "其他日系",
+   "type": "多人座",
+   "alias": null,
+   "cc": "2.4",
+   "photo": "CMC_Zinger_prefacelift.jpg",
+   "photo_page": "https://commons.wikimedia.org/wiki/File:CMC_Zinger_prefacelift.jpg",
    "tier": 1,
    "export_whole": 0,
    "export_engine": 1

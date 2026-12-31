@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-30T02:44:25.049Z",
+ "updated": "2026-12-31T02:47:49.788Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261230-01",
+   "model": "LASER",
+   "brand": "FORD",
+   "year": 1990,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261230-03",
+   "model": "SENTRA",
+   "brand": "NISSAN",
+   "year": 1999,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261230-02",
+   "model": "幸福力",
+   "brand": "MITSUBISHI",
+   "year": null,
+   "type": "多人座",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261228-04",
    "model": "WISH",
@@ -523,16 +553,6 @@
    "since": "2026-12"
   },
   {
-   "ref": "20261208-04",
-   "model": "嘉年華",
-   "brand": "FORD",
-   "year": 1996,
-   "type": null,
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
    "ref": "20261207-01",
    "model": "SENTRA",
    "brand": "NISSAN",
@@ -548,16 +568,6 @@
    "brand": "TOYOTA",
    "year": 1999,
    "type": "房車",
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
-   "ref": "20261209-03",
-   "model": "威利",
-   "brand": "MITSUBISHI",
-   "year": 1998,
-   "type": null,
    "color": null,
    "condition": null,
    "since": "2026-12"
