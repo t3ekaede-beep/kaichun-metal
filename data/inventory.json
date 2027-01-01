@@ -1,7 +1,27 @@
 {
- "updated": "2026-12-31T02:47:49.788Z",
+ "updated": "2027-01-01T02:46:50.987Z",
  "source": "app",
  "parts": [
+  {
+   "ref": "20261231-02",
+   "model": "TA拉",
+   "brand": "FORD",
+   "year": 2004,
+   "type": null,
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261231-03",
+   "model": "CAMRY",
+   "brand": "TOYOTA",
+   "year": 2004,
+   "type": "房車",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
   {
    "ref": "20261230-01",
    "model": "LASER",
@@ -333,16 +353,6 @@
    "since": "2026-12"
   },
   {
-   "ref": "20261217-03",
-   "model": "TERCEL",
-   "brand": "TOYOTA",
-   "year": 1998,
-   "type": "房車",
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
    "ref": "20261216-01",
    "model": "OUTLANDER",
    "brand": "MITSUBISHI",
@@ -393,26 +403,6 @@
    "since": "2026-12"
   },
   {
-   "ref": "20261215-02",
-   "model": "普羅密歐",
-   "brand": "TOYOTA",
-   "year": 2000,
-   "type": "房車",
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
-   "ref": "20261215-03",
-   "model": "A32",
-   "brand": "NISSAN",
-   "year": 1998,
-   "type": null,
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
    "ref": "20261215-01",
    "model": "QUEST",
    "brand": "NISSAN",
@@ -453,26 +443,6 @@
    "since": "2026-12"
   },
   {
-   "ref": "20261214-03",
-   "model": "QRV",
-   "brand": "NISSAN",
-   "year": 2003,
-   "type": "多人座",
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
-   "ref": "20261212-05",
-   "model": "天王星",
-   "brand": "FORD",
-   "year": 1990,
-   "type": null,
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
    "ref": "20261211-04",
    "model": "LANCER",
    "brand": "MITSUBISHI",
@@ -483,30 +453,10 @@
    "since": "2026-12"
   },
   {
-   "ref": "20261210-01",
-   "model": "TA拉",
-   "brand": "FORD",
-   "year": 1999,
-   "type": null,
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
    "ref": "20261210-02",
    "model": "CAMRY",
    "brand": "TOYOTA",
    "year": 2002,
-   "type": "房車",
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
-   "ref": "20261210-05",
-   "model": "SENTRA",
-   "brand": "NISSAN",
-   "year": 2000,
    "type": "房車",
    "color": null,
    "condition": null,
@@ -548,6 +498,16 @@
    "brand": "HONDA",
    "year": 2006,
    "type": "休旅",
+   "color": null,
+   "condition": null,
+   "since": "2026-12"
+  },
+  {
+   "ref": "20261209-02",
+   "model": "MAZDA3",
+   "brand": "MAZDA",
+   "year": 2014,
+   "type": null,
    "color": null,
    "condition": null,
    "since": "2026-12"
@@ -618,16 +578,6 @@
    "brand": "FORD",
    "year": 2007,
    "type": "休旅",
-   "color": null,
-   "condition": null,
-   "since": "2026-12"
-  },
-  {
-   "ref": "20261208-02",
-   "model": "菱利",
-   "brand": "MITSUBISHI",
-   "year": 2001,
-   "type": null,
    "color": null,
    "condition": null,
    "since": "2026-12"
